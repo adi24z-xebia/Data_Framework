@@ -67,6 +67,11 @@ with tab_deploy:
                                     disabled=base_bundle is None)
         make_jobs = o2.checkbox("Create or update jobs", True)
         paused = o3.checkbox("Create schedules paused", True)
+        run_demo = st.checkbox("Run the demo loads after deploy", start == "Demo project",
+                               disabled=start != "Demo project",
+                               help="Starts the store_daily and files_daily jobs, so the dropped CSVs go through "
+                                    "Bronze, data quality and Silver. Without this the files wait in landing until "
+                                    "you press Run now on the Runs page.")
         emails = st.text_input("Failure e-mails (comma separated)", "")
         go = st.form_submit_button("Deploy", type="primary", disabled=bool(release.problems))
 
@@ -89,6 +94,7 @@ with tab_deploy:
             try:
                 for step in deploy(conn.w, conn.executor(), release, bundle, import_config=import_config,
                                    deploy_jobs=make_jobs, schedule_paused=paused,
+                                   run_demo=run_demo and make_jobs,
                                    notify_emails=[e.strip() for e in emails.split(",") if e.strip()]):
                     results.append(step)
                     icon = ":material/check_circle:" if step.ok else ":material/error:"

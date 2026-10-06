@@ -34,7 +34,7 @@ from mdif.demo import (
     next_demo_file,
     seed_demo_source,
 )
-from mdif.deploy.jobs import deploy_batch_jobs, ops_job_spec, upsert_job
+from mdif.deploy.jobs import deploy_batch_jobs, ops_job_spec, run_job_now, upsert_job
 from mdif.metadata.executor import SqlExecutor
 from mdif.metadata.repository import MetadataRepository, dump_bundle_yaml
 from mdif_app.release import Release
@@ -74,7 +74,7 @@ def ensure_scope(w: Any, scope: str) -> bool:
 
 def deploy(w: Any, executor: SqlExecutor, release: Release, bundle: ProjectBundle, import_config: bool = True,
            deploy_jobs: bool = True, schedule_paused: bool = True, notify_emails: list[str] | None = None,
-           log: Callable[[str], None] = lambda _m: None) -> Iterator[StepResult]:
+           run_demo: bool = False, log: Callable[[str], None] = lambda _m: None) -> Iterator[StepResult]:
     from databricks.sdk.service.workspace import ImportFormat, Language
 
     project = bundle.project
@@ -146,6 +146,25 @@ def deploy(w: Any, executor: SqlExecutor, release: Release, bundle: ProjectBundl
                      "load_group": "(connection ops)", "schedule": None})
         yield StepResult("jobs", "Create or update jobs", True,
                          ", ".join(f"{j['name']} ({j['action']})" for j in jobs), {"jobs": jobs})
+
+        if run_demo and import_config and demo_ds:
+            yield start_demo_runs(w, project, demo_ds, jobs)
+
+
+def start_demo_runs(w: Any, project: ProjectConfig, demo_ds: list[Any], jobs: list[dict[str, Any]]) -> StepResult:
+    """Start the batch job of every load group with demo file datasets, so Bronze, DQ and Silver get built."""
+    by_group = {j.get("load_group"): j for j in jobs}
+    started = []
+    for group in sorted({d.load_group_code for d in demo_ds if d.load_group_code}):
+        job = by_group.get(group)
+        if job is None:
+            continue
+        run_id = run_job_now(w, int(job["job_id"]), {"load_mode": "incremental"})
+        started.append({"load_group": group, "job_id": job["job_id"], "run_id": run_id})
+    detail = ", ".join(f"{r['load_group']} (run {r['run_id']})" for r in started) or "no demo load group has a job"
+    return StepResult("demo_runs", "Start demo loads", bool(started),
+                      detail + ("; follow them on the Runs page (about 5-10 minutes on serverless)" if started else ""),
+                      {"runs": started})
 
 
 def bundle_from_project(project: ProjectConfig, existing: ProjectBundle | None = None) -> ProjectBundle:

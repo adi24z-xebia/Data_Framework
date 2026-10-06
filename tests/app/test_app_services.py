@@ -79,6 +79,10 @@ def test_deploy_end_to_end_with_fakes(release, naming):
     steps2 = list(deploy(w, x, release, bundle))
     assert len(w.jobs_by_name) == 5
     assert "files already present" in next(s for s in steps2 if s.key == "demo").detail
+    # run_demo starts the demo load groups' jobs
+    steps3 = list(deploy(w, x, release, bundle, run_demo=True))
+    runs = next(s for s in steps3 if s.key == "demo_runs")
+    assert runs.ok and {r["load_group"] for r in runs.data["runs"]} == {"files_daily", "store_daily"}
     assert any(c[1].endswith("/jobs/reset") for c in w.api_client.calls)
 
 
