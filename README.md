@@ -12,8 +12,17 @@ The app carries the whole framework and deploys it into any workspace from a bro
 - **As a Databricks App:** `make app-bundle`, then deploy the `app/` folder (see `app/app.yaml`).
 
 The demo project needs nothing outside Databricks: Deploy creates a demo ERP source (`<catalog>.mdif_demo_erp`)
-and drops a sample file, so you can run `erp_hourly` and `files_daily` straight away; the Runs page has
-buttons to change the demo source and drop the next file.
+and drops the day-1 sample files into the landing Volume. **Deploy only lands the files: Bronze, DQ and Silver
+are built when a job runs**, so go to Runs → Run now and pick a load group:
+
+| Load group | Datasets | What it shows |
+|---|---|---|
+| `store_daily` | `store_customers` (1,200 rows), `store_products` (1,000), `store_orders` (5,000) | CSV → landing → Bronze merge → 20 DQX rules → Silver + quarantine; orders checked against Bronze customers / products |
+| `erp_hourly` | 5 ERP tables in `mdif_demo_erp` | full first load, then incremental merges on watermarks |
+| `files_daily` | `partner_prices` (6 rows) | the smallest file example |
+
+The Runs page has buttons to change the demo ERP source and drop the next file (day 2: updates, new rows and a
+new `coupon_code` column on orders for schema drift).
 
 In the app: Connect (workspace URL + personal access token, then a SQL warehouse) → Deploy (demo project,
 your YAML, or empty) → Connections (save + test from Databricks) → Datasets (discover + add) → Data quality

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
 
@@ -101,3 +103,17 @@ def test_bundle_cross_reference_errors(demo_yaml):
     assert "unknown connection_id 'missing'" in text
     assert "unknown source_system_code 'nope'" in text
     assert "does not fit eventhubs" in text
+
+
+def test_store_demo_files_have_1000_plus_rows_per_day1_file():
+    from mdif.demo import demo_files, demo_folder
+
+    b = load_bundle_yaml((Path(__file__).resolve().parents[1] / "demo" / "project.yaml").read_text())
+    store = {d.dataset_id: d for d in b.datasets if d.source_system_code == "store"}
+    assert set(store) == {"store_customers", "store_products", "store_orders"}
+    for ds in store.values():
+        assert demo_folder(ds) == ds.dataset_id and str(ds.write_mode) == "merge"
+        files = demo_files(demo_folder(ds))
+        assert len(files) == 2 and files[0][1].count(b"\n") - 1 >= 1000
+    assert {r.dataset_id for r in b.dq_rules} >= set(store)
+    assert demo_folder(next(d for d in b.datasets if d.dataset_id == "partner_prices")) == "partner_prices"

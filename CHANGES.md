@@ -1,5 +1,26 @@
 # Changes
 
+## 0.5.2 — retail store demo (3 CSV datasets, 1,000+ rows each)
+
+- **New demo load group `store_daily`**: three CSV file datasets that run the whole medallion flow
+  (landing Volume → Auto Loader → landing table → Bronze merge → DQX → Silver / quarantine):
+  `store_customers` (1,200 rows, quarantine), `store_products` (1,000 rows, flag mode), `store_orders`
+  (5,000 rows, quarantine, lookups against the Bronze customers and products). 20 DQ rules with about 0.5–2% of
+  rows hitting each one: emails, duplicates, unknown codes, negative or out-of-range numbers, cost above price,
+  orphan keys, ship date before order date, future dates.
+- Day-2 drops ("Drop the next demo file" on Runs): customer and product updates, 1,200 new orders and 300 order
+  status changes; the orders file adds `coupon_code` (schema drift).
+- `connector_options.demo_files` takes a folder name under `mdif/demo_data/files` (`true` still means
+  `partner_prices`). The files are made by `demo/generate_store_demo.py` (deterministic).
+- **Fix: file rows that landed but never reached Bronze are no longer lost.** Auto Loader's checkpoint marks a
+  file done once it is in the landing table, so a run that failed after landing left those rows behind and every
+  later run said "no new files". The next run now also loads every landed slice whose load never succeeded.
+- Deploy's demo step says what to do next: the files are only in landing until a job runs (Runs → Run now).
+
+### Upgrading from 0.5.1
+Push, let Render rebuild, Deploy again with the demo project (same catalog and prefix), then Runs → Run now →
+`store_daily`.
+
 ## 0.5.1 — the demo runs end to end inside Databricks
 
 - New **Unity Catalog table connector** (`uc_table`): tables and views in another catalog or schema (shared data,

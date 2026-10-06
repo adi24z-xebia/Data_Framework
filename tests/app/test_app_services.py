@@ -61,6 +61,11 @@ def test_deploy_end_to_end_with_fakes(release, naming):
     assert any("CREATE TABLE IF NOT EXISTS `workspace`.`mdif_demo_erp`.sales_orders" in q for q in x.statements)
     incoming = "/Volumes/workspace/demo_landing/raw/partner/prices/incoming"
     assert f"{incoming}/prices_2026-10-01.csv" in w.uploaded
+    for obj, name in (("customers", "customers_2026-10-01.csv"), ("products", "products_2026-10-01.csv"),
+                      ("orders", "orders_2026-10-01.csv")):
+        assert f"store_{obj}: dropped {name}" in demo.detail
+        assert f"/Volumes/workspace/demo_landing/raw/store/{obj}/incoming/{name}" in w.uploaded
+    assert "Run now > files_daily / store_daily" in demo.detail
     assert all(s.ok for s in steps)
     paths = deploy_paths(bundle.project, release)
     assert w.imported == [f"{paths.folder}/{n}" for n in
@@ -68,10 +73,11 @@ def test_deploy_end_to_end_with_fakes(release, naming):
     assert w.uploaded[paths.wheel] == b"WHEEL" and b"project_code: demo" in w.uploaded[paths.project_yaml]
     assert "mdif_demo" in w.scopes
     assert set(w.jobs_by_name) == {"mdif_demo_batch_erp_hourly", "mdif_demo_batch_streams",
-                                   "mdif_demo_batch_files_daily", "mdif_demo_connection_ops"}
+                                   "mdif_demo_batch_files_daily", "mdif_demo_batch_store_daily",
+                                   "mdif_demo_connection_ops"}
     # second deploy: jobs are reset, not duplicated, and the demo file is not dropped again
     steps2 = list(deploy(w, x, release, bundle))
-    assert len(w.jobs_by_name) == 4
+    assert len(w.jobs_by_name) == 5
     assert "files already present" in next(s for s in steps2 if s.key == "demo").detail
     assert any(c[1].endswith("/jobs/reset") for c in w.api_client.calls)
 
@@ -149,3 +155,12 @@ def test_drop_next_demo_file_sequence():
     assert drop_next_demo_file(w, inc) == "prices_2026-10-02.csv"
     assert drop_next_demo_file(w, inc) is None
     assert b"currency" in w.uploaded[f"{inc}/prices_2026-10-02.csv"]
+
+
+def test_drop_next_demo_file_per_folder():
+    from mdif_app.deployer import drop_next_demo_file
+    w, inc = FakeW(), "/Volumes/c/s_landing/raw/store/orders/incoming"
+    assert drop_next_demo_file(w, inc, folder="store_orders") == "orders_2026-10-01.csv"
+    assert drop_next_demo_file(w, inc, folder="store_orders") == "orders_2026-10-02.csv"
+    assert drop_next_demo_file(w, inc, folder="store_orders") is None
+    assert b"coupon_code" in w.uploaded[f"{inc}/orders_2026-10-02.csv"]

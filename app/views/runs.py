@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import pandas as pd
 import streamlit as st
 
-from mdif.demo import demo_schema, is_demo_connection, is_demo_file_dataset, simulate_source_changes
+from mdif.demo import demo_folder, demo_schema, is_demo_connection, is_demo_file_dataset, simulate_source_changes
 from mdif.deploy.jobs import deploy_batch_jobs, find_job_id, job_name, list_runs, run_job_now, run_state
 from mdif_app import state, theme
 from mdif_app.deployer import deploy_paths, drop_next_demo_file
@@ -83,7 +83,8 @@ if demo_conns or demo_ds:
         for ds in demo_ds:
             if c2.button(f"Drop the next demo file ({ds.dataset_id})", key=f"dropnext_{ds.dataset_id}"):
                 try:
-                    name = drop_next_demo_file(conn.w, store.n.landing_incoming_path(ds))
+                    name = drop_next_demo_file(conn.w, store.n.landing_incoming_path(ds),
+                                               folder=demo_folder(ds) or "partner_prices")
                     state.flash("success" if name else "info",
                                 f"Dropped {name}. Run {ds.load_group_code} to load it." if name
                                 else "All demo files are already there. Upload your own on the Datasets page.")

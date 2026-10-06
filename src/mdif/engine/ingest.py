@@ -28,7 +28,13 @@ from mdif.connectors.base import WATERMARK_COL, ReadRequest, SecretGetter, get_c
 from mdif.connectors.jdbc.dialects import format_watermark, parse_watermark
 from mdif.engine.audit import add_audit_columns
 from mdif.engine.drift import apply_drift_policy
-from mdif.engine.landing import LandedSlice, land_to_table, land_to_volume, stream_to_landing
+from mdif.engine.landing import (
+    LandedSlice,
+    land_to_table,
+    land_to_volume,
+    landing_execution_ids,
+    stream_to_landing,
+)
 from mdif.engine.planner import LoadPlan, plan_load
 from mdif.engine.writer import target_schema, write_batch
 from mdif.logging.error_classifier import MdifConfigError, classify
@@ -156,6 +162,10 @@ class Ingestor:
         landed = self._land(ds, plan, result, ex, resolved_db)
         df, rows, landing_path = landed.df, landed.rows, landed.location
         details["renamed_columns"] = landed.renamed_columns
+        if landed.carried_over:
+            details["carried_over_executions"] = landed.carried_over
+            c.log(f"[mdif] {ds.dataset_id}: also loading {len(landed.carried_over)} landed slice(s) "
+                  f"that never reached Bronze: {landed.carried_over}")
         ex.update(landing_path=landing_path, rows_read=rows)
 
         if rows == 0:
@@ -201,8 +211,14 @@ class Ingestor:
         """Write the extract to the landing zone and return the slice Bronze reads."""
         c, n = self.ctx, self.ctx.naming
         if result.df.isStreaming:      # file drops through Auto Loader: everything new goes to the landing table
-            return stream_to_landing(c.spark, result.df, n.landing_table(ds), n.checkpoint_path(ds, "landing"),
-                                     ex.execution_id, c.batch_id)
+            table = n.landing_table(ds)
+
+            def unloaded() -> list[str]:
+                landed = landing_execution_ids(c.spark, table) - {ex.execution_id}
+                return sorted(landed - c.logger.succeeded_executions(ds.dataset_id)) if landed else []
+
+            return stream_to_landing(c.spark, result.df, table, n.checkpoint_path(ds, "landing"),
+                                     ex.execution_id, c.batch_id, carry_over=unloaded)
         if ds.landing_format == LandingFormat.DELTA:
             return land_to_table(c.spark, result.df, n.landing_table(ds), ex.execution_id, c.batch_id)
         return land_to_volume(c.spark, result.df, n.landing_slice_path(ds, c.run_date, ex.execution_id),

@@ -1,0 +1,161 @@
+customer_id,first_name,last_name,email,phone,country_code,city,segment,signup_date,loyalty_points,updated_at
+27,Layla,Al Mansoori,layla.almansoori27@example.com,+637 676 2677407,GB,London,consumer,2023-03-13,21873,2026-10-02 08:01:31
+33,Ivan,Nilsson,ivan.nilsson33@example.com,+768 258 4971793,SE,Stockholm,consumer,2024-04-24,12182,2026-10-02 12:02:09
+50,Rami,Johnson,rami.johnson50@example.com,+942 230 9961107,GB,London,smb,2025-04-27,6573,2026-10-02 07:22:41
+53,Emma,Al Mansoori,emma.almansoori53@example.com,+157 344 3117636,SE,Stockholm,smb,2022-08-23,26375,2026-10-02 13:24:44
+59,Hana,Patel,hana.patel59@example.com,+507 971 6452832,AE,Dubai,consumer,2023-03-11,3129,2026-10-02 05:00:33
+77,Anya,Benali,anya.benali77@example.com,+56 292 9697969,GB,Manchester,consumer,2027-05-18,27385,2026-10-02 05:01:41
+82,Arjun,Smith,arjun.smith82@example.com,+552 595 6790218,GB,Manchester,smb,2026-04-12,13341,2026-10-02 04:49:34
+87,Mariam,Rahman,mariam.rahman87@example.com,+171 810 6024207,GB,London,smb,2023-10-27,8818,2026-10-02 18:53:03
+98,Noor,Haddad,noor.haddad98@example.com,+312 604 2948178,AE,Dubai,smb,2025-01-05,29105,2026-10-02 03:51:59
+171,Sofia,Johnson,sofia.johnson171@example.com,+632 857 6020319,GB,Manchester,consumer,2026-08-24,14501,2026-10-02 01:15:35
+183,Hassan,Hamdan,hassan.hamdan183@example.com,+548 856 1625760,SA,Riyadh,smb,2022-12-27,21076,2026-10-02 06:18:20
+186,James,Farouk,james.farouk186@example.com,+691 875 4240708,SE,Stockholm,consumer,2025-08-01,2922,2026-10-02 09:57:37
+195,Dina,Sharma,dina.sharma195@example.com,+460 990 7333337,GB,Manchester,consumer,2025-10-30,15618,2026-10-02 22:09:04
+202,Ravi,Patel,ravi.patel202@example.com,+427 518 3503456,MA,Rabat,smb,2023-01-12,2118,2026-10-02 05:01:35
+203,Ethan,Smith,ethan.smith203@example.com,+937 159 7923579,GB,Manchester,enterprise,2024-12-21,2672,2026-10-02 10:28:48
+208,Liam,Sharma,liam.sharma208@example.com,+424 146 4712363,US,New York,consumer,2023-06-19,27303,2026-10-02 22:14:15
+213,Arjun,Al Mansoori,arjun.almansoori213#example.com,+545 664 7901115,AE,Dubai,consumer,2024-12-20,29492,2026-10-02 07:20:34
+221,Rami,Patel,rami.patel221@example.com,+650 379 8558977,AE,Abu Dhabi,smb,2023-12-30,20277,2026-10-02 14:31:37
+229,Rami,Patel,rami.patel229@example.com,+753 811 9237735,US,New York,consumer,2024-02-10,19619,2026-10-02 07:39:42
+241,Rami,Hamdan,rami.hamdan241@example.com,+357 460 8681625,AE,Sharjah,enterprise,2026-07-25,11613,2026-10-02 02:46:17
+327,James,Nasser,james.nasser327@example.com,+548 753 8981512,MA,Rabat,consumer,2023-09-07,1482,2026-10-02 12:13:57
+329,Dina,Patel,dina.patel329@example.com,+267 699 5933359,US,Austin,smb,2024-08-21,11055,2026-10-02 14:59:42
+346,Priya,Hamdan,priya.hamdan346@example.com,+449 285 7371160,MA,Rabat,enterprise,2022-03-01,3811,2026-10-02 09:00:57
+353,Samir,Patel,samir.patel353@example.com,+846 155 4739945,US,Austin,enterprise,2025-02-21,10503,2026-10-02 16:36:36
+371,Aisha,Rahman,aisha.rahman371@example.com,+355 556 5032368,MA,Casablanca,consumer,2025-10-29,16373,2026-10-02 02:11:16
+382,Mariam,Brown,mariam.brown382@example.com,+595 598 6550757,MA,Rabat,consumer,2025-10-06,17621,2026-10-02 01:52:52
+389,Leila,Johnson,leila.johnson389@example.com,+580 679 3452813,SA,Jeddah,consumer,2022-03-24,28899,2026-10-02 13:43:36
+415,James,Khan,james.khan415@example.com,+954 282 8995273,SE,Stockholm,enterprise,2023-03-24,28629,2026-10-02 13:47:32
+429,Leila,Sharma,leila.sharma429@example.com,+602 633 8554590,MA,Rabat,smb,2023-01-12,27255,2026-10-02 12:50:28
+443,Fatima,Wilson,fatima.wilson443@example.com,+126 359 9073692,SE,Stockholm,smb,2024-01-09,4538,2026-10-02 10:11:06
+454,Liam,El Amrani,liam.elamrani454@example.com,+480 920 2018380,AE,Abu Dhabi,smb,2026-03-03,19034,2026-10-02 12:40:36
+467,Meera,Nilsson,meera.nilsson467@example.com,+134 880 3262755,MA,Rabat,smb,2023-02-10,15863,2026-10-02 19:24:19
+489,Ahmed,Hamdan,ahmed.hamdan489@example.com,+560 238 7594565,MA,Rabat,smb,2024-07-12,8257,2026-10-02 23:01:45
+498,Layla,Nilsson,layla.nilsson498@example.com,+67 399 8898995,SE,Stockholm,consumer,2025-11-23,406,2026-10-02 09:15:01
+510,Sofia,Smith,sofia.smith510@example.com,+842 628 3226624,AE,Dubai,smb,2022-03-16,12260,2026-10-02 18:11:57
+515,Yusuf,Smith,yusuf.smith515@example.com,+483 791 1846511,AE,Dubai,smb,2022-04-21,3395,2026-10-02 23:52:56
+516,Leila,Aziz,leila.aziz516@example.com,+320 440 4324357,US,New York,smb,2025-03-08,20266,2026-10-02 22:04:12
+520,Ethan,Wilson,ethan.wilson520@example.com,+411 704 7936404,GB,London,consumer,2023-05-15,26215,2026-10-02 18:36:23
+539,Leila,Johnson,leila.johnson539@example.com,+592 851 6789409,SA,Riyadh,consumer,2023-06-26,16307,2026-10-02 06:38:09
+543,Noah,Hamdan,,+533 445 4018500,SA,Jeddah,smb,2022-01-22,27827,2026-10-02 05:32:23
+545,Yusuf,Aziz,yusuf.aziz545@example.com,+916 955 4637715,MA,Casablanca,consumer,2022-09-03,26326,2026-10-02 08:27:23
+565,Priya,El Amrani,priya.elamrani565@example.com,+164 786 1723359,SA,Riyadh,smb,2024-01-16,9706,2026-10-02 17:34:11
+567,Leila,Hamdan,leila.hamdan567@example.com,+334 529 4334495,SE,Stockholm,smb,2026-05-15,23146,2026-10-02 05:32:09
+574,Mariam,Benali,mariam.benali574@example.com,+247 185 1208423,GB,Manchester,consumer,2022-09-29,29780,2026-10-02 16:44:41
+599,Noah,Al Mansoori,noah.almansoori599@example.com,+784 383 9272010,AE,Dubai,consumer,2026-03-07,17166,2026-10-02 08:01:56
+627,Hassan,Khan,hassan.khan627@example.com,+118 445 3848423,US,New York,enterprise,2023-10-30,1806,2026-10-02 16:53:02
+641,Noah,Nilsson,noah.nilsson641@example.com,+148 209 3938600,SA,Riyadh,enterprise,2024-06-19,10277,2026-10-02 23:03:34
+649,Noor,Aziz,noor.aziz649@example.com,+421 911 6358628,MA,Rabat,smb,2026-02-14,25767,2026-10-02 09:49:43
+660,Ravi,Patel,ravi.patel660@example.com,+915 268 6293931,GB,Manchester,smb,2027-03-10,6171,2026-10-02 12:02:22
+662,Ivan,El Amrani,ivan.elamrani662@example.com,+505 215 3483929,GB,London,consumer,2022-07-11,21613,2026-10-02 10:11:24
+665,Priya,Benali,priya.benali665@example.com,+979 375 1097397,MA,Rabat,consumer,2025-09-05,9549,2026-10-02 03:22:43
+674,Rami,Haddad,rami.haddad674@example.com,+427 997 5993696,AE,Abu Dhabi,enterprise,2026-01-22,13259,2026-10-02 08:09:45
+684,Samir,Smith,samir.smith684@example.com,+741 828 7549342,US,Austin,consumer,2025-08-29,14676,2026-10-02 06:18:40
+691,Khalid,Brown,khalid.brown691@example.com,+993 525 1110521,GB,London,consumer,2023-12-01,14982,2026-10-02 05:57:14
+705,Fatima,Taylor,fatima.taylor705@example.com,+121 480 6115785,SA,Jeddah,smb,2023-08-26,5956,2026-10-02 17:13:22
+712,Leila,Khan,leila.khan712#example.com,+622 428 7741049,SE,Stockholm,enterprise,2022-02-17,19230,2026-10-02 10:55:00
+714,Ali,Farouk,ali.farouk714@example.com,+695 273 1988408,GB,Manchester,smb,2022-02-25,3236,2026-10-02 16:05:42
+719,Mia,Johnson,mia.johnson719@example.com,+62 593 5585262,AE,Sharjah,enterprise,2025-10-24,22910,2026-10-02 01:58:13
+721,Ivan,Saleh,ivan.saleh721@example.com,+216 725 9469478,GB,Manchester,smb,2023-12-03,13246,2026-10-02 13:24:05
+722,Noah,Patel,,+216 570 6510598,US,New York,consumer,2022-10-01,28576,2026-10-02 21:58:09
+731,Lucas,Nilsson,lucas.nilsson731@example.com,+460 423 1086558,SE,Stockholm,consumer,2023-11-17,20100,2026-10-02 18:05:20
+735,Layla,Smith,layla.smith735@example.com,+942 921 8414160,AE,Dubai,consumer,2025-06-04,5648,2026-10-02 06:40:39
+739,Priya,Aziz,priya.aziz739@example.com,+191 348 3309764,GB,London,smb,2022-09-19,16082,2026-10-02 13:45:48
+741,Ravi,Hamdan,ravi.hamdan741@example.com,+695 248 1961630,MA,Casablanca,smb,2026-08-05,6774,2026-10-02 18:40:39
+770,Mia,Benali,mia.benali770@example.com,+718 962 5990361,US,Austin,smb,2026-08-14,10272,2026-10-02 03:51:52
+784,James,Johnson,james.johnson784@example.com,+780 804 6334600,MA,Rabat,enterprise,2023-11-18,21134,2026-10-02 17:52:14
+807,James,Patel,,+964 469 7685239,SA,Jeddah,consumer,2022-04-28,7620,2026-10-02 18:51:56
+817,Hana,Nilsson,hana.nilsson817@example.com,+790 473 3119085,US,New York,smb,2024-03-20,23876,2026-10-02 03:21:05
+822,Emma,Wilson,emma.wilson822@example.com,+100 234 6426063,GB,London,consumer,2023-09-15,15742,2026-10-02 21:45:48
+832,Adam,Wilson,adam.wilson832@example.com,+434 773 1001435,SA,Riyadh,enterprise,2022-04-05,29500,2026-10-02 18:34:11
+845,Noor,El Amrani,noor.elamrani845@example.com,+528 801 9932346,GB,London,smb,2022-01-29,1995,2026-10-02 17:03:43
+860,Olivia,Nasser,olivia.nasser860@example.com,+437 590 2029277,US,Austin,consumer,2022-04-16,17459,2026-10-02 11:25:08
+864,Mariam,Smith,mariam.smith864@example.com,+761 716 3019210,MA,Casablanca,consumer,2025-09-02,17642,2026-10-02 22:43:19
+885,Layla,Al Mansoori,layla.almansoori885@example.com,+797 771 3459356,SA,Jeddah,consumer,2024-03-10,13223,2026-10-02 18:44:43
+889,Olivia,Khan,olivia.khan889@example.com,+371 102 4410466,SA,Riyadh,smb,2025-02-17,24470,2026-10-02 08:45:50
+897,Rami,Andersson,rami.andersson897@example.com,+56 922 7232368,SA,Jeddah,enterprise,2023-07-07,10495,2026-10-02 02:45:13
+902,Mia,Johnson,mia.johnson902@example.com,+699 574 2321253,SA,Riyadh,smb,2023-04-20,1735,2026-10-02 22:48:22
+914,Ahmed,Khan,ahmed.khan914@example.com,+71 380 7795921,SA,Riyadh,smb,2025-12-29,994,2026-10-02 19:02:59
+936,Omar,Taylor,omar.taylor936@example.com,+780 256 4629021,SE,Stockholm,consumer,2023-03-21,152,2026-10-02 10:24:19
+939,Ethan,Johnson,ethan.johnson939@example.com,+977 839 9184459,SA,Jeddah,consumer,2024-05-17,19336,2026-10-02 16:10:57
+944,Mariam,Wilson,mariam.wilson944@example.com,+734 722 2255341,US,Austin,smb,2026-03-29,3921,2026-10-02 02:39:04
+995,Ivan,Brown,ivan.brown995@example.com,+259 602 8340281,SA,Jeddah,consumer,2023-02-17,14429,2026-10-02 20:51:13
+1000,Sara,Farouk,sara.farouk1000@example.com,+548 689 5049993,AE,Sharjah,consumer,2024-10-21,2524,2026-10-02 22:08:20
+1014,Anya,Sharma,anya.sharma1014@example.com,+932 723 6640806,AE,Abu Dhabi,smb,2023-03-20,18615,2026-10-02 06:26:11
+1019,Leila,Benali,leila.benali1019@example.com,+451 109 8825556,AE,Dubai,consumer,2024-09-10,1546,2026-10-02 09:24:12
+1024,Dina,Khan,dina.khan1024@example.com,+437 996 5749368,MA,Casablanca,enterprise,2023-10-31,17430,2026-10-02 16:25:48
+1041,Karim,Benali,karim.benali1041@example.com,+130 950 8614329,SE,Stockholm,consumer,2026-01-06,2966,2026-10-02 22:38:58
+1063,Olivia,Haddad,olivia.haddad1063@example.com,+259 521 6225347,GB,Manchester,smb,2022-03-16,7465,2026-10-02 23:22:45
+1071,Zara,Wilson,zara.wilson1071@example.com,+354 743 1237053,SA,Riyadh,consumer,2023-08-06,8152,2026-10-02 19:49:48
+1103,Karim,Aziz,karim.aziz1103@example.com,+547 173 6819465,GB,Manchester,smb,2026-02-25,780,2026-10-02 15:06:20
+1121,Hassan,El Amrani,hassan.elamrani1121@example.com,+354 185 4482131,SE,Stockholm,consumer,2023-08-21,11983,2026-10-02 04:15:52
+1144,Ava,Johnson,ava.johnson1144@example.com,+959 766 5111878,MA,Casablanca,consumer,2026-01-09,21912,2026-10-02 17:04:21
+1149,James,Taylor,james.taylor1149@example.com,+527 390 6027079,GB,Manchester,enterprise,2023-05-25,8090,2026-10-02 17:37:08
+1159,Lucas,Wilson,lucas.wilson1159@example.com,+449 391 2862787,US,Austin,consumer,2026-03-16,25697,2026-10-02 16:45:30
+1162,Leila,Brown,leila.brown1162@example.com,+329 579 4819874,SA,Jeddah,consumer,2023-11-14,11637,2026-10-02 05:45:27
+1175,Dina,Andersson,dina.andersson1175@example.com,+364 469 6200630,AE,Dubai,smb,2025-08-28,13556,2026-10-02 23:10:46
+1179,Adam,Saleh,adam.saleh1179@example.com,+329 129 1433356,SE,Stockholm,smb,2024-08-21,18317,2026-10-02 20:03:57
+1189,Noor,Rahman,noor.rahman1189@example.com,+999 568 2864568,SA,Riyadh,consumer,2025-12-30,12984,2026-10-02 06:42:28
+1192,Olivia,Taylor,olivia.taylor1192@example.com,+384 262 2680038,SA,Riyadh,enterprise,2025-07-23,28303,2026-10-02 20:19:13
+1200,Mia,Nasser,mia.nasser1200@example.com,+106 190 7082569,SE,Stockholm,smb,2024-10-09,15835,2026-10-02 14:26:35
+1201,Lucas,Nilsson,lucas.nilsson1201@example.com,+11 525 7939725,MA,Rabat,consumer,2023-01-24,15997,2026-10-02 08:38:00
+1202,Rami,Haddad,rami.haddad1202@example.com,+786 559 3162385,MA,Casablanca,consumer,2025-07-29,3748,2026-10-02 03:10:57
+1203,Layla,Johnson,layla.johnson1203@example.com,+336 271 5303341,SE,Stockholm,consumer,2025-01-03,9386,2026-10-02 09:54:36
+1204,Khalid,Andersson,khalid.andersson1204@example.com,+974 188 9354503,SA,Riyadh,consumer,2024-11-27,1169,2026-10-02 15:30:06
+1205,Fatima,Andersson,fatima.andersson1205@example.com,+86 880 2130790,SA,Riyadh,smb,2025-06-14,12153,2026-10-02 14:47:09
+1206,Fatima,Taylor,fatima.taylor1206@example.com,+787 315 6333834,SA,Riyadh,smb,2022-01-30,5004,2026-10-02 10:55:16
+1207,Zara,Benali,zara.benali1207@example.com,+924 759 1946707,SA,Jeddah,smb,2022-11-10,9561,2026-10-02 16:04:14
+1208,Emma,Patel,emma.patel1208@example.com,+739 549 1424625,MA,Rabat,consumer,2023-05-19,19715,2026-10-02 16:18:35
+1209,Ivan,Patel,ivan.patel1209@example.com,+115 801 2092722,AE,Abu Dhabi,smb,2024-12-30,572,2026-10-02 19:46:10
+1210,Sofia,Sharma,sofia.sharma1210@example.com,+147 206 4920197,AE,Dubai,smb,2022-01-08,18438,2026-10-02 01:52:24
+1211,Khalid,Nasser,khalid.nasser1211@example.com,+37 677 2240239,MA,Casablanca,enterprise,2026-08-15,15611,2026-10-02 18:41:24
+1212,Hana,Benali,hana.benali1212@example.com,+244 799 9230270,MA,Rabat,consumer,2025-07-27,14908,2026-10-02 15:58:57
+1213,Anya,Sharma,anya.sharma1213@example.com,+148 393 3925160,SA,Jeddah,consumer,2022-11-25,12061,2026-10-02 23:01:27
+1214,Ali,Haddad,ali.haddad1214@example.com,+421 827 4808186,GB,Manchester,consumer,2025-07-07,11565,2026-10-02 06:25:26
+1215,Samir,Benali,samir.benali1215@example.com,+976 497 8776527,GB,Manchester,consumer,2023-10-30,21802,2026-10-02 12:08:46
+1216,Noah,Brown,noah.brown1216@example.com,+196 682 4264878,MA,Rabat,smb,2025-01-27,13376,2026-10-02 11:41:19
+1217,Ali,El Amrani,ali.elamrani1217@example.com,+556 767 8588667,AE,Abu Dhabi,smb,2024-04-24,1667,2026-10-02 06:13:21
+1218,Sara,Andersson,sara.andersson1218@example.com,+443 284 8431976,SE,Stockholm,enterprise,2023-02-27,12647,2026-10-02 18:42:11
+1219,Ali,Andersson,ali.andersson1219@example.com,+801 920 4318696,SE,Stockholm,smb,2023-10-11,15354,2026-10-02 07:55:47
+1220,Arjun,Patel,arjun.patel1220@example.com,+956 881 9901791,SE,Stockholm,enterprise,2022-07-18,2141,2026-10-02 02:01:00
+1221,Yusuf,Patel,yusuf.patel1221@example.com,+321 465 4405893,AE,Sharjah,consumer,2023-03-13,10078,2026-10-02 02:23:39
+1222,Leila,El Amrani,leila.elamrani1222@example.com,+721 279 5861048,US,Austin,consumer,2026-07-02,18411,2026-10-02 05:57:56
+1223,Dina,Rahman,dina.rahman1223@example.com,+933 733 7873288,SE,Stockholm,smb,2025-02-05,20600,2026-10-02 15:44:17
+1224,Noah,Rahman,noah.rahman1224@example.com,+969 250 8464248,MA,Casablanca,consumer,2022-10-05,12482,2026-10-02 15:24:30
+1225,Omar,Hamdan,omar.hamdan1225@example.com,+838 471 8397687,MA,Casablanca,smb,2022-02-10,16114,2026-10-02 21:36:22
+1226,Hassan,Sharma,hassan.sharma1226@example.com,+182 238 6034918,AE,Sharjah,smb,2022-11-03,3636,2026-10-02 21:12:40
+1227,Hassan,Sharma,hassan.sharma1227@example.com,+819 606 1267689,SE,Stockholm,consumer,2024-01-18,8280,2026-10-02 06:32:17
+1228,Omar,El Amrani,omar.elamrani1228@example.com,+928 270 1872600,U.S.,New York,enterprise,2023-09-20,8621,2026-10-02 14:27:21
+1229,Samir,Khan,samir.khan1229@example.com,+565 132 3191940,US,New York,enterprise,2025-03-20,629,2026-10-02 09:24:12
+1230,Hana,Andersson,hana.andersson1230@example.com,+712 788 5534607,AE,Sharjah,smb,2023-11-19,12019,2026-10-02 16:54:50
+1231,James,Smith,james.smith1231@example.com,+737 367 4236382,US,Austin,consumer,2023-07-01,2729,2026-10-02 14:58:42
+1232,Sofia,Taylor,sofia.taylor1232@example.com,+24 930 3156305,AE,Dubai,consumer,2022-06-02,5803,2026-10-02 11:04:09
+1233,Noah,Khan,noah.khan1233@example.com,+10 840 1225606,AE,Sharjah,consumer,2025-06-18,2306,2026-10-02 04:37:40
+1234,Samir,Patel,samir.patel1234@example.com,+109 727 3046457,MA,Casablanca,enterprise,2022-10-12,6537,2026-10-02 23:59:05
+1235,Hassan,Al Mansoori,hassan.almansoori1235@example.com,+811 802 4910362,GB,London,consumer,2026-01-08,2602,2026-10-02 12:20:40
+1236,Priya,Brown,priya.brown1236@example.com,+508 719 4121650,MA,Rabat,consumer,2026-02-07,22156,2026-10-02 18:55:55
+1237,Ahmed,Taylor,ahmed.taylor1237@example.com,+82 280 4317199,AE,Abu Dhabi,consumer,2025-01-15,18855,2026-10-02 06:44:07
+1238,Layla,Brown,layla.brown1238@example.com,+869 429 4820432,SA,Riyadh,smb,2025-07-25,19408,2026-10-02 09:38:26
+1239,Mia,Brown,mia.brown1239@example.com,+257 944 6784096,GB,London,smb,2022-01-15,21457,2026-10-02 21:16:18
+1240,Layla,Haddad,layla.haddad1240@example.com,+506 452 2013410,AE,Sharjah,smb,2022-06-13,22086,2026-10-02 22:28:00
+1241,Hassan,Patel,hassan.patel1241@example.com,+790 470 2105263,SE,Stockholm,enterprise,2023-10-16,14771,2026-10-02 11:47:51
+1242,Arjun,Farouk,arjun.farouk1242@example.com,+321 659 4192453,GB,London,smb,2022-12-16,1399,2026-10-02 22:22:26
+1243,Samir,Patel,samir.patel1243@example.com,+475 989 8791214,GB,Manchester,consumer,2022-10-18,24178,2026-10-02 12:26:01
+1244,Sofia,Andersson,sofia.andersson1244@example.com,+153 509 7135596,MA,Casablanca,smb,2026-06-09,21684,2026-10-02 05:09:37
+1245,Liam,Rahman,liam.rahman1245@example.com,+401 583 3514901,AE,Abu Dhabi,consumer,2023-02-10,710,2026-10-02 15:25:10
+1246,Ivan,Saleh,ivan.saleh1246@example.com,+195 598 9374127,SA,Jeddah,smb,2022-11-24,15969,2026-10-02 21:03:22
+1247,Layla,Patel,,+489 722 5854015,MA,Casablanca,consumer,2024-11-28,16194,2026-10-02 06:26:31
+1248,Ethan,Johnson,ethan.johnson1248@example.com,+646 418 8197382,US,New York,smb,2022-09-23,17355,2026-10-02 09:21:46
+1249,Noor,Sharma,noor.sharma1249@example.com,+994 584 2059061,SE,Stockholm,smb,2024-01-28,13664,2026-10-02 07:13:20
+1250,Sofia,El Amrani,sofia.elamrani1250@example.com,+569 448 6554277,US,New York,consumer,2023-10-22,20731,2026-10-02 18:58:14
+1251,Noah,Nasser,noah.nasser1251@example.com,+577 581 1325432,GB,Manchester,smb,2022-07-15,12587,2026-10-02 04:39:20
+1252,Arjun,Benali,arjun.benali1252@example.com,+923 845 5462862,SE,Stockholm,smb,2024-03-08,6330,2026-10-02 08:45:09
+1253,Yusuf,El Amrani,yusuf.elamrani1253@example.com,+229 748 1051224,SA,Jeddah,consumer,2026-08-17,20337,2026-10-02 15:35:09
+1254,Sofia,El Amrani,sofia.elamrani1254@example.com,+620 649 4356421,US,New York,smb,2025-05-24,3944,2026-10-02 09:46:03
+1255,Emma,Taylor,emma.taylor1255@example.com,+290 354 7308382,SE,Stockholm,enterprise,2026-08-04,357,2026-10-02 09:16:13
+1256,Omar,Al Mansoori,omar.almansoori1256@example.com,+660 880 8070308,MA,Casablanca,consumer,2024-08-10,4837,2026-10-02 14:40:24
+1257,Leila,Patel,leila.patel1257@example.com,+960 380 8649458,AE,Abu Dhabi,consumer,2025-12-17,19875,2026-10-02 14:18:10
+1258,Sofia,Al Mansoori,sofia.almansoori1258@example.com,+54 988 6478399,AE,Sharjah,smb,2024-01-26,4644,2026-10-02 10:53:46
+1259,Omar,Nilsson,omar.nilsson1259@example.com,+332 505 3986318,MA,Rabat,smb,2026-04-07,1131,2026-10-02 20:18:20
+1260,Fatima,Taylor,fatima.taylor1260@example.com,+741 834 3212357,AE,Abu Dhabi,consumer,2022-05-20,4584,2026-10-02 04:06:33

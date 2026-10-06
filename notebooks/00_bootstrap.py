@@ -70,7 +70,7 @@ if dbutils.widgets.get("import_config") == "true":
 
     # demo data: seed the demo ERP source tables and drop the first demo file (demo project only)
     import os
-    from mdif.demo import demo_schema, is_demo_connection, is_demo_file_dataset, next_demo_file, seed_demo_source
+    from mdif.demo import demo_folder, demo_schema, is_demo_connection, is_demo_file_dataset, next_demo_file, seed_demo_source
 
     for c in bundle.connections:
         if is_demo_connection(c) and c.is_active:
@@ -80,7 +80,7 @@ if dbutils.widgets.get("import_config") == "true":
             incoming = naming.landing_incoming_path(d)
             os.makedirs(incoming, exist_ok=True)
             if not [f for f in os.listdir(incoming) if not f.startswith(".")]:
-                name, data = next_demo_file([])
+                name, data = next_demo_file([], demo_folder(d))
                 Path(incoming, name).write_bytes(data)
                 print(f"dropped demo file {incoming}/{name}")
 

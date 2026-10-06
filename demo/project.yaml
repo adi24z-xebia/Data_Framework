@@ -1,4 +1,7 @@
 # mdif demo project. Runs fully inside Databricks out of the box:
+#   * retail store CSV drops (customers 1,200 / products 1,000 / orders 5,000 rows, day-1 files dropped on
+#     Deploy): run load group store_daily for landing -> Bronze -> DQX -> Silver / quarantine on all three;
+#     Runs > Demo data > "Drop the next demo file" adds day 2 (updates, new rows, a new orders column)
 #   * ERP tables from the built-in demo source <catalog>.mdif_demo_erp (connection erp_demo, seeded on Deploy)
 #   * partner price files dropped into the landing Volume (first file dropped on Deploy)
 # To load the same ERP tables from Azure SQL instead: run demo/sql/01_create_erp_demo.sql there, activate
@@ -27,6 +30,8 @@ source_systems:
     name: Order events (Event Hubs)
   - source_system_code: partner
     name: Partner price files
+  - source_system_code: store
+    name: Retail store exports (CSV)
 
 connections:
   - connection_id: erp_demo
@@ -68,6 +73,10 @@ load_groups:
     max_concurrency: 2
   - load_group_code: files_daily
     cron: "0 0 6 * * ?"
+  - load_group_code: store_daily
+    description: Retail store CSV drops (customers, products, then orders)
+    cron: "0 30 6 * * ?"
+    max_concurrency: 1       # one at a time, in load_sequence: orders check customers / products in Bronze
 
 datasets:
   - dataset_id: erp_customers
@@ -164,6 +173,55 @@ datasets:
     retry_interval_sec: 10   # a new column makes Auto Loader stop once; the retry picks the new schema up
     dq_mode: quarantine
 
+  # Retail store CSV drops: Auto Loader picks up each new file, Bronze merges on the key (day-2 updates
+  # replace day-1 rows), DQ splits each batch into Silver and quarantine.
+  - dataset_id: store_customers
+    source_system_code: store
+    connection_id: partner_files
+    load_group_code: store_daily
+    source_object: customers
+    target_table: store_customers
+    load_type: INCREMENTAL
+    primary_keys: [customer_id]
+    watermark_column: _file_modification_time
+    connector_options: {format: csv, header: true, inferColumnTypes: true,
+                        schemaHints: "customer_id BIGINT, signup_date DATE, updated_at TIMESTAMP",
+                        demo_files: store_customers}
+    load_sequence: 10
+    dq_mode: quarantine
+
+  - dataset_id: store_products
+    source_system_code: store
+    connection_id: partner_files
+    load_group_code: store_daily
+    source_object: products
+    target_table: store_products
+    load_type: INCREMENTAL
+    primary_keys: [product_id]
+    watermark_column: _file_modification_time
+    connector_options: {format: csv, header: true, inferColumnTypes: true,
+                        schemaHints: "product_id BIGINT, unit_price DECIMAL(18,2), cost_price DECIMAL(18,2), launched_on DATE",
+                        demo_files: store_products}
+    load_sequence: 10
+    dq_mode: flag            # every row reaches Silver with _errors / _warnings; nothing quarantined
+
+  - dataset_id: store_orders
+    source_system_code: store
+    connection_id: partner_files
+    load_group_code: store_daily
+    source_object: orders
+    target_table: store_orders
+    load_type: INCREMENTAL
+    primary_keys: [order_id]
+    watermark_column: _file_modification_time
+    connector_options: {format: csv, header: true, inferColumnTypes: true,
+                        schemaHints: "order_id BIGINT, customer_id BIGINT, product_id BIGINT, order_date DATE, ship_date DATE, unit_price DECIMAL(18,2), discount_pct DECIMAL(5,2), order_total DECIMAL(18,2), updated_at TIMESTAMP",
+                        demo_files: store_orders}
+    retry_interval_sec: 10   # day 2 adds coupon_code: Auto Loader stops once on the new column, the retry loads it
+    load_sequence: 20
+    dq_mode: quarantine
+    dq_error_threshold_pct: 15
+
 # Data quality rules (rule_code -> dq.rule_definition; see src/mdif/dq/seeds/rule_definitions.csv).
 # criticality error: row fails (quarantined, or flagged); warn: reported, row still valid.
 dq_rules:
@@ -191,3 +249,40 @@ dq_rules:
   - {dataset_id: erp_invoices, check_name: amount_non_negative, rule_code: non_negative_number, column_name: amount}
   - {dataset_id: erp_invoices, check_name: status_known, rule_code: accepted_values, column_name: status,
      allowed_values: [open, paid]}
+
+  # Retail store CSVs
+  - {dataset_id: store_customers, check_name: first_name_present, rule_code: not_null_not_empty, column_name: first_name}
+  - {dataset_id: store_customers, check_name: email_valid, rule_code: email_basic, column_name: email}
+  - {dataset_id: store_customers, check_name: email_unique, rule_code: uniqueness_key, check_columns: [email]}
+  - {dataset_id: store_customers, check_name: country_known, rule_code: accepted_values, column_name: country_code,
+     allowed_values: [AE, SA, US, GB, SE, MA], criticality: warn}
+  - {dataset_id: store_customers, check_name: segment_known, rule_code: accepted_values, column_name: segment,
+     allowed_values: [consumer, smb, enterprise]}
+  - {dataset_id: store_customers, check_name: signup_not_in_future, rule_code: not_in_future, column_name: signup_date}
+  - {dataset_id: store_customers, check_name: loyalty_non_negative, rule_code: non_negative_number,
+     column_name: loyalty_points}
+
+  - {dataset_id: store_products, check_name: name_present, rule_code: not_null_not_empty, column_name: product_name}
+  - {dataset_id: store_products, check_name: sku_unique, rule_code: uniqueness_key, check_columns: [sku]}
+  - {dataset_id: store_products, check_name: price_non_negative, rule_code: non_negative_number, column_name: unit_price}
+  - {dataset_id: store_products, check_name: cost_not_above_price, rule_code: not_greater_than_other_column,
+     check_columns: [cost_price, unit_price]}
+  - {dataset_id: store_products, check_name: stock_whole_non_negative, rule_code: whole_number, column_name: stock_qty,
+     min_value: 0}
+  - {dataset_id: store_products, check_name: category_known, rule_code: accepted_values, column_name: category,
+     allowed_values: [Electronics, Home, Grocery, Fashion, Sports, Beauty], criticality: warn}
+
+  - {dataset_id: store_orders, check_name: customer_exists, rule_code: reference_lookup, check_columns: [customer_id],
+     lookup_table: store_customers, lookup_columns: [customer_id]}
+  - {dataset_id: store_orders, check_name: product_exists, rule_code: reference_lookup, check_columns: [product_id],
+     lookup_table: store_products, lookup_columns: [product_id]}
+  - {dataset_id: store_orders, check_name: quantity_in_range, rule_code: positive_number_in_range, column_name: quantity,
+     max_value: 100}
+  - {dataset_id: store_orders, check_name: discount_in_range, rule_code: number_between, column_name: discount_pct,
+     min_value: 0, max_value: 0.5}
+  - {dataset_id: store_orders, check_name: status_known, rule_code: accepted_values, column_name: status,
+     allowed_values: [new, paid, shipped, delivered, cancelled]}
+  - {dataset_id: store_orders, check_name: ship_after_order, rule_code: date_ordered,
+     check_columns: [order_date, ship_date], row_filter: "ship_date IS NOT NULL"}
+  - {dataset_id: store_orders, check_name: channel_known, rule_code: accepted_values, column_name: channel,
+     allowed_values: [web, app, store, marketplace], criticality: warn}

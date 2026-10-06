@@ -1,0 +1,1001 @@
+product_id,sku,product_name,category,brand,unit_price,cost_price,stock_qty,is_active,launched_on
+1,BEA-00001,Pure Cream,Beauty,Pure,61.05,29.21,1407,true,2025-07-10
+2,ELE-00002,Arcade Monitor,Electronics,Arcade,473.64,238.83,366,true,2025-01-11
+3,GRO-00003,Oasis Tea 100 bags,Grocery,Oasis,59.17,27.71,923,true,2020-06-21
+4,HOM-00004,Casa Vase,Home,Dune,237.64,133.80,1621,false,2023-04-01
+5,BEA-00005,Pure Serum,Beauty,Glow,179.54,93.37,147,true,2026-07-14
+6,GRO-00006,Fresh Tea 100 bags,Grocery,Oasis,176.35,103.87,623,true,2023-02-26
+7,GRO-00007,Oasis Coffee 500g,Grocery,Fresh,129.19,73.26,1339,true,2024-05-27
+8,GRO-00008,Fresh Tea 100 bags,Grocery,Fresh,114.56,59.76,461,false,2021-03-13
+9,HOM-00009,Dune Rug,Home,Dune,52.44,30.22,222,true,2022-07-30
+10,GRO-00010,Oasis Olive Oil 1L,Grocery,Oasis,56.55,29.73,741,true,2022-04-25
+11,BEA-00011,Pure Shampoo,Beauty,Pure,98.98,65.39,676,true,2025-05-20
+12,GRO-00012,Oasis Dates 1kg,Grocery,Oasis,199.37,151.43,127,true,2020-02-15
+13,ELE-00013,Nimbus Router,Electronics,Arcade,275.19,216.42,398,false,2022-05-31
+14,FAS-00014,Thread T-Shirt,Fashion,Thread,186.24,111.02,91,true,2020-05-23
+15,GRO-00015,Fresh Coffee 500g,Grocery,Oasis,38.03,29.35,124,true,2025-05-05
+16,ELE-00016,Volt Monitor,Electronics,Arcade,80.23,55.62,1118,true,2026-04-25
+17,BEA-00017,Glow Serum,Beauty,Pure,173.87,119.50,122,false,2024-11-06
+18,FAS-00018,Linea Cap,Fashion,Linea,46.23,31.43,1150,true,2025-05-16
+19,GRO-00019,Fresh Coffee 500g,Grocery,Oasis,9.03,6.24,7,true,2020-06-29
+20,FAS-00020,Thread Scarf,Fashion,Linea,141.06,77.62,362,true,2025-02-11
+21,SPO-00021,Peak Dumbbell 5kg,Sports,Peak,43.48,30.75,1420,true,2026-07-04
+22,FAS-00022,Thread Scarf,Fashion,Thread,245.93,168.83,1670,true,2024-11-03
+23,GRO-00023,Fresh Olive Oil 1L,Grocery,Fresh,221.54,134.65,2208,true,2021-11-03
+24,GRO-00024,Oasis Tea 100 bags,Grocery,Fresh,128.07,81.85,653,true,2026-06-07
+25,HOM-00025,Dune Lamp,Home,Dune,206.70,156.73,2053,true,2025-10-29
+26,ELE-00026,Arcade Router,Electronics,Volt,231.48,164.10,1371,true,2023-08-26
+27,GRO-00027,Fresh Tea 100 bags,Grocery,Fresh,138.47,72.93,1438,true,2021-03-11
+28,BEA-00028,Glow Serum,Beauty,Glow,115.05,71.71,295,true,2023-06-09
+29,FAS-00029,Linea Cap,Fashion,Linea,77.81,60.93,782,false,2020-05-07
+30,HOM-00030,Casa Lamp,Home,Dune,48.87,29.73,487,true,2024-01-04
+31,ELE-00031,Nimbus Speaker,Electronics,Nimbus,628.94,365.55,1244,true,2025-05-13
+32,SPO-00032,Peak Yoga Mat,Sports,Peak,13.34,7.50,127,true,2025-04-23
+33,FAS-00033,Linea Jacket,Fashion,Thread,188.97,249.08,2008,true,2024-04-05
+34,ELE-00034,Arcade Headphones,Electronics,Volt,428.96,229.87,385,true,2023-10-13
+35,FAS-00035,Thread Cap,Fashion,Thread,11.48,6.04,1681,true,2021-06-09
+36,BEA-00036,Pure Serum,Beauty,Glow,195.87,119.89,2314,true,2026-01-03
+37,ELE-00037,Volt Router,Electronics,Arcade,230.12,317.71,1850,true,2021-10-28
+38,FAS-00038,Linea T-Shirt,Fashion,Linea,30.09,18.62,1020,false,2021-12-24
+39,ELE-00039,Volt Speaker,Electronics,Arcade,274.14,179.36,2020,true,2024-12-26
+40,ELE-00040,Volt Charger,Electronics,Arcade,94.08,74.57,2478,true,2024-11-29
+41,BEA-00041,Pure Serum,Beauty,Pure,109.20,67.24,1142,true,2024-09-25
+42,ELE-00042,Arcade Speaker,Electronics,Nimbus,238.71,140.95,996,true,2021-07-17
+43,HOM-00043,Casa Rug,Home,Dune,24.34,16.57,2236,true,2022-12-13
+44,BEA-00044,Pure Serum,Beauty,Glow,-48.82,25.94,603,true,2024-05-19
+45,ELE-00045,Volt Headphones,Electronics,Arcade,460.65,314.66,2398,true,2023-05-27
+46,HOM-00046,Casa Pillow,Home,Casa,81.92,42.27,1944,true,2022-05-27
+47,FAS-00047,Linea Scarf,Fashion,Linea,139.60,104.73,595,true,2020-10-05
+48,ELE-00048,Volt Router,Electronics,Nimbus,510.84,380.02,1481,true,2022-12-11
+49,FAS-00049,Thread Jacket,Fashion,Linea,13.60,7.04,1530,true,2022-07-09
+50,HOM-00050,Dune Rug,Home,Casa,121.40,80.08,1178,true,2020-11-03
+51,ELE-00051,Arcade Headphones,Electronics,Arcade,377.33,287.55,596,true,2020-06-12
+52,FAS-00052,Thread Sneakers,Fashion,Thread,72.37,55.85,1924,true,2024-04-30
+53,BEA-00053,Glow Shampoo,Beauty,Pure,148.62,71.61,2005,true,2025-12-22
+54,BEA-00054,Pure Cream,Beauty,Pure,18.54,12.20,933,true,2023-08-20
+55,SPO-00055,Peak Dumbbell 5kg,Sports,Peak,50.24,31.71,1685,true,2024-10-02
+56,HOM-00056,Casa Kettle,Home,Casa,192.77,133.11,1480,true,2026-03-14
+57,FAS-00057,Linea T-Shirt,Fashion,Thread,146.69,98.80,842,true,2023-10-13
+58,BEA-00058,Pure Perfume 50ml,Beauty,Pure,202.97,125.74,1108,true,2025-02-23
+59,HOM-00059,Casa Kettle,Home,Casa,65.92,51.96,2255,true,2020-01-14
+60,GRO-00060,Fresh Tea 100 bags,Grocery,Fresh,232.17,146.01,1722,true,2020-07-27
+61,BEA-00061,Glow Shampoo,Beauty,Pure,245.48,143.71,489,true,2021-05-18
+62,ELE-00062,Volt Speaker,Electronics,Volt,39.81,25.56,1099,true,2021-01-27
+63,BEA-00063,Glow Serum,Beauty,Glow,107.55,52.59,1135,true,2022-09-12
+64,SPO-00064,Peak Bottle,Sports,Stride,152.10,76.52,2267,true,2022-06-19
+65,FAS-00065,Linea Scarf,Fashion,Linea,53.18,34.56,1104,true,2021-05-25
+66,FAS-00066,Thread Cap,Fashion,Linea,57.58,43.89,902,true,2020-01-13
+67,GRO-00067,Fresh Honey 250g,Grocery,Oasis,110.49,58.70,335,true,2024-12-24
+68,BEA-00068,Pure Serum,Beauty,Pure,222.37,116.03,2013,true,2025-11-16
+69,ELE-00069,Arcade Monitor,Electronics,Nimbus,450.63,298.45,1527,true,2020-11-12
+70,BEA-00070,Glow Shampoo,Beauty,Glow,171.77,90.40,1446,true,2022-10-15
+71,HOM-00071,Dune Lamp,Home,Casa,96.72,65.37,264,true,2020-03-30
+72,GRO-00072,Oasis Honey 250g,Grocery,Fresh,91.80,64.58,1737,true,2022-11-10
+73,GRO-00073,Fresh Honey 250g,Grocery,Oasis,93.55,47.62,2398,true,2025-12-14
+74,ELE-00074,Nimbus Headphones,Electronics,Volt,881.31,424.34,-6,true,2026-03-14
+75,SPO-00075,Peak Dumbbell 5kg,Sports,Peak,233.21,116.51,1785,true,2022-01-31
+76,GRO-00076,Oasis Coffee 500g,Grocery,Oasis,44.16,29.47,2345,true,2021-12-21
+77,FAS-00077,Linea Scarf,Fashion,Linea,235.68,172.68,800,true,2020-11-11
+78,ELE-00078,Volt Keyboard,Electronics,Volt,244.33,176.57,2266,true,2022-01-02
+79,HOM-00079,Casa Kettle,Home,Casa,63.67,45.73,2102,true,2025-08-13
+80,ELE-00080,Volt Headphones,Electronics,Nimbus,356.24,179.75,541,true,2024-02-13
+81,GRO-00081,Fresh Coffee 500g,Grocery,Oasis,117.21,82.01,663,true,2020-06-22
+82,FAS-00082,Thread Jacket,Fashion,Thread,36.57,25.13,1617,true,2024-07-12
+83,FAS-00083,Thread Cap,Fashion,Thread,240.64,171.59,2144,true,2021-11-14
+84,FAS-00084,Linea Scarf,Fashion,Linea,34.18,22.56,1505,true,2021-04-18
+85,FAS-00085,Thread Sneakers,Fashion,Linea,97.50,54.61,813,true,2022-06-01
+86,BEA-00086,Pure Perfume 50ml,Beauty,Pure,188.34,110.88,582,false,2022-07-19
+87,GRO-00087,Fresh Honey 250g,Grocery,Fresh,123.23,93.51,1897,true,2020-07-29
+88,HOM-00088,Casa Kettle,Home,Dune,224.57,105.23,1905,true,2024-11-10
+89,GRO-00089,Fresh Dates 1kg,Grocery,Fresh,90.63,42.93,1357,true,2025-09-06
+90,ELE-00090,Arcade Keyboard,Electronics,Nimbus,133.91,63.07,2086,true,2025-11-04
+91,FAS-00091,Thread Sneakers,Fashion,Thread,102.64,56.42,208,true,2026-07-26
+92,FAS-00092,Thread Cap,Fashion,Linea,190.35,130.05,2244,true,2026-05-08
+93,HOM-00093,Dune Kettle,Home,Dune,233.44,164.81,1094,true,2022-03-15
+94,FAS-00094,Linea T-Shirt,Fashion,Linea,71.11,39.54,544,true,2026-05-20
+95,HOM-00095,Dune Rug,Home,Casa,108.45,86.42,669,true,2022-12-23
+96,ELE-00096,Volt Router,Electronics,Nimbus,199.53,97.77,1882,true,2023-11-04
+97,GRO-00097,Fresh Tea 100 bags,Grocery,Fresh,213.10,143.00,1337,true,2025-10-31
+98,SPO-00098,Stride Dumbbell 5kg,Sports,Stride,195.24,117.51,1114,true,2025-09-15
+99,BEA-00099,Glow Cream,Beauty,Pure,247.85,120.77,606,true,2022-06-15
+100,HOM-00100,Casa Lamp,Home,Dune,117.69,69.96,1637,true,2023-09-18
+101,HOM-00101,Dune Lamp,Home,Dune,43.12,33.38,233,true,2024-11-05
+102,FAS-00102,Thread Sneakers,Fashion,Linea,244.65,136.47,1992,true,2025-07-07
+103,FAS-00103,Thread Jacket,Fashion,Linea,148.34,81.63,2500,true,2023-10-08
+104,GRO-00104,Oasis Dates 1kg,Grocery,Oasis,149.58,71.62,34,true,2024-10-21
+105,ELE-00105,Arcade Router,Electronics,Volt,841.13,670.50,8,true,2020-05-13
+106,GRO-00106,Fresh Tea 100 bags,Grocery,Oasis,170.65,79.21,1268,true,2020-06-08
+107,ELE-00107,Arcade Headphones,Electronics,Volt,889.40,646.01,1600,true,2025-07-01
+108,SPO-00108,Stride Bottle,Sports,Stride,74.98,35.45,2482,true,2021-10-06
+109,BEA-00109,Pure Perfume 50ml,Beauty,Pure,130.18,60.04,1387,true,2025-04-20
+110,GRO-00110,Fresh Olive Oil 1L,Grocery,Fresh,238.07,141.96,963,true,2023-06-20
+111,HOM-00111,Casa Rug,Home,Casa,62.45,29.84,2407,true,2021-08-27
+112,FAS-00112,Linea Sneakers,Fashion,Thread,34.15,23.59,2372,true,2025-05-26
+113,ELE-00113,Arcade Router,Electronics,Arcade,837.10,590.39,1239,true,2022-05-09
+114,BEA-00114,Glow Shampoo,Beauty,Glow,11.36,6.48,200,false,2022-10-29
+115,FAS-00115,Thread Sneakers,Fashion,Thread,117.49,58.34,1339,true,2024-09-25
+116,SPO-00116,Stride Yoga Mat,Sports,Stride,217.43,170.47,1703,true,2023-10-02
+117,HOM-00117,Dune Kettle,Home,Casa,62.29,43.74,1711,false,2020-02-07
+118,BEA-00118,Pure Cream,Beauty,Glow,87.71,42.68,2052,true,2021-08-28
+119,BEA-00119,Pure Shampoo,Beauty,Glow,214.87,129.40,161,true,2026-02-19
+120,FAS-00120,Thread T-Shirt,Fashion,Thread,13.99,9.18,257,true,2024-09-05
+121,SPO-00121,Peak Dumbbell 5kg,Sports,Peak,144.26,78.28,158,true,2026-07-01
+122,GRO-00122,Oasis Dates 1kg,Grocery,Oasis,4.06,3.18,1840,true,2020-01-10
+123,ELE-00123,Nimbus Keyboard,Electronics,Arcade,722.74,562.99,66,true,2023-06-08
+124,BEA-00124,Glow Cream,Beauty,Glow,15.65,11.73,1593,true,2023-09-07
+125,BEA-00125,Pure Serum,Beauty,Pure,52.46,35.48,1965,false,2021-06-15
+126,BEA-00126,Pure Cream,Beauty,Pure,66.77,33.83,1746,true,2021-11-02
+127,GRO-00127,Oasis Dates 1kg,Grocery,Oasis,79.44,60.03,13,true,2020-09-27
+128,GRO-00128,Oasis Honey 250g,Grocery,Fresh,241.39,118.89,2189,true,2021-05-15
+129,SPO-00129,Stride Bottle,Sports,Stride,71.74,41.15,1588,true,2026-02-11
+130,BEA-00130,Glow Serum,Beauty,Glow,7.50,3.76,656,true,2025-12-30
+131,BEA-00131,Pure Shampoo,Beauty,Pure,89.79,43.66,2098,true,2024-07-06
+132,HOM-00132,Dune Vase,Home,Casa,156.41,123.82,928,true,2025-07-17
+133,FAS-00133,Thread Scarf,Fashion,Linea,-98.66,45.65,770,false,2023-12-26
+134,BEA-00134,Pure Shampoo,Beauty,Glow,233.68,184.46,1898,true,2021-01-28
+135,SPO-00135,Stride Racket,Sports,Peak,192.23,123.75,2259,true,2023-10-27
+136,ELE-00136,Arcade Speaker,Electronics,Volt,708.17,396.02,-20,true,2021-03-12
+137,BEA-00137,Glow Cream,Beauty,Pure,241.13,192.84,1149,true,2024-08-14
+138,SPO-00138,Peak Bottle,Sports,Peak,92.85,55.00,107,true,2023-09-04
+139,ELE-00139,Arcade Keyboard,Electronics,Arcade,782.95,585.69,1484,true,2022-12-18
+140,GRO-00140,Oasis Tea 100 bags,Grocery,Oasis,222.44,145.43,322,true,2023-02-06
+141,SPO-00141,Stride Bottle,Sports,Peak,189.45,91.91,1653,true,2020-06-15
+142,FAS-00142,Thread Sneakers,Fashion,Linea,25.96,12.93,386,true,2020-01-17
+143,FAS-00143,Thread Jacket,Fashion,Linea,13.50,7.32,2420,true,2022-10-11
+144,HOM-00144,Casa Lamp,Home,Dune,48.73,25.65,518,true,2025-09-18
+145,FAS-00145,Thread Cap,Fashion,Linea,4.31,2.68,974,false,2022-05-14
+146,FAS-00146,Thread Sneakers,Fashion,Linea,50.54,29.90,2419,true,2026-06-26
+147,HOM-00147,Casa Pillow,Home,Dune,155.25,105.09,2038,false,2021-04-14
+148,HOM-00148,Casa Vase,Home,Casa,187.46,137.79,2376,true,2022-10-16
+149,ELE-00149,Volt Router,Electronics,Volt,210.08,148.30,1616,true,2022-06-12
+150,ELE-00150,Arcade Charger,Electronics,Arcade,518.39,253.37,56,true,2023-10-30
+151,HOM-00151,Casa Kettle,Home,Dune,39.31,31.13,1551,true,2023-01-31
+152,HOM-00152,Casa Rug,Home,Dune,214.87,123.25,994,true,2023-01-26
+153,GRO-00153,Fresh Coffee 500g,Grocery,Oasis,3.76,2.72,244,true,2025-11-17
+154,FAS-00154,Thread Scarf,Fashion,Thread,30.27,16.58,1745,true,2025-04-22
+155,SPO-00155,Peak Bottle,Sports,Peak,19.13,12.92,1840,true,2023-02-02
+156,FAS-00156,Thread Scarf,Fashion,Thread,69.60,53.36,70,true,2025-06-13
+157,SPO-00157,Stride Yoga Mat,Sports,Peak,128.90,90.54,2138,true,2021-02-08
+158,BEA-00158,Pure Shampoo,Beauty,Glow,130.57,61.63,438,true,2023-03-04
+159,HOM-00159,Casa Pillow,Home,Casa,190.16,95.50,80,true,2026-03-18
+160,GRO-00160,Oasis Coffee 500g,Grocery,Oasis,3.36,2.37,1740,true,2023-01-18
+161,BEA-00161,Pure Serum,TBD,Pure,102.28,62.92,803,true,2023-08-23
+162,GRO-00162,Oasis Tea 100 bags,Grocery,Fresh,119.43,74.36,1764,true,2020-03-08
+163,ELE-00163,Volt Charger,Electronics,Nimbus,509.95,384.14,839,true,2025-12-31
+164,ELE-00164,Arcade Monitor,Electronics,Arcade,95.05,100.41,878,true,2021-01-31
+165,SPO-00165,Peak Racket,Sports,Stride,104.06,50.23,969,true,2021-01-18
+166,SPO-00166,Stride Yoga Mat,Sports,Peak,135.61,93.73,2216,true,2020-01-27
+167,FAS-00167,Linea Jacket,Fashion,Thread,204.82,99.34,2063,true,2026-06-15
+168,FAS-00168,Thread Jacket,Fashion,Linea,175.01,210.26,399,true,2026-05-30
+169,HOM-00169,Casa Lamp,Home,Casa,206.11,106.88,856,true,2023-04-23
+170,BEA-00170,Glow Serum,Beauty,Glow,114.02,80.27,836,true,2023-05-12
+171,FAS-00171,Linea Scarf,Fashion,Thread,41.02,23.89,701,true,2025-12-23
+172,FAS-00172,Linea Scarf,Fashion,Linea,29.81,15.02,444,true,2021-11-11
+173,SPO-00173,Peak Racket,Sports,Stride,179.29,132.69,2434,true,2026-05-12
+174,FAS-00174,Thread Sneakers,Fashion,Thread,107.95,58.41,877,true,2020-03-23
+175,GRO-00175,Fresh Dates 1kg,Grocery,Oasis,95.75,69.78,519,true,2022-07-30
+176,SPO-00176,Stride Racket,Sports,Peak,237.54,182.49,-12,true,2021-07-07
+177,SPO-00177,Stride Dumbbell 5kg,Sports,Stride,219.32,137.72,2485,true,2020-10-30
+178,SPO-00178,Stride Bottle,Sports,Peak,23.64,13.39,557,true,2020-06-29
+179,HOM-00179,Casa Lamp,Home,Casa,37.51,25.08,292,true,2026-02-17
+180,GRO-00180,Fresh Olive Oil 1L,Grocery,Oasis,116.84,53.93,47,true,2020-04-09
+181,BEA-00181,Pure Perfume 50ml,Beauty,Glow,10.50,5.03,779,true,2021-02-06
+182,SPO-00182,Stride Yoga Mat,Sports,Stride,162.94,129.69,1281,true,2021-04-16
+183,SPO-00183,Peak Bottle,Sports,Stride,162.46,77.94,605,true,2026-06-18
+184,GRO-00184,Oasis Coffee 500g,Grocery,Oasis,124.31,91.81,1183,true,2020-06-22
+185,FAS-00185,Thread Jacket,Fashion,Linea,12.97,6.04,200,false,2022-12-06
+186,FAS-00186,Thread T-Shirt,Fashion,Thread,88.30,62.11,1126,true,2024-07-17
+187,ELE-00187,Volt Speaker,Electronics,Arcade,214.51,113.64,1317,true,2020-07-19
+188,HOM-00188,Dune Lamp,Home,Casa,196.93,131.70,217,true,2022-09-11
+189,SPO-00189,Peak Yoga Mat,Sports,Stride,140.89,69.60,248,true,2020-07-11
+190,FAS-00190,Linea Cap,Fashion,Linea,65.45,35.45,1059,true,2021-12-27
+191,FAS-00191,Linea Cap,Fashion,Linea,126.12,73.44,768,true,2020-09-19
+192,HOM-00192,Casa Rug,Home,Dune,41.25,27.50,1208,true,2025-11-06
+193,BEA-00193,Pure Shampoo,Beauty,Pure,167.74,84.79,994,true,2021-06-18
+194,BEA-00194,Pure Perfume 50ml,Beauty,Glow,211.72,118.21,1031,true,2020-06-16
+195,GRO-00195,Fresh Coffee 500g,Grocery,Fresh,236.53,184.77,1530,true,2020-06-22
+196,HOM-00196,Dune Kettle,Home,Casa,181.12,100.13,95,true,2025-04-08
+197,FAS-00197,Thread Cap,Fashion,Linea,198.65,143.07,446,true,2026-03-27
+198,SPO-00198,Peak Bottle,Sports,Stride,47.08,67.22,252,true,2023-10-24
+199,ELE-00199,Nimbus Charger,Electronics,Volt,893.83,688.94,855,true,2023-12-25
+200,SPO-00200,Peak Yoga Mat,Sports,Peak,66.66,46.99,579,true,2021-01-03
+201,SPO-00201,Peak Yoga Mat,Sports,Stride,115.32,76.37,813,true,2021-01-09
+202,HOM-00202,Casa Pillow,Home,Dune,124.67,99.71,160,true,2020-05-22
+203,ELE-00203,Arcade Keyboard,Electronics,Nimbus,826.56,591.35,1341,true,2021-01-25
+204,SPO-00204,Stride Yoga Mat,Sports,Stride,215.02,112.47,108,true,2020-04-30
+205,GRO-00205,Oasis Tea 100 bags,Grocery,Oasis,195.32,145.15,2145,true,2022-09-28
+206,GRO-00206,Fresh Olive Oil 1L,Grocery,Fresh,119.65,88.31,2441,true,2024-08-28
+207,SPO-00207,Peak Bottle,Sports,Peak,170.99,84.96,237,true,2020-10-17
+208,SPO-00208,Peak Yoga Mat,Sports,Peak,160.90,85.12,1626,true,2023-11-05
+209,SPO-00209,Peak Dumbbell 5kg,Sports,Stride,37.41,27.51,645,true,2025-09-02
+210,HOM-00210,Dune Kettle,Home,Dune,114.47,54.59,1045,true,2023-04-19
+211,SPO-00211,Stride Bottle,Sports,Stride,103.59,74.82,1382,true,2024-06-07
+212,BEA-00212,Glow Serum,Beauty,Glow,14.45,8.66,73,true,2022-03-01
+213,ELE-00213,Volt Speaker,Electronics,Nimbus,469.67,276.75,2488,true,2020-04-21
+214,BEA-00214,Pure Perfume 50ml,Beauty,Glow,115.54,90.52,895,true,2023-10-26
+215,FAS-00215,Linea Jacket,Fashion,Linea,128.74,79.80,1987,true,2026-04-18
+216,HOM-00216,Dune Kettle,Home,Casa,156.43,76.74,1245,true,2020-01-21
+217,FAS-00217,Thread Sneakers,Fashion,Linea,195.72,120.74,2253,true,2025-12-05
+218,ELE-00218,Arcade Speaker,Electronics,Arcade,193.13,135.84,218,true,2024-02-26
+219,BEA-00219,Glow Cream,Beauty,Glow,7.46,5.45,1170,true,2020-03-05
+220,FAS-00220,Linea Jacket,Fashion,Thread,248.00,178.14,2345,true,2023-04-29
+221,BEA-00221,Pure Serum,Beauty,Pure,152.35,76.30,1499,true,2026-05-18
+222,GRO-00222,Fresh Dates 1kg,Grocery,Fresh,142.64,92.62,796,true,2022-02-18
+223,HOM-00223,Casa Pillow,Home,Dune,75.72,49.02,224,true,2020-04-04
+224,FAS-00224,Linea Jacket,Fashion,Thread,41.29,32.63,125,true,2021-12-13
+225,GRO-00225,Oasis Tea 100 bags,Grocery,Oasis,141.73,79.94,2467,true,2022-09-26
+226,SPO-00226,Stride Bottle,Sports,Stride,37.22,28.44,1669,true,2021-04-27
+227,BEA-00227,Pure Cream,Beauty,Glow,142.87,91.76,603,true,2024-01-09
+228,HOM-00228,Dune Lamp,Home,Dune,110.23,71.71,1411,true,2020-10-25
+229,HOM-00229,Dune Pillow,Home,Casa,6.69,4.58,596,true,2025-12-04
+230,GRO-00230,Oasis Olive Oil 1L,Grocery,Oasis,245.18,177.03,1632,true,2022-09-12
+231,GRO-00231,,Grocery,Oasis,212.89,157.83,672,true,2022-07-05
+232,BEA-00232,Pure Shampoo,Beauty,Pure,213.50,100.75,225,true,2024-05-04
+233,ELE-00233,Volt Keyboard,Electronics,Nimbus,75.85,56.00,104,false,2020-09-28
+234,ELE-00234,Nimbus Headphones,Electronics,Nimbus,552.02,370.10,-27,true,2023-08-09
+235,HOM-00235,Casa Vase,Home,Dune,216.14,145.84,588,false,2024-02-17
+236,GRO-00236,Fresh Honey 250g,Grocery,Fresh,69.72,45.99,1600,true,2025-01-13
+237,BEA-00237,Pure Perfume 50ml,Beauty,Glow,102.60,58.54,2275,true,2025-07-08
+238,FAS-00238,Linea Scarf,Fashion,Linea,230.94,166.09,1079,false,2025-11-16
+239,GRO-00239,Oasis Coffee 500g,Grocery,Oasis,19.59,11.93,365,true,2023-07-10
+240,HOM-00240,Dune Lamp,Home,Dune,53.05,33.99,324,true,2022-04-19
+241,HOM-00241,Casa Vase,Home,Casa,170.47,76.74,461,true,2024-09-24
+242,SPO-00242,Peak Dumbbell 5kg,Sports,Peak,244.95,152.73,2348,true,2024-03-20
+243,HOM-00243,Dune Kettle,TBD,Dune,113.53,74.63,690,true,2023-08-16
+244,GRO-00244,Oasis Honey 250g,Grocery,Fresh,129.04,70.93,216,true,2022-04-19
+245,ELE-00245,Arcade Headphones,Electronics,Volt,360.33,276.29,2046,true,2021-11-28
+246,ELE-00246,Volt Router,Electronics,Volt,15.57,11.79,2412,true,2022-01-17
+247,HOM-00247,Dune Rug,Home,Dune,67.49,47.72,2012,true,2024-11-28
+248,FAS-00248,Linea Cap,Fashion,Linea,217.05,164.27,2110,true,2023-07-28
+249,GRO-00249,Fresh Dates 1kg,Grocery,Fresh,59.54,43.16,2410,true,2024-10-21
+250,ELE-00250,Arcade Headphones,Electronics,Nimbus,409.86,307.93,2033,true,2024-07-17
+251,HOM-00251,Casa Kettle,Home,Casa,215.44,125.31,588,true,2021-12-01
+252,BEA-00252,Glow Serum,Beauty,Pure,89.28,61.39,1499,false,2023-10-04
+253,FAS-00253,Thread Jacket,Fashion,Linea,234.45,165.61,2141,true,2021-12-14
+254,SPO-00254,Peak Racket,Sports,Stride,37.27,24.04,2188,true,2023-01-04
+255,SPO-00255,Peak Yoga Mat,Sports,Stride,153.41,75.85,154,true,2020-05-18
+256,BEA-00256,Pure Cream,Beauty,Pure,183.22,124.03,1221,true,2023-10-15
+257,SPO-00257,Stride Yoga Mat,Sports,Peak,129.51,74.00,2235,true,2020-05-26
+258,FAS-00258,Linea Scarf,Fashion,Thread,25.64,35.60,1956,true,2022-02-03
+259,GRO-00259,Oasis Tea 100 bags,Grocery,Oasis,96.97,68.05,1889,true,2025-12-19
+260,SPO-00260,Peak Racket,Sports,Stride,40.03,29.74,530,true,2026-06-20
+261,BEA-00261,Pure Serum,Beauty,Pure,12.43,8.39,972,true,2023-01-08
+262,BEA-00262,Pure Shampoo,Beauty,Pure,224.00,318.11,1359,true,2026-05-20
+263,HOM-00263,Casa Kettle,Home,Dune,72.06,39.19,747,true,2024-05-29
+264,FAS-00264,Thread Cap,Fashion,Thread,51.44,26.49,1010,true,2021-06-29
+265,BEA-00265,Pure Shampoo,Beauty,Glow,145.29,109.43,796,true,2026-06-03
+266,GRO-00266,Fresh Dates 1kg,Grocery,Fresh,103.01,53.08,1383,true,2025-06-02
+267,GRO-00267,Oasis Honey 250g,Grocery,Oasis,99.10,74.71,910,true,2024-02-24
+268,SPO-00268,Peak Bottle,Sports,Peak,29.23,13.42,2005,true,2024-05-01
+269,SPO-00269,Peak Racket,Sports,Peak,83.12,61.40,918,false,2023-06-09
+270,ELE-00270,Arcade Keyboard,Electronics,Volt,790.34,611.89,463,true,2025-06-06
+271,HOM-00271,Dune Vase,Home,Casa,131.82,71.74,154,true,2024-01-31
+272,GRO-00272,Fresh Honey 250g,Grocery,Oasis,24.79,13.99,1342,true,2022-06-06
+273,GRO-00273,Oasis Honey 250g,Grocery,Fresh,155.99,109.93,2148,true,2024-10-11
+274,GRO-00274,Fresh Coffee 500g,Grocery,Oasis,14.31,7.86,356,false,2023-12-20
+275,FAS-00275,Linea Cap,Fashion,Thread,155.08,100.26,2478,true,2021-06-23
+276,ELE-00276,Volt Charger,Electronics,Arcade,246.70,156.50,1426,true,2021-07-14
+277,SPO-00277,Peak Racket,Sports,Stride,202.85,159.12,2390,true,2025-01-16
+278,GRO-00278,Oasis Coffee 500g,Grocery,Fresh,76.77,53.52,2089,true,2023-02-19
+279,GRO-00279,Fresh Olive Oil 1L,Grocery,Fresh,184.02,133.54,1179,true,2021-06-11
+280,SPO-00280,Stride Racket,Sports,Peak,227.89,104.58,25,true,2020-06-24
+281,GRO-00281,Oasis Tea 100 bags,Grocery,Oasis,95.01,45.17,968,true,2021-04-19
+282,GRO-00282,Oasis Olive Oil 1L,Grocery,Fresh,20.10,12.43,2137,true,2024-10-09
+283,HOM-00283,Dune Kettle,Home,Dune,171.45,128.23,2149,true,2024-04-29
+284,BEA-00284,Pure Perfume 50ml,Beauty,Pure,124.19,75.40,1806,true,2023-04-13
+285,HOM-00285,Casa Kettle,Home,Casa,187.48,144.68,1179,true,2020-10-12
+286,HOM-00286,Casa Rug,Home,Casa,177.77,132.03,517,true,2021-08-09
+287,BEA-00287,Pure Serum,Beauty,Glow,4.75,2.76,33,true,2025-10-29
+288,GRO-00288,Oasis Tea 100 bags,Grocery,Fresh,123.92,70.73,2181,true,2025-04-15
+289,BEA-00289,Pure Perfume 50ml,Beauty,Glow,24.51,18.75,1966,true,2022-12-02
+290,GRO-00290,Fresh Honey 250g,Grocery,Oasis,141.82,82.63,2339,true,2023-08-25
+291,ELE-00291,Arcade Router,Electronics,Nimbus,461.30,269.33,2268,true,2021-02-22
+292,SPO-00292,Peak Yoga Mat,Sports,Peak,217.65,111.32,1872,true,2022-03-23
+293,BEA-00293,Glow Serum,Beauty,Pure,182.89,93.94,635,true,2026-05-10
+294,HOM-00294,Casa Lamp,Home,Dune,186.03,135.76,2396,true,2023-05-26
+295,SPO-00295,Stride Bottle,Sports,Peak,38.54,26.82,1001,true,2026-01-21
+296,SPO-00296,Peak Racket,Sports,Stride,235.10,146.04,1896,true,2025-07-12
+297,FAS-00297,Linea Cap,Fashion,Thread,74.59,40.38,1039,true,2025-08-02
+298,GRO-00127,Pure Shampoo,Beauty,Glow,31.77,16.37,714,true,2021-10-25
+299,BEA-00299,Pure Shampoo,Beauty,Glow,225.56,118.42,1338,true,2026-04-05
+300,SPO-00300,Stride Yoga Mat,Sports,Stride,63.03,31.34,1492,true,2020-08-10
+301,HOM-00301,Casa Kettle,Home,Dune,12.30,8.15,1907,true,2025-09-03
+302,FAS-00302,Linea Sneakers,Fashion,Thread,89.28,45.95,2191,true,2020-09-06
+303,ELE-00303,Nimbus Speaker,Electronics,Volt,184.19,142.36,335,true,2026-06-08
+304,FAS-00304,Linea Scarf,Fashion,Linea,19.40,8.89,611,true,2021-11-16
+305,BEA-00305,Pure Serum,Beauty,Glow,235.63,131.00,1957,true,2025-09-25
+306,SPO-00306,Stride Racket,Sports,Peak,206.34,98.82,2430,true,2021-04-16
+307,ELE-00307,Arcade Charger,Electronics,Volt,571.06,298.40,483,true,2025-02-28
+308,BEA-00308,Glow Serum,Unknown,Glow,37.49,18.35,1649,true,2022-01-10
+309,BEA-00309,Glow Cream,Beauty,Pure,10.88,14.85,810,true,2022-05-26
+310,FAS-00310,Linea Cap,Fashion,Linea,96.93,66.02,1865,true,2023-05-19
+311,ELE-00311,Nimbus Charger,Electronics,Volt,137.22,66.08,93,true,2024-06-05
+312,HOM-00312,Casa Vase,Home,Dune,230.72,183.12,614,true,2024-03-18
+313,SPO-00313,Peak Bottle,Sports,Peak,50.83,37.81,270,true,2020-01-06
+314,HOM-00314,Dune Rug,Home,Dune,179.77,132.71,398,true,2025-02-01
+315,GRO-00315,Fresh Tea 100 bags,Grocery,Fresh,50.12,32.02,1586,true,2021-06-17
+316,ELE-00316,Volt Router,Electronics,Volt,235.64,108.15,1973,true,2024-09-26
+317,SPO-00317,Stride Racket,Sports,Peak,43.00,20.26,2453,true,2024-12-19
+318,ELE-00318,Arcade Headphones,Electronics,Nimbus,389.81,206.55,518,true,2025-12-15
+319,ELE-00319,Nimbus Charger,Electronics,Arcade,310.12,335.63,31,true,2023-03-15
+320,ELE-00320,Nimbus Monitor,Electronics,Arcade,555.68,427.86,1849,true,2023-06-16
+321,GRO-00321,Fresh Olive Oil 1L,Grocery,Fresh,112.37,67.29,706,true,2022-10-26
+322,ELE-00322,Nimbus Monitor,Electronics,Nimbus,125.76,56.71,180,true,2021-04-30
+323,SPO-00323,Stride Yoga Mat,Sports,Peak,33.29,21.43,411,true,2023-02-05
+324,ELE-00324,Nimbus Keyboard,Electronics,Volt,441.62,282.87,2117,true,2024-02-09
+325,HOM-00325,Casa Kettle,Home,Casa,149.41,91.47,800,true,2024-07-31
+326,HOM-00326,Casa Kettle,Home,Casa,16.31,12.87,1178,true,2025-12-13
+327,FAS-00327,Thread Scarf,Fashion,Linea,77.16,53.74,101,false,2024-11-17
+328,SPO-00328,Peak Racket,Sports,Peak,215.27,149.87,2441,true,2020-05-01
+329,SPO-00329,Stride Dumbbell 5kg,Sports,Peak,4.35,2.20,1800,true,2024-11-26
+330,FAS-00330,Linea Sneakers,Fashion,Linea,-206.33,130.73,566,true,2025-04-29
+331,ELE-00331,Nimbus Monitor,Electronics,Nimbus,881.90,427.77,1353,true,2020-04-12
+332,ELE-00332,Arcade Monitor,Electronics,Arcade,48.37,29.68,1033,false,2022-12-11
+333,SPO-00333,Stride Bottle,Unknown,Stride,192.76,108.00,269,true,2021-12-06
+334,SPO-00334,Peak Racket,Sports,Peak,126.95,91.93,2167,true,2022-07-05
+335,HOM-00335,Dune Lamp,Home,Dune,117.42,68.55,2279,true,2021-02-22
+336,FAS-00336,Linea Scarf,Fashion,Thread,239.00,131.53,201,true,2026-05-27
+337,HOM-00337,Dune Pillow,Home,Casa,208.24,109.08,2111,true,2023-03-30
+338,ELE-00338,Nimbus Headphones,Electronics,Volt,896.12,626.41,1081,true,2024-10-30
+339,BEA-00339,Glow Shampoo,Beauty,Glow,37.47,23.62,2214,true,2021-03-08
+340,ELE-00340,Arcade Router,Electronics,Arcade,757.40,348.10,1062,true,2026-02-13
+341,ELE-00341,Arcade Router,Electronics,Arcade,213.98,139.10,2439,true,2026-07-22
+342,HOM-00342,Casa Pillow,Home,Casa,224.67,158.58,2201,true,2023-04-01
+343,SPO-00343,Stride Racket,Sports,Peak,10.54,5.86,566,true,2021-05-07
+344,GRO-00344,Oasis Tea 100 bags,Grocery,Fresh,131.92,104.27,1531,true,2020-02-17
+345,ELE-00345,Nimbus Keyboard,Electronics,Volt,731.25,436.25,1311,true,2021-01-18
+346,HOM-00346,Dune Vase,Home,Casa,211.00,117.07,1651,true,2020-12-10
+347,SPO-00347,Peak Dumbbell 5kg,Sports,Peak,223.07,144.08,2067,true,2024-05-25
+348,BEA-00348,Pure Serum,Beauty,Pure,232.76,108.26,1452,true,2021-04-27
+349,ELE-00349,Nimbus Headphones,Electronics,Nimbus,711.73,426.68,2024,true,2022-10-13
+350,GRO-00350,Oasis Olive Oil 1L,Grocery,Fresh,169.53,97.30,1885,true,2024-06-18
+351,BEA-00351,Pure Cream,Beauty,Pure,14.16,18.40,1018,true,2024-10-24
+352,GRO-00352,Fresh Dates 1kg,Grocery,Oasis,40.47,26.16,418,true,2021-10-16
+353,GRO-00353,Oasis Honey 250g,Grocery,Fresh,146.26,93.59,512,false,2026-06-08
+354,HOM-00354,Dune Vase,Home,Casa,68.68,45.67,1785,true,2022-11-24
+355,HOM-00355,Dune Vase,Home,Casa,247.68,148.29,259,true,2020-10-29
+356,ELE-00356,Arcade Charger,Electronics,Nimbus,529.09,360.53,2456,true,2021-10-30
+357,HOM-00357,Casa Rug,Home,Casa,179.54,110.65,1669,true,2023-10-31
+358,HOM-00358,Dune Kettle,Home,Casa,13.82,8.16,89,true,2024-01-15
+359,GRO-00359,Fresh Coffee 500g,Grocery,Fresh,188.37,92.98,398,true,2020-05-09
+360,BEA-00360,Glow Shampoo,Beauty,Pure,74.42,55.50,1925,true,2025-06-06
+361,BEA-00361,Glow Cream,Beauty,Glow,19.14,12.28,11,true,2025-03-06
+362,HOM-00362,Casa Pillow,Home,Dune,26.93,16.02,428,true,2023-08-30
+363,FAS-00363,Thread Cap,Fashion,Thread,157.77,105.04,2205,true,2022-10-16
+364,SPO-00364,Peak Bottle,Sports,Peak,100.77,65.35,369,true,2022-12-05
+365,BEA-00365,Glow Perfume 50ml,Beauty,Glow,15.18,7.14,1956,true,2022-10-06
+366,FAS-00366,Linea Sneakers,Fashion,Linea,222.62,105.66,321,true,2020-09-10
+367,SPO-00367,Peak Dumbbell 5kg,Sports,Peak,135.84,76.08,1682,true,2021-05-30
+368,SPO-00368,Peak Yoga Mat,Sports,Peak,67.20,41.66,201,false,2026-06-02
+369,HOM-00369,Dune Rug,Home,Casa,76.78,42.43,1541,true,2023-01-27
+370,BEA-00370,Pure Shampoo,Beauty,Pure,215.81,128.12,1338,true,2022-12-09
+371,GRO-00371,Fresh Honey 250g,Grocery,Fresh,80.74,45.94,119,true,2023-06-17
+372,HOM-00372,Casa Pillow,Home,Casa,50.50,27.01,1513,true,2024-07-14
+373,HOM-00373,Casa Pillow,Home,Dune,214.01,148.78,221,true,2023-09-30
+374,GRO-00374,Oasis Dates 1kg,Grocery,Fresh,59.54,30.13,764,true,2021-09-15
+375,FAS-00375,Thread Jacket,Fashion,Thread,108.76,118.93,1294,true,2024-05-17
+376,GRO-00376,Oasis Dates 1kg,Grocery,Fresh,178.16,136.96,2061,true,2022-10-25
+377,SPO-00377,Stride Yoga Mat,Sports,Stride,160.94,78.53,2411,true,2024-06-10
+378,FAS-00378,Linea Scarf,Fashion,Linea,247.93,126.57,2439,true,2024-01-07
+379,ELE-00379,Nimbus Monitor,Electronics,Volt,838.09,668.78,1673,true,2021-11-03
+380,FAS-00380,Linea Scarf,Fashion,Linea,21.81,11.37,1029,true,2025-05-14
+381,FAS-00381,Thread Cap,Fashion,Linea,88.39,54.04,1435,true,2021-11-22
+382,GRO-00382,Oasis Olive Oil 1L,Grocery,Oasis,237.15,116.96,2283,true,2022-08-10
+383,GRO-00383,Fresh Dates 1kg,Grocery,Oasis,92.42,63.45,1758,true,2024-02-13
+384,FAS-00384,Linea Scarf,Fashion,Linea,86.62,42.36,792,true,2025-01-06
+385,SPO-00385,Peak Yoga Mat,Sports,Peak,154.85,93.44,1630,true,2022-09-21
+386,BEA-00386,Glow Shampoo,Beauty,Glow,161.45,74.39,2273,true,2021-11-26
+387,FAS-00387,Linea Cap,Fashion,Linea,90.35,65.99,275,true,2024-05-04
+388,ELE-00388,Arcade Router,Electronics,Volt,231.67,106.94,2493,true,2022-07-29
+389,SPO-00389,Stride Bottle,Sports,Stride,127.25,198.06,940,true,2020-02-18
+390,BEA-00390,Glow Serum,Beauty,Pure,197.60,119.39,2069,true,2020-10-01
+391,GRO-00391,Fresh Olive Oil 1L,Grocery,Fresh,247.26,190.61,-35,true,2024-10-17
+392,HOM-00392,Dune Lamp,Home,Dune,205.40,135.76,890,true,2026-03-12
+393,BEA-00393,Pure Perfume 50ml,Beauty,Glow,172.50,86.51,1869,true,2025-09-30
+394,SPO-00394,Peak Dumbbell 5kg,Sports,Stride,184.63,102.86,1288,true,2021-06-28
+395,ELE-00395,Nimbus Router,Electronics,Volt,248.99,134.16,952,false,2021-01-01
+396,SPO-00396,Peak Bottle,Sports,Stride,136.49,74.21,834,true,2022-07-16
+397,HOM-00397,Casa Vase,Home,Casa,131.80,66.27,461,true,2026-03-01
+398,FAS-00398,Linea Cap,Fashion,Linea,230.23,182.85,2117,true,2020-07-21
+399,SPO-00399,Stride Dumbbell 5kg,Sports,Stride,231.26,107.69,479,false,2022-07-31
+400,ELE-00400,Arcade Keyboard,Electronics,Nimbus,17.60,10.76,1554,true,2020-05-02
+401,BEA-00401,Pure Shampoo,Beauty,Glow,150.43,68.28,342,true,2022-02-14
+402,ELE-00402,Arcade Charger,Electronics,Arcade,262.02,144.45,1307,true,2020-12-14
+403,ELE-00403,Nimbus Monitor,Electronics,Arcade,708.19,477.70,798,true,2024-07-31
+404,SPO-00404,Stride Yoga Mat,Sports,Stride,81.15,42.16,69,true,2024-07-13
+405,ELE-00405,Nimbus Speaker,Electronics,Arcade,-334.94,219.69,1792,true,2023-09-19
+406,BEA-00406,Pure Shampoo,Beauty,Pure,14.38,7.82,302,false,2024-05-28
+407,GRO-00407,Oasis Coffee 500g,Grocery,Fresh,217.27,97.89,1830,true,2021-02-15
+408,SPO-00408,Peak Yoga Mat,Sports,Stride,69.41,40.16,2300,true,2024-10-26
+409,HOM-00409,Casa Pillow,Home,Dune,75.67,38.27,2485,true,2020-03-04
+410,SPO-00410,Stride Racket,Sports,Peak,110.06,79.63,297,true,2024-02-28
+411,FAS-00411,Thread T-Shirt,Fashion,Thread,47.61,36.37,95,true,2022-08-27
+412,ELE-00412,Arcade Speaker,Electronics,Nimbus,122.03,91.19,2138,true,2022-02-04
+413,GRO-00413,Oasis Tea 100 bags,Grocery,Fresh,244.51,190.00,298,true,2024-01-19
+414,GRO-00414,Oasis Honey 250g,Grocery,Fresh,242.96,148.19,369,true,2021-07-19
+415,FAS-00415,Linea T-Shirt,Fashion,Linea,151.72,83.16,2492,true,2024-07-07
+416,FAS-00416,Linea Scarf,Fashion,Thread,68.77,38.99,2406,true,2020-08-06
+417,GRO-00417,Fresh Olive Oil 1L,Grocery,Oasis,181.09,88.16,2267,true,2023-04-17
+418,ELE-00418,Arcade Charger,Electronics,Volt,289.11,215.60,579,true,2024-02-12
+419,ELE-00419,Volt Router,Electronics,Volt,640.15,302.27,1635,true,2023-11-02
+420,ELE-00420,Volt Charger,Electronics,Nimbus,415.04,309.90,1925,true,2025-08-22
+421,SPO-00421,Peak Yoga Mat,Sports,Stride,153.92,74.06,2130,true,2025-10-17
+422,BEA-00422,Pure Perfume 50ml,Beauty,Glow,67.67,33.68,1719,true,2026-01-30
+423,GRO-00423,Oasis Dates 1kg,Grocery,Fresh,4.54,3.54,241,true,2026-06-10
+424,ELE-00424,Nimbus Headphones,Electronics,Arcade,550.55,264.35,761,true,2020-06-27
+425,HOM-00425,Dune Lamp,Home,Casa,236.91,123.16,134,true,2024-10-28
+426,BEA-00426,Pure Cream,Beauty,Glow,6.63,5.02,2351,true,2026-04-20
+427,BEA-00427,Glow Shampoo,Beauty,Pure,75.38,49.57,2347,true,2024-08-15
+428,SPO-00428,Peak Yoga Mat,Sports,Peak,66.50,49.39,360,true,2025-10-09
+429,FAS-00429,Thread Cap,TBD,Linea,52.94,27.77,289,false,2023-09-23
+430,SPO-00430,Peak Dumbbell 5kg,Sports,Stride,167.00,79.17,1215,true,2024-01-14
+431,SPO-00431,Stride Bottle,Sports,Stride,191.69,114.48,247,true,2023-01-23
+432,FAS-00432,Thread Jacket,Fashion,Linea,12.61,8.27,897,true,2022-10-26
+433,SPO-00433,Peak Dumbbell 5kg,Sports,Peak,127.33,92.96,1567,true,2023-05-05
+434,HOM-00434,Dune Kettle,Home,Casa,136.43,82.67,1819,true,2020-07-24
+435,FAS-00435,Thread T-Shirt,Fashion,Thread,156.11,122.75,653,true,2022-01-18
+436,ELE-00436,Arcade Speaker,Electronics,Nimbus,535.88,261.24,2020,true,2023-06-21
+437,BEA-00437,Glow Perfume 50ml,Beauty,Glow,247.56,193.81,410,true,2025-09-09
+438,ELE-00438,Arcade Headphones,Electronics,Volt,542.12,306.29,1208,true,2024-12-28
+439,ELE-00439,Volt Charger,Electronics,Arcade,619.00,283.70,1519,true,2023-07-14
+440,GRO-00440,Oasis Coffee 500g,Grocery,Oasis,175.56,133.87,553,true,2023-07-09
+441,SPO-00441,Stride Yoga Mat,Sports,Stride,91.26,68.53,207,true,2021-03-30
+442,BEA-00442,Pure Cream,TBD,Pure,232.83,156.42,1391,false,2023-03-03
+443,ELE-00443,Arcade Charger,Electronics,Volt,689.19,421.99,2255,false,2023-12-20
+444,SPO-00444,Stride Dumbbell 5kg,Sports,Stride,169.50,79.13,1608,true,2022-06-04
+445,BEA-00445,Glow Serum,Unknown,Pure,6.01,3.44,128,true,2024-10-20
+446,BEA-00446,Pure Serum,Beauty,Glow,243.16,155.61,384,true,2023-10-11
+447,SPO-00447,Peak Bottle,Sports,Stride,223.30,171.55,2322,true,2020-07-06
+448,ELE-00448,Nimbus Monitor,Electronics,Arcade,32.83,25.58,53,true,2024-06-17
+449,SPO-00449,Peak Racket,Sports,Peak,17.52,9.50,989,true,2025-08-13
+450,BEA-00450,,Beauty,Pure,33.95,18.92,1535,true,2020-03-25
+451,FAS-00451,Linea Sneakers,Fashion,Thread,116.24,52.64,658,true,2020-02-15
+452,HOM-00452,Dune Kettle,Home,Casa,246.39,188.39,752,true,2025-02-24
+453,HOM-00453,Casa Vase,Home,Casa,146.78,77.29,906,true,2021-01-25
+454,BEA-00454,Glow Shampoo,Beauty,Glow,197.50,113.50,23,true,2026-01-24
+455,FAS-00455,Linea T-Shirt,Fashion,Linea,129.08,98.13,477,true,2024-05-27
+456,HOM-00456,Casa Kettle,Home,Dune,155.22,121.88,1869,true,2026-04-23
+457,SPO-00457,Stride Yoga Mat,Sports,Stride,114.43,75.26,2431,true,2023-06-30
+458,ELE-00458,Volt Monitor,Electronics,Arcade,210.16,153.72,733,true,2021-08-02
+459,GRO-00459,,Grocery,Fresh,131.60,104.51,101,true,2021-05-31
+460,FAS-00460,Thread Scarf,Fashion,Linea,31.29,21.90,2255,false,2022-02-13
+461,HOM-00461,Casa Lamp,Home,Dune,27.45,21.07,2148,true,2025-11-09
+462,FAS-00462,Thread Cap,Fashion,Linea,181.53,109.25,459,true,2022-05-16
+463,GRO-00463,Oasis Tea 100 bags,Grocery,Fresh,138.91,90.17,1899,true,2025-04-10
+464,BEA-00464,Glow Serum,Beauty,Pure,26.27,20.25,1960,true,2022-06-03
+465,FAS-00465,Linea Cap,Fashion,Thread,153.34,117.26,2085,true,2023-06-27
+466,BEA-00466,Glow Perfume 50ml,Beauty,Pure,26.71,13.54,221,true,2022-05-25
+467,SPO-00467,Stride Dumbbell 5kg,Sports,Stride,34.48,16.23,363,true,2025-06-18
+468,BEA-00468,Glow Serum,Beauty,Glow,55.22,32.99,1474,true,2022-03-14
+469,BEA-00469,Glow Perfume 50ml,Beauty,Glow,34.25,23.01,207,true,2021-09-03
+470,HOM-00470,Dune Pillow,Home,Dune,35.25,26.36,520,true,2021-02-26
+471,BEA-00471,Glow Serum,Beauty,Pure,50.91,28.89,192,true,2024-06-09
+472,BEA-00472,Glow Cream,Beauty,Glow,246.14,191.30,1802,true,2023-12-28
+473,SPO-00473,Stride Dumbbell 5kg,Sports,Stride,26.70,18.40,663,true,2021-01-02
+474,BEA-00474,Glow Shampoo,Beauty,Pure,244.64,142.46,2490,false,2021-10-13
+475,SPO-00475,Stride Bottle,Sports,Stride,56.89,42.37,2216,true,2020-09-30
+476,FAS-00476,Linea Scarf,Fashion,Linea,43.06,25.70,57,true,2024-02-11
+477,GRO-00477,Fresh Honey 250g,Grocery,Fresh,242.30,189.94,166,true,2024-06-01
+478,ELE-00478,Nimbus Speaker,Electronics,Nimbus,514.58,242.45,2380,true,2022-11-09
+479,ELE-00479,Nimbus Monitor,Electronics,Volt,398.55,274.88,2476,true,2022-07-09
+480,GRO-00480,Fresh Coffee 500g,Grocery,Fresh,5.11,2.64,691,true,2024-11-12
+481,ELE-00481,Volt Speaker,Electronics,Volt,82.35,59.71,562,true,2023-11-08
+482,SPO-00482,Peak Dumbbell 5kg,Sports,Stride,174.77,120.19,2102,true,2020-06-09
+483,FAS-00483,Linea Cap,Fashion,Thread,237.44,119.11,983,true,2020-12-12
+484,SPO-00484,Peak Dumbbell 5kg,Sports,Stride,171.63,110.86,980,true,2023-02-27
+485,HOM-00485,Casa Kettle,Home,Casa,222.57,117.68,1067,true,2020-05-22
+486,HOM-00486,Dune Vase,Home,Dune,22.15,13.11,1531,true,2022-12-29
+487,FAS-00487,Thread Cap,Fashion,Thread,195.26,122.00,1857,true,2023-01-03
+488,BEA-00488,Glow Cream,Beauty,Glow,85.87,51.76,2311,true,2023-01-14
+489,BEA-00489,Pure Serum,Beauty,Pure,149.88,78.39,1148,true,2021-12-26
+490,GRO-00490,Oasis Tea 100 bags,Grocery,Fresh,8.47,6.55,1254,true,2023-10-31
+491,FAS-00491,Thread Sneakers,Fashion,Thread,-150.20,88.46,1829,true,2022-09-08
+492,GRO-00492,Fresh Tea 100 bags,Grocery,Oasis,36.77,19.97,-43,true,2023-03-17
+493,GRO-00493,Oasis Coffee 500g,Grocery,Oasis,163.71,127.59,476,true,2023-07-21
+494,HOM-00494,Casa Pillow,Home,Dune,180.44,253.53,1875,true,2020-03-15
+495,BEA-00495,Pure Perfume 50ml,Beauty,Glow,33.13,25.71,325,true,2026-02-26
+496,SPO-00496,Stride Dumbbell 5kg,Sports,Peak,72.37,53.23,1144,true,2021-12-22
+497,SPO-00497,Peak Bottle,Sports,Peak,199.99,93.40,2036,true,2021-11-01
+498,BEA-00498,Pure Cream,Beauty,Glow,9.25,4.88,1821,true,2021-06-24
+499,FAS-00499,Thread Scarf,Fashion,Linea,171.45,105.24,456,true,2020-09-10
+500,ELE-00500,Arcade Router,Electronics,Nimbus,832.73,1303.08,1799,true,2020-09-14
+501,GRO-00501,Oasis Dates 1kg,Grocery,Oasis,163.32,126.13,1981,true,2021-12-30
+502,ELE-00502,Nimbus Monitor,Electronics,Arcade,280.34,209.23,798,true,2020-04-18
+503,HOM-00503,Casa Rug,Home,Dune,242.01,153.72,355,true,2021-11-04
+504,HOM-00504,Dune Vase,Home,Dune,33.04,18.93,631,true,2024-05-19
+505,BEA-00505,Glow Shampoo,Beauty,Glow,9.62,5.49,1529,true,2023-12-13
+506,BEA-00506,Glow Perfume 50ml,Beauty,Glow,171.67,86.31,1813,true,2022-02-17
+507,SPO-00507,Stride Bottle,Sports,Peak,153.16,114.64,909,true,2022-07-12
+508,FAS-00508,Thread T-Shirt,Misc,Thread,108.42,63.86,200,true,2025-02-23
+509,FAS-00509,Linea Cap,Fashion,Linea,-152.96,113.25,818,true,2021-02-08
+510,ELE-00510,Volt Speaker,Electronics,Arcade,142.91,106.59,2267,true,2026-04-05
+511,BEA-00511,Glow Shampoo,Beauty,Pure,240.59,185.99,1073,true,2022-11-23
+512,FAS-00512,Thread Sneakers,Fashion,Linea,52.48,26.28,887,true,2021-09-17
+513,HOM-00513,Casa Lamp,Home,Dune,230.15,124.01,630,true,2026-05-07
+514,BEA-00514,Glow Perfume 50ml,Beauty,Pure,247.73,146.60,1544,true,2023-10-14
+515,BEA-00515,Pure Perfume 50ml,Beauty,Pure,15.18,11.42,1002,false,2021-04-14
+516,GRO-00516,Fresh Olive Oil 1L,Grocery,Oasis,101.01,74.72,25,true,2023-07-15
+517,SPO-00517,Stride Bottle,Sports,Stride,237.60,108.05,293,true,2024-04-27
+518,BEA-00518,Pure Shampoo,Beauty,Glow,17.16,11.15,1939,true,2024-04-30
+519,BEA-00519,Pure Serum,Beauty,Pure,71.38,40.08,2329,true,2021-12-14
+520,BEA-00520,Glow Shampoo,Beauty,Pure,19.62,9.32,2319,true,2023-11-02
+521,GRO-00521,Oasis Tea 100 bags,Grocery,Fresh,7.18,4.72,866,true,2025-01-20
+522,GRO-00522,Oasis Honey 250g,Grocery,Oasis,201.80,148.11,74,true,2024-11-15
+523,BEA-00523,Pure Serum,Beauty,Glow,6.68,4.71,367,true,2020-10-27
+524,SPO-00524,Peak Racket,Sports,Peak,63.18,40.19,1859,true,2026-05-08
+525,FAS-00525,Linea Jacket,Fashion,Thread,56.26,42.90,947,true,2022-01-29
+526,BEA-00526,Glow Shampoo,Beauty,Pure,99.18,68.77,2172,true,2025-04-30
+527,FAS-00527,Linea Cap,Fashion,Thread,90.05,46.92,2468,true,2024-04-14
+528,HOM-00528,Dune Rug,Home,Casa,10.63,5.25,187,true,2026-07-28
+529,ELE-00529,Nimbus Monitor,Electronics,Nimbus,697.81,556.58,2306,true,2023-03-09
+530,BEA-00530,Glow Shampoo,Beauty,Pure,15.34,9.03,1266,true,2024-11-17
+531,GRO-00531,Fresh Olive Oil 1L,Grocery,Oasis,144.38,86.18,824,true,2023-11-24
+532,ELE-00532,Nimbus Headphones,Electronics,Volt,233.47,138.30,1445,true,2022-06-22
+533,ELE-00533,Nimbus Speaker,Electronics,Arcade,531.21,318.36,763,true,2024-12-12
+534,BEA-00534,Pure Perfume 50ml,Beauty,Pure,142.66,75.32,843,false,2024-02-28
+535,BEA-00535,Pure Cream,Beauty,Glow,4.97,2.52,659,true,2022-04-25
+536,HOM-00536,Dune Vase,Home,Dune,246.90,190.28,2292,true,2023-10-05
+537,GRO-00537,Fresh Honey 250g,Grocery,Oasis,230.88,128.02,1353,true,2023-04-11
+538,GRO-00538,Oasis Olive Oil 1L,Grocery,Oasis,178.13,104.82,2471,true,2022-09-20
+539,GRO-00539,Fresh Olive Oil 1L,Grocery,Oasis,-71.12,46.31,1104,true,2022-12-16
+540,BEA-00540,Glow Perfume 50ml,Beauty,Glow,209.68,97.86,1344,true,2021-06-09
+541,FAS-00541,Linea Cap,Fashion,Thread,181.72,88.12,645,true,2020-02-02
+542,SPO-00542,Stride Dumbbell 5kg,Sports,Stride,113.05,84.92,177,true,2023-05-19
+543,SPO-00543,Peak Racket,Sports,Peak,88.89,93.83,2398,true,2021-05-29
+544,GRO-00544,Fresh Olive Oil 1L,Grocery,Fresh,71.70,55.58,607,true,2022-07-04
+545,ELE-00545,Arcade Speaker,Electronics,Volt,129.87,64.64,470,true,2025-03-05
+546,FAS-00546,Thread Scarf,Fashion,Thread,216.49,141.55,1930,true,2026-03-24
+547,ELE-00547,Arcade Charger,Electronics,Volt,830.66,449.70,1476,true,2022-02-13
+548,GRO-00548,Oasis Dates 1kg,Grocery,Oasis,100.95,53.30,2220,true,2020-07-15
+549,GRO-00549,Oasis Honey 250g,Grocery,Oasis,222.89,173.07,555,false,2022-10-15
+550,FAS-00550,Thread Jacket,Fashion,Linea,75.31,51.18,76,true,2025-01-20
+551,FAS-00551,Thread Cap,Fashion,Linea,127.60,58.88,1285,true,2021-07-30
+552,GRO-00552,Oasis Coffee 500g,Grocery,Oasis,97.21,65.75,1995,true,2023-03-17
+553,GRO-00553,Oasis Olive Oil 1L,Grocery,Oasis,49.52,36.87,239,true,2026-01-06
+554,GRO-00554,Oasis Coffee 500g,Grocery,Fresh,236.97,141.65,1385,true,2023-10-11
+555,HOM-00555,Casa Vase,Home,Casa,52.15,34.85,957,false,2020-03-07
+556,FAS-00556,Linea Scarf,Fashion,Linea,144.68,109.56,940,false,2022-03-19
+557,FAS-00557,Linea Jacket,Fashion,Thread,111.92,64.67,43,true,2024-10-14
+558,FAS-00558,Thread Sneakers,Fashion,Linea,153.59,117.42,232,true,2024-02-25
+559,ELE-00559,Volt Charger,Electronics,Arcade,847.58,553.98,1058,true,2021-11-29
+560,HOM-00560,Casa Lamp,Home,Casa,69.90,44.67,1877,false,2026-07-09
+561,ELE-00424,Arcade Charger,Electronics,Volt,84.51,57.61,542,true,2024-03-09
+562,GRO-00562,Fresh Dates 1kg,Grocery,Fresh,166.16,112.12,2028,true,2022-12-02
+563,SPO-00563,Stride Bottle,Sports,Stride,197.30,115.46,2218,true,2024-12-10
+564,BEA-00564,Glow Cream,Beauty,Glow,118.88,60.98,1297,true,2026-07-23
+565,GRO-00565,Fresh Olive Oil 1L,Grocery,Oasis,98.16,76.71,1988,true,2022-02-07
+566,ELE-00566,Volt Charger,Electronics,Volt,715.60,343.55,193,true,2025-02-18
+567,ELE-00567,Nimbus Router,Electronics,Arcade,214.43,127.71,204,true,2020-10-29
+568,ELE-00568,Nimbus Speaker,Electronics,Arcade,777.07,359.49,923,true,2023-12-14
+569,SPO-00569,Peak Dumbbell 5kg,Sports,Peak,155.46,109.96,448,true,2021-12-08
+570,FAS-00570,Thread Scarf,Fashion,Linea,236.50,152.58,744,true,2024-01-17
+571,HOM-00571,Dune Rug,Home,Dune,38.65,26.58,1067,true,2024-04-15
+572,HOM-00572,Casa Vase,Home,Casa,227.47,118.47,1187,true,2024-12-18
+573,ELE-00573,Arcade Monitor,Electronics,Arcade,276.35,315.43,1354,false,2025-03-18
+574,GRO-00574,Fresh Tea 100 bags,Grocery,Fresh,154.62,73.44,1282,true,2025-01-09
+575,SPO-00575,Stride Racket,Sports,Peak,176.39,118.56,856,true,2023-07-20
+576,GRO-00576,Fresh Honey 250g,Grocery,Fresh,48.69,35.45,655,true,2026-05-12
+577,FAS-00577,Thread Sneakers,Fashion,Linea,22.90,11.44,2476,true,2024-02-19
+578,HOM-00578,Dune Lamp,Home,Casa,40.27,22.67,1681,true,2021-09-13
+579,GRO-00579,Fresh Coffee 500g,Grocery,Fresh,190.09,101.80,631,true,2021-12-06
+580,BEA-00580,Glow Serum,Beauty,Pure,76.27,108.14,1373,true,2025-10-07
+581,GRO-00581,Oasis Dates 1kg,Grocery,Oasis,26.98,18.32,165,false,2026-06-08
+582,HOM-00582,Casa Lamp,Home,Casa,176.98,90.59,621,true,2021-12-09
+583,GRO-00583,Oasis Olive Oil 1L,Grocery,Oasis,188.05,141.87,2225,true,2025-08-07
+584,GRO-00584,Oasis Tea 100 bags,Grocery,Oasis,223.73,142.25,1073,true,2020-08-27
+585,GRO-00585,Oasis Dates 1kg,Grocery,Fresh,188.27,96.43,2058,true,2025-08-01
+586,SPO-00586,Peak Bottle,Sports,Peak,121.67,81.91,1154,true,2024-06-23
+587,BEA-00587,Pure Perfume 50ml,Beauty,Glow,32.33,17.90,738,true,2021-07-31
+588,FAS-00588,Linea T-Shirt,Fashion,Linea,202.74,104.22,1251,true,2020-07-05
+589,SPO-00589,Stride Yoga Mat,Sports,Peak,65.48,46.26,2093,true,2026-05-16
+590,BEA-00590,Glow Shampoo,Beauty,Pure,216.86,109.23,1664,true,2023-02-11
+591,SPO-00591,Stride Dumbbell 5kg,Sports,Stride,26.84,18.99,81,false,2024-11-04
+592,ELE-00592,Arcade Charger,Electronics,Arcade,664.54,299.54,22,true,2022-03-16
+593,SPO-00593,Peak Dumbbell 5kg,Sports,Stride,86.16,38.89,190,true,2022-01-05
+594,SPO-00594,Stride Bottle,Sports,Stride,225.09,174.16,700,true,2026-05-01
+595,ELE-00595,Nimbus Keyboard,Electronics,Arcade,56.50,33.97,1873,true,2022-09-26
+596,HOM-00596,Casa Vase,Home,Dune,211.43,144.96,834,true,2025-06-04
+597,BEA-00597,Pure Serum,Beauty,Pure,23.58,12.07,1863,true,2024-11-12
+598,ELE-00598,Volt Charger,Electronics,Volt,3.74,2.55,642,true,2022-07-13
+599,HOM-00599,Casa Kettle,Home,Casa,27.49,16.81,2457,true,2020-09-16
+600,GRO-00600,Oasis Honey 250g,Grocery,Fresh,177.94,110.78,389,true,2024-09-26
+601,BEA-00601,Glow Serum,Beauty,Glow,94.45,70.81,1091,true,2020-11-03
+602,FAS-00602,Thread T-Shirt,Fashion,Thread,152.85,117.91,453,true,2024-09-12
+603,SPO-00603,Peak Bottle,Sports,Peak,161.88,82.94,68,true,2021-09-09
+604,FAS-00604,Thread Cap,Fashion,Thread,94.05,67.46,1449,true,2021-01-20
+605,FAS-00605,Linea Sneakers,Fashion,Thread,53.42,28.22,1117,true,2020-02-06
+606,BEA-00606,Glow Serum,Beauty,Pure,76.57,41.64,1946,true,2024-08-14
+607,GRO-00607,Fresh Tea 100 bags,Grocery,Fresh,18.54,11.49,2303,false,2025-02-16
+608,BEA-00608,Pure Cream,Beauty,Pure,126.01,68.87,2085,true,2025-08-26
+609,ELE-00609,Volt Speaker,Electronics,Nimbus,371.63,234.74,1406,true,2026-07-09
+610,SPO-00610,Peak Bottle,Sports,Stride,29.38,15.95,1294,false,2021-11-13
+611,SPO-00611,Stride Bottle,Sports,Stride,202.13,99.33,128,true,2021-07-25
+612,ELE-00612,Nimbus Keyboard,Electronics,Arcade,358.85,274.74,74,true,2022-01-03
+613,GRO-00613,Oasis Coffee 500g,Grocery,Oasis,91.57,59.04,2210,true,2022-02-17
+614,ELE-00614,Nimbus Router,Electronics,Arcade,298.90,192.15,2437,true,2022-12-08
+615,BEA-00615,Pure Shampoo,Misc,Glow,248.73,113.20,1831,true,2020-02-22
+616,ELE-00616,Arcade Monitor,Electronics,Arcade,612.65,362.17,2425,true,2023-12-28
+617,ELE-00617,Nimbus Monitor,Electronics,Nimbus,820.31,397.02,1069,true,2022-02-23
+618,SPO-00618,Peak Racket,Sports,Peak,167.25,108.60,2058,true,2020-03-20
+619,SPO-00619,Peak Yoga Mat,TBD,Stride,119.61,58.56,835,true,2021-05-18
+620,GRO-00620,Fresh Coffee 500g,Grocery,Oasis,77.84,45.75,1123,true,2024-09-24
+621,FAS-00621,Thread Scarf,Fashion,Thread,205.17,159.83,1547,true,2021-05-31
+622,GRO-00622,Fresh Honey 250g,Grocery,Oasis,153.99,86.30,1742,true,2022-01-24
+623,HOM-00623,Casa Kettle,Home,Casa,33.85,17.79,1207,true,2020-04-30
+624,GRO-00624,Fresh Olive Oil 1L,Grocery,Fresh,121.66,83.90,1333,true,2022-07-01
+625,GRO-00625,Oasis Tea 100 bags,Grocery,Oasis,45.17,25.27,2003,true,2021-07-15
+626,BEA-00626,Glow Perfume 50ml,Beauty,Glow,88.88,40.10,1020,true,2022-01-27
+627,ELE-00627,Nimbus Charger,Electronics,Arcade,836.58,418.39,1897,true,2024-10-09
+628,SPO-00628,Stride Bottle,Sports,Peak,161.71,113.09,1315,true,2021-12-01
+629,BEA-00629,Pure Perfume 50ml,Beauty,Pure,78.40,38.06,473,true,2023-09-04
+630,SPO-00630,Stride Yoga Mat,Sports,Peak,23.76,18.31,2167,true,2020-07-12
+631,SPO-00631,Peak Racket,Sports,Peak,25.91,14.10,943,true,2022-05-29
+632,HOM-00632,Dune Lamp,Home,Dune,76.50,37.61,2378,true,2026-05-28
+633,GRO-00633,Oasis Dates 1kg,Grocery,Fresh,74.48,39.55,2091,true,2022-06-29
+634,SPO-00634,Stride Yoga Mat,Sports,Stride,56.79,30.32,2134,true,2022-01-16
+635,ELE-00635,Arcade Keyboard,Electronics,Volt,463.14,340.05,2280,false,2021-12-14
+636,FAS-00636,Thread Cap,Fashion,Thread,51.49,26.49,256,true,2021-05-15
+637,GRO-00637,Oasis Olive Oil 1L,Grocery,Oasis,103.92,64.32,2096,false,2025-09-27
+638,ELE-00638,Arcade Monitor,Electronics,Volt,322.55,178.17,1562,true,2025-05-16
+639,FAS-00639,Thread Cap,Fashion,Linea,233.58,185.80,919,true,2024-06-10
+640,SPO-00640,Peak Racket,Sports,Peak,145.17,114.70,1398,false,2026-06-13
+641,ELE-00641,Volt Headphones,Electronics,Arcade,-621.48,409.21,1393,true,2026-06-23
+642,HOM-00642,Dune Rug,Home,Casa,208.67,145.34,2213,true,2025-11-08
+643,GRO-00643,Fresh Honey 250g,Grocery,Fresh,45.04,31.87,2107,true,2023-05-03
+644,BEA-00644,Pure Cream,Beauty,Pure,154.92,78.97,1519,true,2025-07-01
+645,BEA-00645,Glow Serum,Beauty,Glow,144.04,73.85,292,true,2026-07-19
+646,SPO-00646,Stride Dumbbell 5kg,Sports,Peak,153.47,97.47,768,true,2025-01-24
+647,FAS-00647,Thread Cap,Fashion,Thread,6.55,5.05,1075,true,2021-02-09
+648,HOM-00648,Casa Vase,Home,Dune,108.09,85.79,429,true,2022-06-10
+649,HOM-00649,Dune Pillow,Home,Casa,133.46,96.27,2367,true,2025-07-06
+650,ELE-00650,Nimbus Keyboard,Electronics,Volt,249.77,189.98,92,true,2026-06-04
+651,HOM-00651,Dune Pillow,Home,Casa,208.85,121.06,605,true,2024-10-07
+652,SPO-00652,Peak Yoga Mat,Sports,Peak,54.31,38.59,2205,true,2025-03-18
+653,ELE-00653,Arcade Speaker,Electronics,Volt,692.62,342.35,1616,false,2021-05-12
+654,HOM-00654,Casa Lamp,Home,Casa,197.45,155.09,2181,true,2026-06-07
+655,GRO-00655,Fresh Olive Oil 1L,Grocery,Oasis,36.20,19.37,1747,false,2020-08-29
+656,GRO-00656,Oasis Tea 100 bags,Grocery,Oasis,207.11,96.30,1342,false,2021-07-09
+657,BEA-00657,Pure Serum,Beauty,Pure,116.88,90.75,2174,true,2024-04-01
+658,HOM-00658,Casa Rug,Home,Dune,229.01,143.91,2455,true,2022-10-01
+659,HOM-00659,Casa Lamp,Home,Dune,200.22,128.26,1762,true,2023-04-10
+660,HOM-00660,Dune Pillow,Home,Dune,24.23,12.93,1996,true,2024-01-02
+661,ELE-00661,Nimbus Charger,Electronics,Nimbus,93.83,73.64,174,true,2025-09-12
+662,FAS-00662,Thread T-Shirt,Fashion,Linea,123.08,78.85,1727,true,2024-03-29
+663,GRO-00663,Fresh Coffee 500g,Grocery,Oasis,228.79,133.20,1044,true,2024-08-15
+664,ELE-00664,Arcade Monitor,Electronics,Nimbus,562.24,377.89,838,true,2023-05-12
+665,GRO-00665,Fresh Dates 1kg,Grocery,Oasis,13.58,7.01,2294,true,2021-07-08
+666,HOM-00666,Casa Pillow,Home,Dune,5.04,2.64,550,true,2025-09-16
+667,GRO-00667,Fresh Honey 250g,Grocery,Oasis,159.54,101.32,2371,true,2023-07-22
+668,ELE-00668,Arcade Headphones,Electronics,Nimbus,519.08,323.57,1065,true,2020-01-15
+669,HOM-00669,Dune Vase,Home,Dune,127.90,91.81,1310,true,2023-12-07
+670,BEA-00670,Pure Shampoo,Beauty,Glow,61.57,97.42,504,true,2022-03-16
+671,SPO-00671,Stride Yoga Mat,Sports,Peak,240.08,178.55,1109,true,2020-05-23
+672,HOM-00672,Casa Vase,Home,Dune,148.89,77.71,1924,true,2024-01-11
+673,HOM-00673,Casa Pillow,Home,Dune,183.88,131.72,1841,false,2022-10-25
+674,BEA-00674,Glow Serum,Beauty,Pure,5.08,2.63,1716,true,2022-02-02
+675,FAS-00675,Thread Scarf,Fashion,Linea,35.91,27.77,277,true,2021-11-28
+676,HOM-00676,Casa Kettle,Home,Dune,223.93,136.96,29,true,2023-02-18
+677,ELE-00677,Nimbus Router,Electronics,Arcade,637.43,473.99,1114,true,2022-05-31
+678,GRO-00678,Oasis Tea 100 bags,Grocery,Oasis,249.46,117.45,1977,true,2023-06-21
+679,BEA-00679,Glow Cream,Beauty,Pure,231.13,106.29,2285,true,2024-05-15
+680,SPO-00680,Stride Dumbbell 5kg,Sports,Peak,103.50,49.41,2031,true,2021-08-13
+681,ELE-00681,Arcade Router,Electronics,Arcade,240.72,126.35,1717,true,2025-12-25
+682,ELE-00682,Nimbus Monitor,Electronics,Arcade,-34.80,20.92,1562,true,2025-04-29
+683,SPO-00683,Stride Yoga Mat,Sports,Stride,101.64,73.45,130,true,2022-08-26
+684,FAS-00684,Linea Cap,Fashion,Thread,181.20,94.01,2227,true,2020-02-10
+685,FAS-00685,Linea T-Shirt,Fashion,Linea,152.41,94.99,559,true,2026-04-25
+686,ELE-00686,Volt Keyboard,Electronics,Nimbus,719.28,346.20,141,true,2021-12-04
+687,ELE-00687,Nimbus Keyboard,Electronics,Volt,186.16,132.20,1935,true,2024-05-15
+688,HOM-00688,Dune Kettle,Home,Dune,32.63,23.17,458,true,2021-03-30
+689,SPO-00689,Stride Racket,Sports,Stride,202.51,123.36,1254,true,2020-08-08
+690,HOM-00690,Dune Kettle,Home,Casa,-206.79,106.35,590,true,2024-06-15
+691,GRO-00691,Fresh Dates 1kg,Grocery,Oasis,47.73,37.42,69,true,2023-06-03
+692,FAS-00692,Thread Scarf,Fashion,Thread,200.07,133.24,852,true,2024-09-19
+693,GRO-00693,Oasis Coffee 500g,Grocery,Fresh,81.00,48.04,1907,true,2023-05-14
+694,ELE-00694,Arcade Charger,Electronics,Nimbus,873.55,682.95,1470,true,2023-12-07
+695,ELE-00695,Volt Keyboard,Electronics,Arcade,120.88,59.07,2199,true,2021-01-07
+696,FAS-00696,Thread Sneakers,Fashion,Thread,136.50,73.62,2277,true,2025-10-05
+697,HOM-00697,Dune Lamp,Home,Casa,55.83,81.63,1102,true,2022-11-26
+698,FAS-00698,Linea Cap,Fashion,Linea,205.75,133.77,2009,true,2026-05-12
+699,FAS-00699,Linea Jacket,Fashion,Linea,77.29,45.41,523,true,2023-08-28
+700,GRO-00700,Fresh Olive Oil 1L,Grocery,Fresh,136.46,106.52,160,true,2021-04-25
+701,SPO-00701,Peak Racket,Sports,Stride,104.32,52.35,39,true,2021-11-12
+702,BEA-00702,,Beauty,Pure,124.44,95.31,6,true,2022-06-11
+703,ELE-00703,Arcade Monitor,Electronics,Volt,19.30,14.04,1651,true,2021-03-31
+704,ELE-00704,Arcade Keyboard,Electronics,Volt,465.99,734.04,487,true,2020-01-11
+705,ELE-00705,Arcade Router,Electronics,Volt,347.88,256.44,568,true,2022-04-05
+706,BEA-00706,Pure Serum,Beauty,Pure,208.42,94.44,1379,true,2020-12-02
+707,SPO-00707,Peak Racket,Sports,Stride,108.04,50.15,94,true,2025-10-10
+708,HOM-00708,Casa Lamp,Home,Casa,64.51,50.55,337,true,2025-11-13
+709,GRO-00709,Fresh Olive Oil 1L,Grocery,Fresh,25.84,16.16,2348,true,2023-06-19
+710,ELE-00710,Nimbus Router,Electronics,Volt,172.63,81.82,833,true,2022-09-06
+711,FAS-00711,Thread Jacket,Fashion,Thread,10.40,5.71,1119,true,2024-11-04
+712,BEA-00712,Glow Perfume 50ml,Beauty,Pure,16.26,12.33,65,true,2026-01-17
+713,BEA-00713,Glow Perfume 50ml,Beauty,Pure,128.23,84.47,1183,true,2021-09-03
+714,FAS-00714,Thread Cap,Fashion,Linea,37.76,23.56,1330,true,2025-03-30
+715,GRO-00715,Oasis Honey 250g,Grocery,Fresh,-160.38,81.14,910,true,2025-02-04
+716,GRO-00716,Oasis Tea 100 bags,Grocery,Oasis,24.54,15.78,1359,true,2021-04-20
+717,ELE-00717,Arcade Speaker,Electronics,Nimbus,566.62,366.92,1174,true,2024-06-16
+718,ELE-00718,Arcade Charger,Electronics,Volt,57.57,27.02,1746,true,2020-08-08
+719,SPO-00719,Stride Racket,Sports,Stride,62.85,28.93,719,true,2021-06-04
+720,BEA-00720,Pure Serum,Beauty,Glow,-108.52,49.95,1083,true,2024-03-12
+721,BEA-00721,Pure Perfume 50ml,Beauty,Pure,109.06,60.99,188,true,2023-06-05
+722,HOM-00722,Dune Rug,Home,Dune,244.68,142.89,103,true,2020-12-26
+723,ELE-00723,Arcade Router,Electronics,Arcade,331.26,263.04,1266,true,2021-09-01
+724,GRO-00724,Fresh Dates 1kg,Grocery,Fresh,140.91,112.69,2190,true,2023-07-25
+725,BEA-00725,Pure Perfume 50ml,Beauty,Pure,170.81,103.95,15,true,2024-09-09
+726,FAS-00726,Thread Scarf,Fashion,Linea,233.93,127.87,313,true,2024-12-15
+727,FAS-00727,Thread Cap,Fashion,Thread,213.52,155.13,1201,true,2020-11-25
+728,SPO-00728,Stride Bottle,Sports,Stride,17.84,8.26,445,true,2023-05-27
+729,FAS-00729,Linea Scarf,Fashion,Linea,248.38,139.00,-47,true,2023-06-13
+730,FAS-00730,Thread Cap,Fashion,Linea,220.04,171.99,617,true,2024-11-07
+731,SPO-00731,Peak Dumbbell 5kg,Sports,Peak,185.35,100.07,704,false,2024-06-25
+732,GRO-00732,Oasis Dates 1kg,Grocery,Oasis,200.85,137.52,2019,true,2026-02-17
+733,SPO-00733,Stride Yoga Mat,Sports,Peak,39.25,20.87,923,true,2023-03-23
+734,SPO-00734,Stride Bottle,Sports,Peak,202.15,128.95,1659,true,2020-03-15
+735,ELE-00735,Volt Charger,Electronics,Volt,735.45,372.39,1519,true,2023-02-16
+736,BEA-00736,Glow Serum,Beauty,Pure,49.06,22.95,2162,true,2022-09-08
+737,ELE-00737,Arcade Keyboard,Electronics,Nimbus,643.04,301.27,239,true,2020-09-12
+738,HOM-00738,Dune Vase,Home,Casa,28.94,13.84,1130,false,2020-02-24
+739,FAS-00739,Linea T-Shirt,Fashion,Thread,203.88,145.09,2415,true,2026-03-22
+740,BEA-00740,Pure Perfume 50ml,Beauty,Pure,28.93,19.94,208,true,2022-11-24
+741,BEA-00741,Pure Cream,Beauty,Pure,73.37,56.67,493,true,2024-11-27
+742,GRO-00742,Oasis Dates 1kg,Grocery,Fresh,133.94,103.52,2286,true,2024-12-22
+743,ELE-00743,Nimbus Keyboard,Electronics,Volt,426.09,298.38,1916,true,2024-08-28
+744,ELE-00744,Arcade Headphones,Electronics,Arcade,498.61,306.39,633,true,2022-04-10
+745,SPO-00745,Peak Bottle,Sports,Peak,159.53,99.17,494,true,2025-06-10
+746,HOM-00746,Dune Vase,Home,Casa,12.96,9.91,28,true,2023-03-20
+747,BEA-00747,Pure Cream,Beauty,Pure,181.53,136.78,2050,false,2021-11-26
+748,BEA-00748,Glow Perfume 50ml,Beauty,Glow,217.43,164.53,762,true,2021-05-12
+749,ELE-00749,Nimbus Keyboard,Electronics,Arcade,711.04,509.96,2258,true,2025-02-10
+750,BEA-00750,Pure Shampoo,Beauty,Pure,119.62,56.60,484,true,2024-02-02
+751,HOM-00751,Casa Lamp,Home,Dune,25.09,19.15,594,true,2020-01-19
+752,ELE-00752,Nimbus Headphones,Electronics,Arcade,198.17,125.43,1056,true,2021-10-03
+753,HOM-00753,Casa Vase,Home,Casa,176.60,115.19,1181,true,2023-04-14
+754,HOM-00754,Dune Lamp,Home,Dune,8.83,5.83,305,true,2023-07-19
+755,ELE-00755,Nimbus Headphones,Electronics,Nimbus,135.18,83.36,1493,true,2026-03-03
+756,BEA-00756,Glow Perfume 50ml,Beauty,Pure,74.83,39.77,2252,true,2020-01-13
+757,ELE-00757,Nimbus Monitor,Electronics,Nimbus,792.78,428.78,636,true,2026-07-25
+758,ELE-00758,Volt Keyboard,Electronics,Nimbus,290.09,163.13,455,true,2020-11-08
+759,FAS-00759,Linea Scarf,Fashion,Linea,84.39,55.47,2305,true,2021-02-07
+760,GRO-00760,Oasis Tea 100 bags,Grocery,Fresh,41.23,20.87,1570,false,2023-04-25
+761,FAS-00761,Thread Sneakers,Fashion,Thread,190.32,137.15,1919,true,2024-01-06
+762,ELE-00762,Volt Headphones,Electronics,Arcade,27.50,16.84,1481,true,2022-12-15
+763,FAS-00763,Linea Jacket,Fashion,Linea,134.29,70.61,1993,true,2022-07-23
+764,HOM-00764,Dune Lamp,Home,Dune,222.50,139.32,1328,true,2022-01-11
+765,HOM-00765,Dune Kettle,Home,Dune,141.97,97.94,1649,true,2025-01-20
+766,SPO-00766,Stride Racket,Sports,Peak,208.97,125.38,557,false,2024-03-25
+767,HOM-00767,Casa Rug,Home,Dune,121.12,63.33,2246,true,2024-06-30
+768,BEA-00768,Glow Perfume 50ml,Beauty,Pure,37.18,26.13,1946,true,2024-07-22
+769,BEA-00769,Pure Shampoo,Beauty,Glow,10.46,5.35,1370,true,2022-08-21
+770,GRO-00770,Oasis Honey 250g,Grocery,Oasis,197.69,128.93,343,true,2023-09-02
+771,FAS-00771,Thread T-Shirt,Fashion,Thread,108.98,56.36,1317,true,2020-08-24
+772,SPO-00772,Peak Racket,Sports,Peak,150.06,85.61,650,true,2020-11-11
+773,ELE-00773,Arcade Speaker,Electronics,Volt,219.39,163.62,1953,true,2024-07-06
+774,HOM-00774,Casa Rug,Home,Casa,115.49,80.51,718,true,2021-08-26
+775,ELE-00775,Nimbus Speaker,Electronics,Arcade,686.13,521.77,1744,true,2025-07-07
+776,HOM-00776,Dune Rug,Home,Dune,17.13,8.39,1098,true,2024-07-13
+777,HOM-00777,Casa Lamp,Home,Dune,11.00,8.63,32,true,2022-01-03
+778,HOM-00778,Casa Lamp,Home,Dune,187.48,96.46,1628,true,2020-11-13
+779,SPO-00779,Stride Racket,Sports,Peak,9.24,7.02,79,true,2020-11-25
+780,HOM-00780,Casa Kettle,Home,Casa,113.08,88.14,1192,true,2022-05-04
+781,FAS-00781,Thread Jacket,Fashion,Linea,48.33,36.17,1804,true,2023-02-15
+782,FAS-00782,Linea Cap,Fashion,Linea,244.79,192.23,133,true,2023-08-24
+783,HOM-00783,Dune Lamp,Home,Casa,220.60,156.26,921,true,2021-10-09
+784,FAS-00784,Linea Scarf,Fashion,Linea,47.51,35.05,910,true,2020-07-14
+785,SPO-00785,Stride Dumbbell 5kg,Sports,Peak,204.82,143.68,1853,true,2023-09-18
+786,FAS-00786,Thread Sneakers,Fashion,Linea,216.16,312.90,1084,true,2024-03-10
+787,SPO-00787,Peak Bottle,Sports,Stride,215.21,128.38,2028,true,2024-08-17
+788,ELE-00788,Arcade Headphones,Electronics,Arcade,155.17,108.65,423,true,2021-12-04
+789,HOM-00789,Casa Kettle,Home,Dune,48.98,37.16,975,true,2023-02-18
+790,SPO-00790,,Sports,Stride,228.73,130.83,788,true,2021-12-10
+791,HOM-00791,Casa Lamp,Home,Casa,63.44,46.52,1357,true,2020-08-31
+792,BEA-00792,Pure Cream,Beauty,Pure,58.88,42.90,136,true,2024-07-16
+793,SPO-00793,Peak Dumbbell 5kg,Sports,Stride,202.71,144.79,1005,true,2021-10-26
+794,HOM-00794,Casa Vase,Home,Dune,100.35,49.80,2201,false,2026-04-30
+795,SPO-00795,Stride Yoga Mat,Sports,Stride,249.96,185.24,1103,true,2021-01-05
+796,SPO-00796,Peak Racket,Sports,Peak,17.21,13.21,2462,true,2020-08-19
+797,HOM-00797,Dune Rug,Home,Casa,241.84,149.55,1265,true,2023-02-12
+798,ELE-00798,Arcade Speaker,Electronics,Arcade,347.39,167.62,832,true,2023-11-01
+799,ELE-00799,Volt Monitor,Electronics,Nimbus,528.60,251.93,938,true,2024-03-05
+800,FAS-00800,Thread Sneakers,Fashion,Thread,34.64,19.45,2083,true,2024-06-20
+801,ELE-00801,Volt Router,Electronics,Volt,807.88,1102.03,1743,true,2022-07-25
+802,HOM-00802,Dune Kettle,Home,Casa,165.98,90.40,782,true,2021-03-09
+803,BEA-00803,Pure Cream,Beauty,Glow,59.88,33.61,1109,true,2021-07-25
+804,BEA-00804,Glow Serum,Beauty,Pure,28.95,17.94,2421,true,2021-07-26
+805,SPO-00805,Peak Bottle,Sports,Stride,243.53,122.66,382,true,2022-08-25
+806,GRO-00806,Fresh Tea 100 bags,Grocery,Oasis,158.19,103.89,30,true,2026-02-01
+807,ELE-00807,Arcade Monitor,Electronics,Arcade,389.99,202.56,855,true,2021-11-27
+808,SPO-00808,Stride Bottle,Sports,Stride,109.21,55.49,1913,true,2023-04-02
+809,GRO-00809,Fresh Tea 100 bags,Grocery,Fresh,17.16,12.14,2172,true,2026-01-26
+810,GRO-00810,Fresh Coffee 500g,Grocery,Fresh,175.77,127.61,73,true,2022-12-26
+811,HOM-00811,Casa Kettle,Home,Dune,165.64,128.10,1306,true,2020-11-24
+812,FAS-00812,Linea Scarf,Fashion,Linea,44.69,33.71,35,true,2025-12-24
+813,BEA-00813,Pure Perfume 50ml,Beauty,Pure,199.57,121.04,2262,true,2022-10-28
+814,BEA-00814,Glow Perfume 50ml,Beauty,Glow,6.14,4.74,357,true,2026-06-06
+815,ELE-00815,Arcade Router,Electronics,Arcade,709.89,905.43,697,true,2024-12-21
+816,ELE-00816,Nimbus Headphones,Electronics,Arcade,238.26,137.35,795,true,2025-05-08
+817,BEA-00817,Glow Serum,Beauty,Glow,12.72,9.01,345,true,2022-10-03
+818,HOM-00818,Casa Rug,Home,Casa,136.07,75.42,1899,true,2022-06-29
+819,ELE-00819,Nimbus Headphones,Electronics,Arcade,626.26,313.29,1990,true,2023-08-05
+820,FAS-00820,Thread T-Shirt,Fashion,Thread,30.39,24.05,531,true,2022-06-13
+821,BEA-00821,Glow Serum,Beauty,Pure,235.03,124.54,710,true,2024-10-01
+822,FAS-00822,Linea T-Shirt,Fashion,Linea,-165.78,131.64,811,true,2021-04-14
+823,SPO-00823,Stride Racket,Sports,Peak,66.97,33.35,819,true,2024-05-12
+824,GRO-00824,Oasis Honey 250g,Grocery,Oasis,31.73,19.43,1590,true,2025-05-06
+825,ELE-00825,Arcade Charger,Electronics,Nimbus,381.52,252.39,737,true,2020-07-03
+826,FAS-00826,Thread Sneakers,Fashion,Thread,202.79,98.36,2254,true,2020-12-20
+827,FAS-00827,Linea Scarf,Fashion,Thread,156.07,108.32,168,true,2023-03-21
+828,FAS-00828,Thread T-Shirt,Fashion,Thread,78.99,40.20,1100,true,2023-10-05
+829,SPO-00829,Peak Racket,Sports,Stride,206.51,104.89,1201,true,2024-02-23
+830,FAS-00830,Linea Jacket,Fashion,Linea,210.99,115.69,1915,true,2025-10-13
+831,BEA-00831,Glow Serum,Beauty,Pure,68.76,36.41,1381,true,2023-07-05
+832,GRO-00832,Fresh Olive Oil 1L,Grocery,Oasis,46.07,25.91,2416,true,2020-05-13
+833,HOM-00833,Casa Kettle,Home,Dune,120.81,56.47,2001,true,2024-08-08
+834,GRO-00834,Fresh Olive Oil 1L,Grocery,Oasis,57.87,35.30,1622,true,2020-12-03
+835,FAS-00835,Thread Jacket,Fashion,Thread,211.28,161.34,1914,true,2024-05-07
+836,FAS-00836,Linea Sneakers,Fashion,Thread,139.70,106.00,356,true,2025-10-20
+837,SPO-00837,Stride Dumbbell 5kg,Sports,Peak,-11.29,6.96,683,true,2021-03-26
+838,SPO-00838,Stride Racket,Sports,Peak,79.09,122.17,967,true,2024-10-20
+839,HOM-00839,Dune Kettle,Home,Dune,177.35,116.56,1006,true,2024-06-11
+840,FAS-00840,Linea Jacket,Fashion,Thread,167.47,116.44,492,true,2021-07-09
+841,HOM-00841,Dune Vase,Home,Dune,106.90,77.14,66,true,2025-01-25
+842,SPO-00842,Stride Bottle,Sports,Stride,109.43,64.07,840,true,2022-04-17
+843,HOM-00843,Dune Pillow,Home,Casa,175.00,124.19,1289,true,2023-08-14
+844,BEA-00844,Glow Perfume 50ml,Beauty,Glow,160.29,111.09,240,true,2026-04-16
+845,BEA-00845,Pure Shampoo,Beauty,Glow,191.92,113.71,843,true,2020-09-07
+846,FAS-00846,Linea Jacket,Fashion,Linea,191.46,149.38,2376,true,2025-09-15
+847,ELE-00847,Arcade Keyboard,Electronics,Volt,606.59,377.11,2301,true,2023-08-15
+848,HOM-00848,Casa Pillow,Home,Casa,193.84,118.27,24,true,2023-06-15
+849,HOM-00849,Dune Rug,Home,Casa,103.09,53.83,2422,true,2022-08-18
+850,ELE-00850,Volt Speaker,Electronics,Nimbus,608.09,419.87,2463,true,2021-04-07
+851,SPO-00851,Peak Racket,Sports,Stride,153.79,122.70,2452,true,2023-10-24
+852,FAS-00852,Thread Sneakers,Fashion,Linea,49.89,39.19,1112,true,2025-09-30
+853,GRO-00853,Oasis Dates 1kg,Grocery,Oasis,165.70,119.96,308,true,2026-01-15
+854,FAS-00854,Linea Jacket,Fashion,Thread,126.99,99.54,1110,true,2021-04-11
+855,BEA-00855,Glow Serum,Beauty,Pure,133.34,90.36,1034,true,2026-07-07
+856,BEA-00856,Glow Cream,Beauty,Glow,38.05,19.78,1838,true,2021-04-13
+857,SPO-00857,Peak Bottle,Sports,Stride,244.40,148.15,196,true,2025-10-02
+858,ELE-00858,Volt Monitor,Electronics,Volt,467.27,276.03,2165,true,2024-08-25
+859,BEA-00859,Pure Cream,Beauty,Pure,217.92,155.44,123,true,2020-03-19
+860,SPO-00860,,Sports,Peak,128.39,86.15,363,true,2026-01-20
+861,SPO-00861,Peak Yoga Mat,Sports,Stride,172.30,125.77,1663,true,2020-03-04
+862,SPO-00862,Stride Dumbbell 5kg,Sports,Stride,35.97,21.93,717,true,2024-09-21
+863,GRO-00863,Oasis Olive Oil 1L,Grocery,Fresh,72.31,48.49,753,true,2023-09-30
+864,BEA-00864,Pure Serum,Beauty,Glow,205.87,105.51,1209,true,2021-08-07
+865,BEA-00865,Glow Shampoo,Beauty,Glow,219.60,143.83,639,true,2025-02-21
+866,ELE-00866,Nimbus Keyboard,Electronics,Nimbus,166.83,98.73,240,true,2024-03-23
+867,FAS-00867,Thread Scarf,Fashion,Thread,3.19,1.79,1262,false,2023-12-24
+868,FAS-00868,Linea Cap,Fashion,Thread,66.19,48.08,1140,true,2022-09-22
+869,BEA-00869,Glow Serum,Beauty,Pure,70.18,53.06,2334,true,2025-08-03
+870,GRO-00870,Fresh Honey 250g,Grocery,Oasis,71.28,57.00,520,true,2020-06-06
+871,FAS-00871,Thread Sneakers,Fashion,Linea,152.27,75.42,2381,true,2025-06-07
+872,BEA-00872,Glow Serum,Beauty,Pure,226.55,116.70,2148,true,2021-11-10
+873,SPO-00873,Stride Racket,Sports,Peak,156.11,92.00,1858,true,2026-05-20
+874,HOM-00874,Dune Pillow,Home,Casa,49.72,32.61,2470,true,2026-02-23
+875,GRO-00875,Fresh Honey 250g,Grocery,Fresh,188.62,131.76,1847,true,2024-03-04
+876,FAS-00876,Linea Scarf,Fashion,Thread,6.05,3.83,200,true,2022-10-27
+877,HOM-00877,Casa Vase,Home,Casa,26.62,21.07,2455,true,2021-05-31
+878,ELE-00878,Volt Speaker,Electronics,Nimbus,6.96,3.25,1910,true,2021-08-24
+879,BEA-00879,Glow Cream,Beauty,Glow,187.51,140.35,1164,true,2026-04-29
+880,GRO-00880,Oasis Tea 100 bags,Grocery,Fresh,32.20,18.11,2226,true,2020-05-15
+881,SPO-00881,Peak Racket,Sports,Peak,110.39,55.85,554,true,2020-02-16
+882,BEA-00882,Glow Perfume 50ml,Beauty,Glow,163.29,92.73,950,false,2025-06-07
+883,FAS-00883,Linea Cap,Fashion,Thread,153.33,98.98,1641,true,2026-05-17
+884,SPO-00884,Stride Bottle,Sports,Peak,230.54,146.83,17,true,2024-02-01
+885,ELE-00885,Nimbus Monitor,Electronics,Volt,405.37,315.28,1763,true,2025-05-21
+886,BEA-00886,Pure Serum,Beauty,Pure,229.09,122.97,1258,true,2021-05-08
+887,GRO-00887,Oasis Coffee 500g,Grocery,Fresh,-58.71,39.99,1293,true,2021-02-01
+888,FAS-00888,Linea Scarf,Fashion,Linea,124.08,77.39,1432,false,2024-09-12
+889,SPO-00889,Stride Yoga Mat,Sports,Stride,191.16,132.52,2391,true,2020-10-17
+890,SPO-00890,Stride Racket,Sports,Stride,122.62,63.33,753,true,2023-06-25
+891,FAS-00891,Linea Sneakers,Fashion,Thread,73.79,44.34,1818,true,2025-12-29
+892,HOM-00892,Dune Lamp,Home,Casa,194.29,134.48,1926,true,2020-11-08
+893,SPO-00893,Peak Yoga Mat,Sports,Peak,20.61,9.92,978,true,2021-11-12
+894,SPO-00894,Peak Bottle,Sports,Peak,88.74,45.91,1047,false,2020-10-27
+895,GRO-00895,Fresh Olive Oil 1L,Grocery,Oasis,128.69,90.74,390,true,2025-01-24
+896,BEA-00896,Pure Cream,Beauty,Glow,200.79,132.68,479,true,2020-07-11
+897,FAS-00897,Thread T-Shirt,Fashion,Linea,3.67,2.80,51,true,2023-07-30
+898,ELE-00898,Volt Charger,Electronics,Arcade,487.00,376.50,2236,true,2020-11-29
+899,ELE-00899,Arcade Monitor,Electronics,Nimbus,613.83,441.42,163,true,2024-03-02
+900,SPO-00900,Peak Yoga Mat,Sports,Peak,140.01,89.18,50,true,2023-08-10
+901,BEA-00901,Pure Cream,Beauty,Pure,86.47,60.38,846,true,2022-08-27
+902,FAS-00902,Linea Scarf,Fashion,Thread,35.64,19.78,84,true,2025-09-08
+903,FAS-00903,Thread T-Shirt,Fashion,Linea,123.38,57.29,481,true,2021-01-14
+904,BEA-00904,Pure Perfume 50ml,Beauty,Glow,206.11,99.38,594,true,2024-03-30
+905,GRO-00905,Fresh Tea 100 bags,Grocery,Oasis,135.67,77.33,1635,true,2021-05-03
+906,BEA-00906,Pure Shampoo,Beauty,Glow,102.61,51.44,1284,true,2025-04-10
+907,FAS-00907,Thread Sneakers,Fashion,Thread,120.92,66.95,232,true,2021-07-17
+908,HOM-00908,Casa Kettle,Home,Dune,22.74,16.17,2344,true,2022-09-25
+909,FAS-00909,Thread Jacket,Fashion,Thread,219.47,108.92,1668,true,2023-08-31
+910,SPO-00910,Stride Bottle,Sports,Stride,95.85,75.88,564,true,2020-10-28
+911,GRO-00911,Fresh Honey 250g,Grocery,Fresh,7.06,3.19,1590,true,2020-07-17
+912,ELE-00912,Volt Monitor,Electronics,Nimbus,355.85,189.86,34,true,2021-06-13
+913,BEA-00913,Pure Cream,Beauty,Glow,24.67,16.49,2407,true,2022-06-05
+914,SPO-00914,Stride Yoga Mat,Sports,Stride,32.21,21.70,586,true,2020-04-05
+915,GRO-00915,Oasis Honey 250g,Grocery,Fresh,42.05,27.29,2447,true,2021-04-04
+916,HOM-00916,Casa Lamp,Home,Dune,242.39,112.72,1898,true,2025-07-12
+917,BEA-00917,Pure Perfume 50ml,Beauty,Glow,82.46,46.31,2280,true,2023-02-27
+918,GRO-00918,Oasis Dates 1kg,Grocery,Oasis,58.61,39.31,494,true,2024-05-13
+919,GRO-00919,Fresh Olive Oil 1L,Grocery,Fresh,133.76,78.83,1663,true,2021-11-18
+920,BEA-00920,Glow Shampoo,Beauty,Pure,94.64,44.32,1668,true,2022-08-19
+921,FAS-00921,Thread Scarf,Fashion,Thread,28.33,18.12,124,true,2023-04-28
+922,BEA-00922,Pure Shampoo,Beauty,Glow,41.10,20.38,1447,true,2020-09-14
+923,GRO-00923,Fresh Coffee 500g,Grocery,Oasis,9.71,4.60,943,true,2021-01-04
+924,ELE-00924,Volt Speaker,Electronics,Arcade,286.48,173.04,253,true,2022-01-04
+925,ELE-00925,Arcade Speaker,Electronics,Nimbus,190.64,115.30,1086,false,2024-03-17
+926,BEA-00926,Glow Serum,Beauty,Pure,187.10,129.67,1915,true,2023-07-31
+927,ELE-00927,Arcade Headphones,Electronics,Arcade,516.68,401.12,2357,true,2024-11-15
+928,GRO-00928,Fresh Tea 100 bags,Grocery,Oasis,212.36,127.50,1590,true,2026-03-18
+929,GRO-00929,Fresh Olive Oil 1L,Misc,Fresh,179.23,105.49,28,true,2025-04-03
+930,HOM-00930,Dune Pillow,Home,Casa,248.47,158.95,1000,true,2021-02-14
+931,HOM-00931,Dune Pillow,Home,Dune,9.31,4.98,776,true,2021-08-11
+932,SPO-00932,Stride Dumbbell 5kg,Sports,Stride,175.55,113.74,1658,true,2020-06-12
+933,SPO-00933,Peak Dumbbell 5kg,Sports,Stride,230.63,169.61,1884,true,2022-02-04
+934,FAS-00934,Linea Cap,Misc,Linea,119.93,63.36,2191,true,2021-07-30
+935,BEA-00935,Glow Cream,Beauty,Glow,48.04,22.72,773,true,2021-12-18
+936,GRO-00936,Fresh Honey 250g,Grocery,Oasis,37.16,24.59,2151,true,2020-02-07
+937,BEA-00454,Thread T-Shirt,Fashion,Thread,84.86,63.22,1401,true,2024-05-12
+938,GRO-00938,Oasis Coffee 500g,Grocery,Oasis,110.80,54.68,15,true,2024-05-30
+939,HOM-00939,Casa Rug,Home,Dune,55.72,44.44,616,true,2025-07-11
+940,FAS-00940,Linea Jacket,Fashion,Linea,56.93,84.91,1645,true,2025-05-12
+941,ELE-00941,Nimbus Headphones,Electronics,Volt,188.98,110.07,141,true,2023-07-06
+942,SPO-00942,Stride Bottle,Sports,Stride,199.65,140.71,153,true,2023-05-03
+943,HOM-00943,Dune Lamp,Home,Dune,224.76,138.37,1502,true,2024-10-19
+944,HOM-00944,Casa Pillow,Home,Casa,94.70,43.07,163,true,2024-07-16
+945,SPO-00945,Peak Racket,Sports,Peak,166.60,130.12,290,true,2025-01-08
+946,SPO-00946,Stride Yoga Mat,Sports,Stride,122.97,97.56,2337,true,2026-06-10
+947,BEA-00947,Glow Cream,Beauty,Pure,71.62,33.09,1290,true,2020-02-28
+948,SPO-00948,Stride Dumbbell 5kg,Sports,Peak,176.44,127.26,1787,true,2021-06-06
+949,HOM-00949,Dune Pillow,Home,Casa,243.91,120.92,642,true,2026-07-27
+950,SPO-00950,Stride Yoga Mat,Sports,Peak,201.98,134.43,2303,true,2022-07-22
+951,ELE-00951,Volt Router,Electronics,Nimbus,630.72,380.28,669,true,2022-03-01
+952,SPO-00952,Peak Racket,Sports,Peak,176.69,90.19,661,true,2025-03-03
+953,BEA-00953,Glow Perfume 50ml,Beauty,Glow,124.45,75.61,2236,true,2020-08-24
+954,SPO-00954,Peak Yoga Mat,Sports,Peak,243.22,153.90,1574,true,2022-03-29
+955,GRO-00955,Fresh Honey 250g,Grocery,Fresh,145.16,89.08,2355,true,2023-01-15
+956,BEA-00956,Pure Shampoo,Beauty,Pure,83.17,53.94,1584,true,2026-01-27
+957,FAS-00902,Nimbus Charger,Electronics,Volt,771.12,453.60,488,false,2026-02-02
+958,HOM-00958,Dune Pillow,Home,Casa,106.04,47.99,1714,true,2023-07-29
+959,BEA-00959,Pure Cream,Beauty,Pure,128.12,87.50,2141,true,2023-08-13
+960,GRO-00960,Fresh Dates 1kg,Grocery,Oasis,222.45,119.94,-34,true,2020-01-29
+961,FAS-00961,Thread Cap,Fashion,Linea,86.38,47.67,235,true,2024-08-25
+962,GRO-00962,Oasis Coffee 500g,Grocery,Fresh,83.30,62.60,1065,false,2025-09-29
+963,FAS-00963,Linea Scarf,Fashion,Linea,-233.44,121.52,1665,true,2024-10-10
+964,HOM-00964,Dune Lamp,Home,Casa,209.61,127.53,1004,true,2020-07-05
+965,GRO-00965,Fresh Coffee 500g,Grocery,Oasis,203.04,127.80,1684,false,2020-07-04
+966,GRO-00966,Oasis Dates 1kg,Grocery,Fresh,-183.64,130.63,870,true,2026-06-27
+967,FAS-00967,Thread Cap,Fashion,Thread,160.58,121.05,2358,true,2021-07-06
+968,GRO-00968,Fresh Dates 1kg,Grocery,Oasis,247.54,142.81,2496,true,2020-02-23
+969,ELE-00969,Nimbus Monitor,Electronics,Arcade,419.24,260.87,2086,true,2020-02-28
+970,FAS-00970,Linea Cap,Unknown,Thread,161.13,110.68,1379,true,2026-02-24
+971,FAS-00971,Thread Sneakers,Fashion,Linea,3.27,2.22,181,true,2021-01-03
+972,SPO-00972,Stride Bottle,Sports,Peak,151.31,100.42,71,true,2023-07-02
+973,HOM-00973,Dune Pillow,Home,Dune,26.80,14.74,1789,true,2024-02-05
+974,ELE-00974,,Electronics,Nimbus,591.71,419.07,2140,true,2022-04-05
+975,SPO-00975,Stride Bottle,Sports,Peak,189.39,131.38,1132,true,2024-09-17
+976,BEA-00976,Glow Shampoo,Beauty,Glow,192.31,136.13,1476,true,2024-03-23
+977,GRO-00977,Fresh Honey 250g,Grocery,Fresh,43.94,34.05,859,true,2024-12-21
+978,ELE-00978,Volt Keyboard,Electronics,Volt,347.40,236.24,354,true,2025-12-09
+979,ELE-00979,Arcade Charger,Electronics,Nimbus,423.46,306.00,1562,true,2023-10-24
+980,FAS-00980,Linea Jacket,Fashion,Linea,156.85,83.51,1884,true,2022-06-20
+981,FAS-00726,Arcade Keyboard,Electronics,Volt,406.93,322.79,701,true,2026-06-05
+982,FAS-00982,Thread Cap,Fashion,Thread,81.14,38.09,2261,true,2025-03-23
+983,SPO-00983,Peak Yoga Mat,Sports,Peak,82.77,49.43,1285,true,2025-11-19
+984,SPO-00984,Stride Racket,Sports,Stride,136.57,83.58,271,true,2020-09-22
+985,SPO-00985,Peak Bottle,Sports,Peak,17.35,8.83,2252,true,2022-12-15
+986,FAS-00986,Linea Scarf,Fashion,Linea,104.52,72.10,1632,true,2022-09-01
+987,BEA-00987,Glow Serum,Beauty,Pure,29.87,21.16,2241,true,2026-02-17
+988,SPO-00988,,Sports,Stride,162.82,119.74,108,true,2025-06-23
+989,FAS-00989,Linea T-Shirt,Fashion,Linea,98.84,60.21,540,true,2021-08-24
+990,HOM-00990,Casa Rug,Home,Dune,98.74,75.72,2094,true,2024-11-23
+991,SPO-00991,Stride Dumbbell 5kg,Sports,Peak,225.82,105.12,2010,true,2025-09-24
+992,SPO-00992,Stride Dumbbell 5kg,Sports,Peak,196.39,112.73,1827,false,2025-06-17
+993,BEA-00993,Glow Perfume 50ml,Beauty,Glow,28.09,15.82,1393,true,2023-07-27
+994,ELE-00994,Arcade Headphones,Electronics,Arcade,323.66,199.85,2471,true,2022-06-30
+995,BEA-00995,Pure Serum,Beauty,Pure,206.08,119.25,2085,true,2021-03-04
+996,GRO-00996,Fresh Dates 1kg,Grocery,Oasis,18.78,13.40,929,true,2023-08-14
+997,HOM-00997,Dune Lamp,Home,Dune,101.95,68.28,1611,true,2025-12-26
+998,BEA-00998,Pure Shampoo,Beauty,Pure,12.26,7.82,582,true,2023-05-24
+999,BEA-00999,Pure Cream,Beauty,Pure,68.95,101.27,1937,true,2023-04-16
+1000,HOM-01000,Dune Pillow,Home,Dune,205.39,150.97,271,true,2021-07-05

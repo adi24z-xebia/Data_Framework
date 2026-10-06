@@ -26,6 +26,8 @@ from mdif.bootstrap import bootstrap
 from mdif.config.models import ProjectBundle, ProjectConfig
 from mdif.config.naming import Naming
 from mdif.demo import (
+    DEFAULT_DEMO_FOLDER,
+    demo_folder,
     demo_schema,
     is_demo_connection,
     is_demo_file_dataset,
@@ -123,8 +125,13 @@ def deploy(w: Any, executor: SqlExecutor, release: Release, bundle: ProjectBundl
             notes.append(f"{c.database}.{demo_schema(c)}: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
         n = Naming(project)
         for ds in demo_ds:
-            dropped = drop_next_demo_file(w, n.landing_incoming_path(ds), only_if_empty=True)
+            dropped = drop_next_demo_file(w, n.landing_incoming_path(ds), only_if_empty=True,
+                                          folder=demo_folder(ds) or DEFAULT_DEMO_FOLDER)
             notes.append(f"{ds.dataset_id}: {'dropped ' + dropped if dropped else 'files already present'}")
+        if demo_ds:
+            groups = sorted({d.load_group_code for d in demo_ds if d.load_group_code})
+            notes.append("files are in landing only; Bronze, DQ and Silver are built when a job runs: "
+                         f"Runs > Run now > {' / '.join(groups)}")
         yield StepResult("demo", "Prepare demo data", True, "; ".join(notes))
 
     created = ensure_scope(w, project.resolved_secret_scope)
@@ -168,12 +175,13 @@ def list_volume_files(w: Any, directory: str) -> list[str]:
         return []
 
 
-def drop_next_demo_file(w: Any, incoming: str, only_if_empty: bool = False) -> str | None:
-    """Upload the next sample file to a demo file dataset's incoming folder. Returns its name, or None."""
+def drop_next_demo_file(w: Any, incoming: str, only_if_empty: bool = False,
+                        folder: str = DEFAULT_DEMO_FOLDER) -> str | None:
+    """Upload the next sample file of a demo folder to a file dataset's incoming folder. Returns its name."""
     existing = list_volume_files(w, incoming)
     if only_if_empty and existing:
         return None
-    nxt = next_demo_file(existing)
+    nxt = next_demo_file(existing, folder)
     if nxt is None:
         return None
     name, data = nxt

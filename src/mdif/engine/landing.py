@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
@@ -33,6 +34,7 @@ class LandedSlice:
     df: Any                  # the slice as Bronze will read it (landing columns removed)
     rows: int
     renamed_columns: dict[str, str] = field(default_factory=dict)
+    carried_over: list[str] = field(default_factory=list)   # earlier executions loaded again (see stream_to_landing)
 
 
 def _tag(df: Any, execution_id: str, batch_id: str) -> Any:
@@ -43,10 +45,19 @@ def _tag(df: Any, execution_id: str, batch_id: str) -> Any:
               .withColumn("_landed_at", F.current_timestamp()))
 
 
-def read_slice(spark: Any, fq_table: str, execution_id: str) -> Any:
+def read_slice(spark: Any, fq_table: str, execution_id: str | list[str]) -> Any:
+    """The landing rows of one execution (or several), as Bronze reads them."""
     from pyspark.sql import functions as F
 
-    return spark.table(fq_table).where(F.col("_landing_execution_id") == F.lit(execution_id)).drop(*LANDING_COLUMNS)
+    ids = [execution_id] if isinstance(execution_id, str) else list(execution_id)
+    return spark.table(fq_table).where(F.col("_landing_execution_id").isin(*ids)).drop(*LANDING_COLUMNS)
+
+
+def landing_execution_ids(spark: Any, fq_table: str) -> set[str]:
+    """Every execution that has rows in a landing table."""
+    if not spark.catalog.tableExists(fq_table):
+        return set()
+    return {r[0] for r in spark.table(fq_table).select("_landing_execution_id").distinct().collect() if r[0]}
 
 
 def land_to_table(spark: Any, df: Any, fq_table: str, execution_id: str, batch_id: str) -> LandedSlice:
@@ -62,8 +73,13 @@ def land_to_table(spark: Any, df: Any, fq_table: str, execution_id: str, batch_i
 
 
 def stream_to_landing(spark: Any, stream_df: Any, fq_table: str, checkpoint: str, execution_id: str,
-                      batch_id: str) -> LandedSlice:
-    """Auto Loader (or any stream): everything available now goes to the landing table, then stop."""
+                      batch_id: str, carry_over: Callable[[], list[str]] | None = None) -> LandedSlice:
+    """Auto Loader (or any stream): everything available now goes to the landing table, then stop.
+
+    The stream checkpoint marks files as processed once they are in landing, so rows landed by an
+    earlier execution whose Bronze write then failed would never come back. carry_over returns those
+    executions; their slices are loaded together with this one.
+    """
     stream_df, renames = sanitize_columns(stream_df)
     query = (_tag(stream_df, execution_id, batch_id).writeStream
              .option("checkpointLocation", checkpoint).option("mergeSchema", "true")
@@ -71,8 +87,9 @@ def stream_to_landing(spark: Any, stream_df: Any, fq_table: str, checkpoint: str
     query.awaitTermination()
     if not spark.catalog.tableExists(fq_table):          # nothing arrived on the very first run
         return LandedSlice(fq_table, None, 0, renames)
-    landed = read_slice(spark, fq_table, execution_id)
-    return LandedSlice(fq_table, landed, landed.count(), renames)
+    earlier = [e for e in (carry_over() if carry_over else []) if e != execution_id]
+    landed = read_slice(spark, fq_table, [execution_id, *earlier])
+    return LandedSlice(fq_table, landed, landed.count(), renames, earlier)
 
 
 def land_to_volume(spark: Any, df: Any, path: str, fmt: LandingFormat, manifest: dict[str, Any]) -> LandedSlice:

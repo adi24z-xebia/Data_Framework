@@ -317,6 +317,15 @@ SELECT status, count(*) AS n FROM (
         )
         return rows[0] if rows else None
 
+    def succeeded_executions(self, dataset_id: str, stage: str = "load") -> set[str]:
+        """Every execution of a dataset stage that ended Succeeded (any batch)."""
+        rows = self.x.query(
+            f"SELECT DISTINCT execution_id FROM {self._t('execution_log')} "
+            f"WHERE project_code = {sql_literal(self.project_code)} AND dataset_id = {sql_literal(dataset_id)} "
+            f"AND stage = {sql_literal(stage)} AND status = 'Succeeded'"
+        )
+        return {r["execution_id"] for r in rows}
+
     # ------------------------------------------------------------------ other logs
     def record_schema_changes(self, dataset_id: str, execution_id: str, table_name: str,
                               changes: list[Mapping[str, Any]], action_taken: str) -> None:

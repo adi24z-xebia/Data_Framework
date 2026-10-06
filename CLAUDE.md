@@ -44,6 +44,9 @@ logging every step to `logs` and `dq` tables. A Streamlit app (hosted on Render)
   Monitor, Config and audit (YAML export / import). Dockerfile + render.yaml; app/app.yaml for Databricks Apps.
 - 0.5.x: schemas meta / logs / landing (Delta tables) / dq (with DQX dqx_checks); uc_table connector; built-in
   demo data (mdif.demo + mdif/demo_data: seed.sql, changes.sql, sample CSVs) so the demo needs no external system.
+- 0.5.2: retail store demo (load group store_daily: store_customers / store_products / store_orders CSVs,
+  1,000+ rows, made by demo/generate_store_demo.py; demo_files: <folder>); landed file slices whose load
+  failed are carried into the next run (engine.landing.stream_to_landing carry_over).
 - Next: Phase 5 — Event Hubs stream connector (landing raw Delta -> Bronze), REST/OData connector with ERP
   presets. Then SQL Server end-to-end once Azure SQL is available.
 - Deferred: detect_deletes, dynamic-database end-to-end test, MOHESR domain-pack check functions.
