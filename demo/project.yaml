@@ -1,0 +1,193 @@
+# mdif demo project. Runs fully inside Databricks out of the box:
+#   * ERP tables from the built-in demo source <catalog>.mdif_demo_erp (connection erp_demo, seeded on Deploy)
+#   * partner price files dropped into the landing Volume (first file dropped on Deploy)
+# To load the same ERP tables from Azure SQL instead: run demo/sql/01_create_erp_demo.sql there, activate
+# connection erp_sql (and add its secrets in the app), and change the datasets' connection_id to erp_sql.
+# Free Edition default: share the built-in `workspace` catalog with a schema prefix, so no
+# CREATE CATALOG permission is needed. Schemas become demo_ctl, demo_landing, demo_bronze, ...
+# Secret VALUES never go here: only the key names inside the secret scope `mdif_demo`.
+
+project:
+  project_code: demo
+  domain_code: retail
+  env: dev
+  catalog: workspace
+  schema_prefix: demo
+  create_catalog: false
+  workspace_folder: /Workspace/Shared/mdif/demo
+  default_dq_mode: quarantine
+  owner: data-engineering
+  description: mdif demo - ERP-style sales data from Azure SQL, order events from Event Hubs
+
+source_systems:
+  - source_system_code: erp
+    name: Demo ERP
+    criticality: high
+  - source_system_code: events
+    name: Order events (Event Hubs)
+  - source_system_code: partner
+    name: Partner price files
+
+connections:
+  - connection_id: erp_demo
+    connector_type: uc_table
+    display_name: Demo ERP tables inside Databricks
+    database: workspace              # catalog holding the demo source schema
+    options: {seed_demo: true, demo_schema: mdif_demo_erp}
+
+  - connection_id: erp_sql
+    connector_type: sqlserver
+    display_name: Demo ERP on Azure SQL
+    host: mdif-demo-sql.database.windows.net
+    database: mdif_demo_erp
+    auth_type: user_password
+    secret_keys: {user: erp_sql_user, password: erp_sql_password}
+    options: {encrypt: true, trustServerCertificate: false, loginTimeout: 30}
+    is_active: false                 # activate once Azure SQL exists
+
+  - connection_id: orders_eh
+    connector_type: eventhubs
+    display_name: Order events namespace (Standard tier)
+    host: mdif-demo-eh.servicebus.windows.net
+    auth_type: connection_string
+    secret_keys: {connection_string: orders_eh_connection_string}
+
+  - connection_id: partner_files
+    connector_type: files
+    display_name: Partner drops in the landing Volume
+    auth_type: none
+
+load_groups:
+  - load_group_code: erp_hourly
+    description: ERP tables every hour
+    cron: "0 0 * * * ?"
+    max_concurrency: 4
+  - load_group_code: streams
+    description: Event streams, availableNow every 15 minutes
+    cron: "0 0/15 * * * ?"
+    max_concurrency: 2
+  - load_group_code: files_daily
+    cron: "0 0 6 * * ?"
+
+datasets:
+  - dataset_id: erp_customers
+    source_system_code: erp
+    connection_id: erp_demo
+    load_group_code: erp_hourly
+    source_schema: mdif_demo_erp
+    target_table: erp_sales_customers
+    source_object: customers
+    load_type: FULL
+    primary_keys: [customer_id]
+    load_sequence: 10
+    dq_mode: flag            # demo: violations flagged in silver, nothing quarantined
+
+  - dataset_id: erp_products
+    source_system_code: erp
+    connection_id: erp_demo
+    load_group_code: erp_hourly
+    source_schema: mdif_demo_erp
+    target_table: erp_sales_products
+    source_object: products
+    load_type: FULL
+    primary_keys: [product_id]
+    load_sequence: 10
+
+  - dataset_id: erp_sales_orders
+    source_system_code: erp
+    connection_id: erp_demo
+    load_group_code: erp_hourly
+    source_schema: mdif_demo_erp
+    target_table: erp_sales_sales_orders
+    source_object: sales_orders
+    load_type: INCREMENTAL
+    primary_keys: [order_id]               # -> write_mode merge
+    watermark_column: modified_at
+    watermark_column_secondary: created_at # MOHESR COALESCE pattern
+    watermark_type: timestamp
+    lookback_minutes: 5
+    load_sequence: 20
+    sla_minutes: 120
+    alert_on_failure: true
+    dq_error_threshold_pct: 20
+
+  - dataset_id: erp_order_lines
+    source_system_code: erp
+    connection_id: erp_demo
+    load_group_code: erp_hourly
+    source_schema: mdif_demo_erp
+    target_table: erp_sales_order_lines
+    source_object: order_lines
+    load_type: INCREMENTAL
+    primary_keys: [order_id, line_no]
+    watermark_column: modified_at          # on Azure SQL: row_ver with watermark_type rowversion
+    load_sequence: 30
+
+  - dataset_id: erp_invoices
+    source_system_code: erp
+    connection_id: erp_demo
+    load_group_code: erp_hourly
+    source_schema: mdif_demo_erp
+    target_table: erp_finance_invoices
+    source_object: invoices
+    source_query: >-
+      SELECT i.*, c.country_code FROM ${catalog}.mdif_demo_erp.invoices i
+      JOIN ${catalog}.mdif_demo_erp.customers c ON c.customer_id = i.customer_id
+    load_type: INCREMENTAL
+    primary_keys: [invoice_id]
+    watermark_column: modified_at
+    load_sequence: 40
+
+  - dataset_id: order_events
+    source_system_code: events
+    connection_id: orders_eh
+    load_group_code: streams
+    source_object: order-events              # event hub name = Kafka topic
+    load_type: STREAM
+    connector_options:
+      startingOffsets: earliest
+      maxOffsetsPerTrigger: 10000
+      kafka.group.id: mdif-demo
+      value_format: json
+      value_schema: "event_id STRING, order_id BIGINT, event_type STRING, amount DECIMAL(18,2), event_ts TIMESTAMP"
+    schema_drift_action: WARN
+
+  - dataset_id: partner_prices
+    source_system_code: partner
+    connection_id: partner_files
+    load_group_code: files_daily
+    source_object: prices
+    load_type: INCREMENTAL                   # Auto Loader tracks processed files
+    watermark_column: _file_modification_time
+    connector_options: {format: csv, header: true, inferColumnTypes: true, schemaHints: "price DECIMAL(18,2)",
+                        demo_files: true}
+    retry_interval_sec: 10   # a new column makes Auto Loader stop once; the retry picks the new schema up
+    dq_mode: quarantine
+
+# Data quality rules (rule_code -> dq.rule_definition; see src/mdif/dq/seeds/rule_definitions.csv).
+# criticality error: row fails (quarantined, or flagged); warn: reported, row still valid.
+dq_rules:
+  # partner files (quarantine mode) - testable with the CSV drops, no Azure needed
+  - {dataset_id: partner_prices, check_name: sku_present, rule_code: not_null_not_empty, column_name: sku}
+  - {dataset_id: partner_prices, check_name: price_non_negative, rule_code: non_negative_number, column_name: price}
+  - {dataset_id: partner_prices, check_name: valid_from_is_date, rule_code: valid_date, column_name: valid_from}
+  - {dataset_id: partner_prices, check_name: currency_known, rule_code: accepted_values, column_name: currency,
+     allowed_values: [AED, USD], criticality: warn}        # skipped until the file with a currency column arrives
+
+  # ERP (Azure SQL)
+  - {dataset_id: erp_customers, check_name: name_present, rule_code: not_null_not_empty, column_name: name}
+  - {dataset_id: erp_customers, check_name: email_valid, rule_code: email_basic, column_name: email}
+  - {dataset_id: erp_customers, check_name: country_known, rule_code: accepted_values, column_name: country_code,
+     allowed_values: [AE, SA, US, GB, SE, MA], criticality: warn}
+  - {dataset_id: erp_products, check_name: price_non_negative, rule_code: non_negative_number, column_name: list_price}
+  - {dataset_id: erp_products, check_name: sku_unique, rule_code: uniqueness_key, check_columns: [sku]}
+  - {dataset_id: erp_sales_orders, check_name: total_non_negative, rule_code: non_negative_number, column_name: total_amount}
+  - {dataset_id: erp_sales_orders, check_name: status_known, rule_code: accepted_values, column_name: status,
+     allowed_values: [new, paid, shipped, closed]}
+  - {dataset_id: erp_sales_orders, check_name: customer_exists, rule_code: reference_lookup, check_columns: [customer_id],
+     lookup_table: erp_sales_customers, lookup_columns: [customer_id]}   # orphan customer 99 is quarantined
+  - {dataset_id: erp_order_lines, check_name: qty_positive, rule_code: positive_number_in_range, column_name: qty,
+     max_value: 1000}
+  - {dataset_id: erp_invoices, check_name: amount_non_negative, rule_code: non_negative_number, column_name: amount}
+  - {dataset_id: erp_invoices, check_name: status_known, rule_code: accepted_values, column_name: status,
+     allowed_values: [open, paid]}

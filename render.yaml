@@ -1,0 +1,15 @@
+# Render Blueprint: New > Blueprint > connect this repo. Render builds the Dockerfile and serves the app
+# on https://<name>.onrender.com. The app is stateless: no secrets or tokens are configured here; each
+# user signs in with their own workspace URL and token.
+services:
+  - type: web
+    name: mdif-control-plane
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free            # free instances sleep after 15 min idle; open the URL a minute before a demo
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"

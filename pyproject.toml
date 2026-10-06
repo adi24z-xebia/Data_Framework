@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mdif"
+dynamic = ["version"]
+description = "Metadata-Driven Ingestion Framework for Databricks: connectors, landing, Bronze, DQX, logs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+dependencies = [
+  "pydantic>=2.6,<3",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# DQX is installed in the job environment, not on the Render app.
+dq = ["databricks-labs-dqx>=0.15,<0.16"]
+# Used by the Streamlit control plane and by the warehouse SQL executor.
+app = ["databricks-sdk>=0.40", "streamlit>=1.38"]
+dev = ["pytest>=8", "sqlglot>=25", "ruff>=0.5"]
+
+[project.scripts]
+mdif = "mdif.cli:main"
+
+[tool.hatch.version]
+path = "src/mdif/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mdif"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "E501"]  # line length is left to `ruff format`
+
+[tool.ruff.lint.isort]
+known-first-party = ["mdif", "mdif_app", "tests"]

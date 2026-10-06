@@ -1,0 +1,8 @@
+# Optional: run the same app as a Databricks App (sign-in uses the app's OAuth identity, no token).
+# Prepare with `make app-bundle` (copies the wheel, notebooks and demo into app/release), then
+#   databricks apps deploy <app-name> --source-code-path <workspace path of this app folder>
+# Give the app's service principal CAN USE on a SQL warehouse and rights on the target catalog.
+command: ["streamlit", "run", "main.py"]
+env:
+  - name: MDIF_RELEASE_DIR
+    value: "release"

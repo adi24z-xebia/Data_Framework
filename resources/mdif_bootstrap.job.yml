@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    mdif_bootstrap:
+      name: mdif_bootstrap_${var.project_code}
+      description: Create or upgrade mdif schemas, volumes, tables and seed rules; import project YAML.
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: bootstrap
+          environment_key: mdif
+          python_wheel_task:
+            package_name: mdif
+            entry_point: mdif
+            parameters:
+              - bootstrap
+              - --bundle
+              - ${workspace.file_path}/${var.bundle_file}
+              - --with-config
+      environments:
+        - environment_key: mdif
+          spec:
+            # Serverless environment version: needs >= 2 for the Python DataSource API.
+            # Use the newest version your workspace offers (the spike notebook prints it).
+            environment_version: "2"
+            dependencies:
+              - ../dist/*.whl
+              - databricks-labs-dqx>=0.15,<0.16

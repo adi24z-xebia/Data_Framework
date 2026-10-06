@@ -1,0 +1,123 @@
+"""Every page renders without exceptions, signed out and signed in (fake workspace + fake store)."""
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+pytest.importorskip("streamlit")
+from streamlit.testing.v1 import AppTest  # noqa: E402
+
+from mdif.config.naming import Naming  # noqa: E402
+from mdif.dq.models import load_rule_seed  # noqa: E402
+from mdif.metadata.repository import load_bundle_yaml  # noqa: E402
+from mdif_app.workspace import Connection  # noqa: E402
+from tests.app.fakes import FakeW  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+MAIN = str(ROOT / "app" / "main.py")
+PAGES = ["views/overview.py", "views/connect.py", "views/deploy.py", "views/connections.py", "views/datasets.py",
+         "views/quality.py", "views/runs.py", "views/monitor.py", "views/config.py"]
+
+
+class FakeStore:
+    def __init__(self, bundle):
+        self.b, self.project, self.n = bundle, bundle.project, Naming(bundle.project)
+        self.code = bundle.project.project_code
+        self.repo = self
+
+    def connections(self): return self.b.connections
+    def datasets(self): return self.b.datasets
+    def load_groups(self): return self.b.load_groups
+    def source_systems(self): return self.b.source_systems
+    def rule_definitions(self): return load_rule_seed()
+    def rules(self, dataset_id=None): return [r for r in self.b.dq_rules if not dataset_id or r.dataset_id == dataset_id]
+    def table_columns(self, layer, table): return ["sku", "price", "valid_from"]
+    def export_bundle(self): return self.b
+
+    def layer_counts(self):
+        return pd.DataFrame({"dataset_id": [d.dataset_id for d in self.b.datasets], "landing": 10, "bronze": 10,
+                             "silver": 8, "quarantine": 2})
+
+    def dqx_checks(self, dataset_id):
+        return pd.DataFrame([{"name": "sku_present", "criticality": "error", "function": "is_not_null_and_not_empty",
+                              "arguments": '{"column": "\\"sku\\""}', "filter": None}])
+
+    def dq_runs(self, limit=50):
+        return pd.DataFrame([{"dataset_id": "partner_prices", "dq_mode": "quarantine", "status": "Succeeded",
+                              "input_rows": "10", "valid_rows": "8", "error_rows": "2", "warning_rows": "0"}])
+
+    def batches(self, limit=30):
+        return pd.DataFrame([{"batch_id": "b-1234567890", "load_group_code": "files_daily", "load_mode": "full",
+                              "status": "Succeeded", "triggered_by": "job", "started_at": "2026-10-06 08:00:00",
+                              "ended_at": "2026-10-06 08:02:00", "duration_sec": "120", "datasets_total": "1",
+                              "datasets_succeeded": "1", "datasets_failed": "0", "datasets_failed_dq": "0",
+                              "datasets_skipped": "0"}])
+
+    def executions(self, batch_id):
+        return pd.DataFrame([{"dataset_id": "partner_prices", "stage": "load", "attempt": "1", "status": "Failed",
+                              "error_category": "NETWORK", "error_message": "Connection refused"}])
+
+    def alerts(self): return pd.DataFrame()
+    def sla_breaches(self): return pd.DataFrame()
+    def connection_tests(self, limit=30): return pd.DataFrame()
+    def check_results(self, dataset_id, limit=200): return pd.DataFrame()
+
+    def dq_scorecard(self):
+        return pd.DataFrame([{"run_date": "2026-10-06", "dataset_id": "partner_prices", "dq_dimension": "Validity",
+                              "checks": "3", "rows_checked": "10", "error_rows": "2", "warning_rows": "0",
+                              "pass_rate": "0.8"}])
+
+    def quarantine_rows(self, ds, limit=200): return pd.DataFrame([{"sku": "SKU-301", "failed_checks": "[x]"}])
+    def watermarks(self): return pd.DataFrame()
+    def schema_changes(self, limit=100): return pd.DataFrame()
+    def audit(self, limit=200): return pd.DataFrame()
+
+
+def signed_in():
+    bundle = load_bundle_yaml((ROOT / "demo" / "project.yaml").read_text())
+    w = FakeW()
+    for g in bundle.load_groups:
+        w.jobs_by_name[f"mdif_demo_batch_{g.load_group_code}"] = 10
+    conn = Connection(w, w.config.host, "tester@example.com", "pat", "wh1", "Serverless Starter Warehouse")
+    store = FakeStore(bundle)
+    return {"mdif_connection": conn, "mdif_project": bundle.project, "mdif_store": store}
+
+
+def run_page(page, session=None):
+    at = AppTest.from_file(MAIN, default_timeout=30)
+    for k, v in (session or {}).items():
+        at.session_state[k] = v
+    at.run()
+    if page != "views/overview.py":
+        at.switch_page(page)
+        at.run()
+    return at
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_pages_signed_out(page):
+    at = run_page(page)
+    assert not at.exception, at.exception
+    text = " ".join(m.value for m in at.markdown) + " ".join(i.value for i in at.info)
+    if page == "views/connect.py":
+        assert at.text_input and at.button is not None
+    elif page != "views/overview.py":
+        assert "Connect" in text or "connect" in text
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_pages_signed_in(page):
+    at = run_page(page, signed_in())
+    assert not at.exception, [e.message for e in at.exception]
+    assert not at.error, [e.value for e in at.error]
+
+
+def test_overview_shows_flow_strip():
+    at = run_page("views/overview.py", signed_in())
+    html = " ".join(m.value for m in at.markdown)
+    assert "mdif-flow" in html and "Quarantine" in html
+
+
+def test_quality_preview_lists_checks():
+    at = run_page("views/quality.py", signed_in())
+    assert any("check(s) will run" in m.value for m in at.markdown)

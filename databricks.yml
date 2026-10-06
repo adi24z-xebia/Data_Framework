@@ -1,0 +1,39 @@
+# Databricks Asset Bundle for mdif (engineering path; the Streamlit app does the same via APIs).
+#   databricks bundle validate -t dev
+#   databricks bundle deploy   -t dev
+#   databricks bundle run      -t dev mdif_bootstrap
+bundle:
+  name: mdif
+
+variables:
+  project_code:
+    description: Project to bootstrap
+    default: demo
+  bundle_file:
+    description: Project YAML inside the synced bundle files
+    default: demo/project.yaml
+
+artifacts:
+  mdif_wheel:
+    type: whl
+    build: python -m build --wheel
+    path: .
+
+include:
+  - resources/*.yml
+
+sync:
+  include:
+    - demo/project.yaml
+    - notebooks/*.py
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+  demo:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/mdif/.bundle/${bundle.target}

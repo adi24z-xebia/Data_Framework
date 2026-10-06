@@ -1,0 +1,6 @@
+# Control-plane app (Render / Docker). The mdif wheel itself is installed from the release in the image.
+streamlit>=1.50,<2
+databricks-sdk>=0.40
+pandas>=2.0
+pydantic>=2.6,<3
+pyyaml>=6.0
