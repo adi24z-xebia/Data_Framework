@@ -1,0 +1,26 @@
+rule_code,rule_name,rule_type,dq_dimension,check_function,default_criticality,description,is_custom,pack
+not_null,Not Null,null_check,Completeness,is_not_null,error,Attribute must not be null.,false,core
+not_null_not_empty,Not Null And Not Empty,null_check,Completeness,is_not_null_and_not_empty,error,Attribute must be present (not null and not blank).,false,core
+accepted_values,Accepted Values,value_check,Validity,is_in_list,error,Value must be one of the allowed code list.,false,core
+required_accepted_values,Required Accepted Values,value_check,Validity,is_not_null_and_is_in_list,error,Value must be present and one of the allowed code list.,false,core
+regex_format,Regex Format,regex_check,Validity,regex_match,error,Value must match the configured regular expression.,false,core
+uniqueness_key,Unique Key,uniqueness_check,Uniqueness,is_unique,error,Business key (one or more columns) must be unique.,false,core
+reference_lookup,Reference Lookup,lookup_check,Integrity,foreign_key,error,Value must exist in the referenced lookup table.,false,core
+referential_integrity_typesafe,Referential Integrity Type-Safe,lookup_check,Consistency,foreign_key_typesafe,error,Composite key must exist in the referenced table; keys compared type-safely.,true,core
+valid_date,Valid Date,datetime_check,Validity,is_valid_date,error,Value must parse as a date.,false,core
+valid_timestamp,Valid Timestamp,datetime_check,Validity,is_valid_timestamp,error,Value must parse as a timestamp.,false,core
+not_in_future,Not In Future,datetime_check,Validity,is_not_in_future,error,Date or timestamp must not be in the future.,false,core
+in_range,In Range,range_check,Validity,is_in_range,error,Value must lie between min_value and max_value inclusive.,false,core
+custom_sql,Custom SQL,custom_sql,Integrity,sql_expression,error,Boolean SQL expression that is true for passing rows.,false,core
+not_greater_than_other_column,Not Greater Than Other Column,custom_function,Consistency,is_not_greater_than_other_column,error,Column must not exceed another column.,true,core
+non_negative_number,Non-Negative Number,custom_function,Validity,is_non_negative_number,error,Numeric value must be zero or more.,true,core
+number_between,Number Between,custom_function,Validity,is_number_between,error,Numeric value (string tolerant) must lie between limits.,true,core
+positive_number_in_range,Positive Number In Range,custom_function,Validity,is_positive_number_in_range,error,Numeric value must be positive and below max_value.,true,core
+whole_number,Whole Number,custom_function,Validity,is_whole_number,error,Value must be a whole number within optional limits.,true,core
+date_multiformat,Date Multi-Format,custom_function,Validity,is_parseable_date_multiformat,error,Value must parse as a date in one of the accepted formats.,true,core
+date_in_range,Date In Range,custom_function,Validity,is_date_in_range,error,Date must lie within a configured range.,true,core
+date_ordered,Dates Ordered,custom_function,Consistency,is_date_ordered,error,Start date must not be after end date.,true,core
+min_length_text,Minimum Text Length,custom_function,Validity,is_min_length_text,error,Text must have at least the minimum length.,true,core
+not_placeholder,Not Placeholder,custom_function,Validity,is_not_placeholder,error,Value must not be a placeholder such as N/A or TBD.,true,core
+email_basic,Email Format,custom_function,Validity,is_valid_email_basic,error,Value must look like an email address.,true,core
+timeliness,Timeliness,custom_function,Timeliness,is_timeliness_valid,warn,Latest update must fall within the expected number of days.,true,core

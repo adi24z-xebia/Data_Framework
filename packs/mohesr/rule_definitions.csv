@@ -1,0 +1,14 @@
+rule_code,rule_name,rule_type,dq_dimension,check_function,default_criticality,description,is_custom,pack
+emirates_id,Emirates ID Format,custom_function,Validity,is_valid_emirates_id,error,Emirates ID must be a valid 15-digit 784 number.,true,mohesr
+dob_age_range,DOB Age Range,custom_function,Integrity,is_valid_dob_age,error,Date of birth must give an age within limits.,true,mohesr
+mobile_uae,UAE Mobile Number,custom_function,Validity,is_valid_mobile_number,error,Mobile number must be a valid UAE mobile.,true,mohesr
+academic_period_yyyypp,Academic Period YYYYPP,custom_function,Validity,is_valid_academic_period_yyyypp,error,Academic period must be YYYYPP.,true,mohesr
+academic_year_yyyyyy,Academic Year YYYYYY,custom_function,Validity,is_valid_academic_year_yyyyyy,error,Academic year must be YYYYYY with consecutive years.,true,mohesr
+date_year_in_academic_year,Date Year In Academic Year,custom_function,Consistency,is_date_year_in_academic_year,error,Date year must fall in the academic year.,true,mohesr
+single_eid_per_student,Single EID Per Student,custom_function,Consistency,has_single_eid_per_student,error,Each student must carry one Emirates ID.,true,mohesr
+hire_date_consistency,Hire Date Consistency,custom_function,Consistency,is_valid_hire_date,error,Hire date must be consistent with DOB and period.,true,mohesr
+earlier_period_reference,Earlier Period Reference,custom_function,Consistency,exists_in_ref_with_earlier_period,error,Key must exist in the reference with an earlier period.,true,mohesr
+banded_range,Banded Range,custom_function,Validity,is_number_in_banded_range,error,Number must fall in the band for its category.,true,mohesr
+list_by_category,List By Category,custom_function,Validity,is_in_list_by_category,error,Value must be allowed for its category.,true,mohesr
+delimited_codes,Delimited Codes,custom_function,Validity,is_valid_delimited_codes,error,Every delimited code must be in the allowed list.,true,mohesr
+zero_to_column_range,Zero To Column Range,custom_function,Consistency,is_between_zero_and_column,error,Value must lie between zero and another column.,true,mohesr
