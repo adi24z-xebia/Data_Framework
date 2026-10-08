@@ -6,14 +6,19 @@ compiled to DQX checks, saved to DQX's checks table (dq.dqx_checks, run_config_n
 DQX's TableChecksStorageConfig, loaded back from it and applied. Per dataset.dq_mode:
 
   quarantine  rows with errors (or warnings, DQX semantics) -> quarantine.<table>_quarantine
-              rows without errors -> silver.<table>; on merge datasets a key that now fails is
-              removed from Silver until it passes again
+              rows without errors -> silver.<table>; on scd1 / merge datasets a key that now fails is
+              removed from Silver until it passes again; on scd2 its current version is closed
   flag        every row -> silver.<table> with _errors, _warnings, _dq_has_errors, _dq_has_warnings
   off         every row -> silver.<table> unchecked
 
 dq_error_threshold_pct breached -> status Failed_DQ; with dq_failure_policy=fail_closed nothing is
 written to Silver for that batch. A DQX engine error with fail_open passes the batch on unchecked
 (MOHESR behaviour) but is always logged as ENGINE_ERROR.
+
+Before DQ the Bronze rows are cast and renamed per meta.dataset_column (engine.transform), so DQ rules and
+silver_keys use the Silver column names; mask_rule is applied after DQ, before Silver / quarantine / samples.
+The Silver write follows dataset.silver_load_type (append | overwrite | scd1 | scd2), or the Bronze write mode
+of the run when it is empty.
 """
 
 from __future__ import annotations
@@ -21,15 +26,17 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from functools import partial
 from typing import Any
 
-from mdif.config.enums import DQFailurePolicy, DQMode, ExecutionStatus, WriteMode
+from mdif.config.enums import DQFailurePolicy, DQMode, ExecutionStatus, SilverLoadType, WriteMode
 from mdif.config.models import DatasetConfig
 from mdif.config.naming import Naming
 from mdif.dq.check_builder import CheckSet, SkippedCheck, build_checks
 from mdif.dq.models import RuleDefinition
 from mdif.engine.audit import business_columns
-from mdif.engine.writer import delete_keys, write_batch
+from mdif.engine.transform import apply_columns, mask_columns
+from mdif.engine.writer import close_current, delete_keys, scd2_merge, write_batch
 from mdif.logging.error_classifier import classify
 from mdif.logging.run_logger import RunLogger, new_id
 from mdif.metadata.repository import MetadataRepository
@@ -145,10 +152,15 @@ class DQRunner:
         out = DQOutcome(ds.dataset_id, dq_run_id, "Succeeded", str(mode))
         started = _now()
 
+        silver_mode = ds.silver_write_mode(write_mode)
         with self.logger.execution(batch_id, ds.dataset_id, attempt, stage="dq", target_table=silver,
-                                   write_mode=write_mode) as ex:
+                                   write_mode=silver_mode) as ex:
             out.execution_id = ex.execution_id
-            df = self.read_bronze(bronze, load_execution_id)
+            shaped = apply_columns(self.read_bronze(bronze, load_execution_id), self.columns(ds))
+            df, keys = shaped.df, ds.resolved_silver_keys(shaped.renames)
+            masked = partial(mask_columns, masks=shaped.masks)
+            for c in shaped.missing:
+                self.log(f"[dq] {ds.dataset_id}: dataset_column '{c}' is not in the batch; skipped")
             out.input_rows = df.count()
             ex.update(rows_read=out.input_rows)
             if out.input_rows == 0:
@@ -158,10 +170,13 @@ class DQRunner:
                 return out
 
             if mode == DQMode.OFF:
-                self._write_silver(ds, df.withColumn("_dq_run_id", F.lit(dq_run_id)), silver, write_mode)
+                self._write_silver(ds, masked(df).withColumn("_dq_run_id", F.lit(dq_run_id)), silver, silver_mode,
+                                   keys)
                 out.valid_rows = out.input_rows
                 self._log_run(ds, out, batch_id, started, silver, None)
-                ex.succeed(rows_written=out.valid_rows, details={"dq_mode": "off", "dq_run_id": dq_run_id})
+                ex.succeed(rows_written=out.valid_rows, details={"dq_mode": "off", "dq_run_id": dq_run_id,
+                                                                 "silver_load_type": str(silver_mode),
+                                                                 "columns": shaped.summary()})
                 return out
 
             checkset = self.build(ds, df.columns)
@@ -177,13 +192,14 @@ class DQRunner:
                 info = classify(exc)
                 out.status, out.message = "ENGINE_ERROR", info.message[:2000]
                 if ds.dq_failure_policy == DQFailurePolicy.FAIL_OPEN:
-                    self._write_silver(ds, df.withColumn("_dq_run_id", F.lit(dq_run_id)), silver, write_mode)
+                    self._write_silver(ds, masked(df).withColumn("_dq_run_id", F.lit(dq_run_id)), silver,
+                                       silver_mode, keys)
                     out.valid_rows = out.input_rows
                 self._log_run(ds, out, batch_id, started, silver, None)
                 ex.fail(exc, details={"dq_run_id": dq_run_id, "policy": str(ds.dq_failure_policy)})
                 return out
 
-            annotated = annotated.withColumn("_dq_run_id", F.lit(dq_run_id))
+            annotated = masked(annotated).withColumn("_dq_run_id", F.lit(dq_run_id))   # DQ saw raw values
             totals = annotated.agg(
                 F.sum(F.col("_dq_has_errors").cast("int")).alias("e"),
                 F.sum(F.col("_dq_has_warnings").cast("int")).alias("w"),
@@ -203,27 +219,29 @@ class DQRunner:
             written_to_silver = 0
             if not (breached and ds.dq_failure_policy == DQFailurePolicy.FAIL_CLOSED):
                 if mode == DQMode.FLAG:
-                    self._write_silver(ds, annotated, silver, write_mode)
+                    self._write_silver(ds, annotated, silver, silver_mode, keys)
                     written_to_silver = out.input_rows
                 else:
                     good = annotated.where(~F.col("_dq_has_errors")).drop(err_col, "_dq_has_errors")
-                    self._write_silver(ds, good, silver, write_mode)
+                    self._write_silver(ds, good, silver, silver_mode, keys)
                     written_to_silver = out.valid_rows
-                    if write_mode == WriteMode.MERGE and out.error_rows:
-                        delete_keys(self.spark, silver, annotated.where(F.col("_dq_has_errors")), ds.primary_keys)
+                    if out.error_rows:
+                        self._retire_failing_keys(silver, annotated.where(F.col("_dq_has_errors")), silver_mode,
+                                                  keys)
             q_table = None
             if mode == DQMode.QUARANTINE and (out.error_rows or out.warning_rows):
                 q_table = quarantine
                 bad = (annotated.where(F.col("_dq_has_errors") | F.col("_dq_has_warnings"))
                        .withColumn("_quarantined_at", F.current_timestamp()))
-                write_batch(self.spark, bad, quarantine, ds, WriteMode.APPEND, {"mergeSchema": "true"})
+                write_batch(self.spark, bad, quarantine, ds, WriteMode.APPEND, {"mergeSchema": "true"}, keys=keys)
 
-            self._write_samples(ds, annotated, err_col, warn_col, dq_run_id)
+            self._write_samples(ds, annotated, err_col, warn_col, dq_run_id, keys)
             self._write_check_results(ds, out, checkset)
             self._log_run(ds, out, batch_id, started, silver, q_table)
             details = {"dq_run_id": dq_run_id, "dq_mode": str(mode), "error_pct": out.error_pct,
                        "checks_applied": out.checks_applied, "checks_skipped": len(out.skipped),
-                       "quarantine_table": q_table}
+                       "quarantine_table": q_table, "silver_load_type": str(silver_mode),
+                       "columns": shaped.summary()}
             if breached:
                 ex.fail(DQThresholdBreached(out.message), status=ExecutionStatus.FAILED_DQ,
                         rows_written=written_to_silver, details=details)
@@ -242,6 +260,11 @@ class DQRunner:
 
     def table_exists(self, fq_table: str) -> bool:
         return bool(self.spark.catalog.tableExists(fq_table))
+
+    def columns(self, ds: DatasetConfig) -> list[Any]:
+        """meta.dataset_column rows of this dataset (cast / mask / rename on the way to Silver)."""
+        return self.repo.list("dataset_column", {"project_code": self.n.project.project_code,
+                                                 "dataset_id": ds.dataset_id})
 
     def append_table(self, fq_table: str, df: Any) -> None:
         df.write.format("delta").mode("append").saveAsTable(fq_table)
@@ -299,17 +322,32 @@ class DQRunner:
                         "attribute": ",".join(b.columns) or None, **c})
         return out
 
-    def _write_silver(self, ds: DatasetConfig, df: Any, silver: str, write_mode: WriteMode) -> None:
-        write_batch(self.spark, df, silver, ds, write_mode, {"mergeSchema": "true"}, merge_only_changed=False)
+    def _write_silver(self, ds: DatasetConfig, df: Any, silver: str, mode: WriteMode | SilverLoadType,
+                      keys: list[str]) -> None:
+        if mode == SilverLoadType.SCD2:
+            scd2_merge(self.spark, df, silver, ds, keys, ds.scd2_track_columns)
+        else:
+            write_batch(self.spark, df, silver, ds, mode, {"mergeSchema": "true"}, merge_only_changed=False,
+                        keys=keys)
 
-    def _write_samples(self, ds: DatasetConfig, annotated: Any, err_col: str, warn_col: str, dq_run_id: str) -> None:
+    def _retire_failing_keys(self, silver: str, failing: Any, mode: WriteMode | SilverLoadType,
+                             keys: list[str]) -> None:
+        """Quarantine mode: a key that fails now must not stay valid in Silver (merge: delete; scd2: close)."""
+        if mode == WriteMode.MERGE:
+            delete_keys(self.spark, silver, failing, keys)
+        elif mode == SilverLoadType.SCD2:
+            close_current(self.spark, silver, failing, keys)
+
+    def _write_samples(self, ds: DatasetConfig, annotated: Any, err_col: str, warn_col: str, dq_run_id: str,
+                       keys: list[str]) -> None:
         from pyspark.sql import Window
         from pyspark.sql import functions as F
 
         biz = business_columns([c for c in annotated.columns if c not in DQ_COLUMNS and c not in (err_col, warn_col)
                                 and c != "_dq_run_id"])
         record_json = F.to_json(F.struct(*[F.col(f"`{c}`") for c in biz]))
-        key = F.concat_ws("|", *[F.col(f"`{k}`").cast("string") for k in ds.primary_keys]) if ds.primary_keys \
+        keys = [k for k in keys if k in annotated.columns]
+        key = F.concat_ws("|", *[F.col(f"`{k}`").cast("string") for k in keys]) if keys \
             else F.lit(None).cast("string")
         parts = []
         for col, crit in ((err_col, "error"), (warn_col, "warn")):

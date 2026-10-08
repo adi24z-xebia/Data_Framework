@@ -27,7 +27,7 @@ def test_bootstrap_order_and_objects(naming, project):
     assert any("`demo_dq`.dqx_checks" in s for s in stmts)
     assert report.custom_checks >= 10 and any("`custom_check`" in s and s.startswith("MERGE") for s in stmts)
     assert "dqx_checks" in report.verified["demo_dq"] and "dataset" in report.verified["demo_meta"]
-    assert report.migrations.applied == [1, 2, 3, 4]
+    assert report.migrations.applied == [1, 2, 3, 4, 5]
     assert report.rules.inserted >= 20
     assert any(s.startswith("MERGE INTO `workspace`.`demo_dq`.`rule_definition`") for s in stmts)
 

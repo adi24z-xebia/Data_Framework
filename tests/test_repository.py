@@ -19,6 +19,12 @@ def ddl_types(naming):
                     if parts:
                         cols.append({"col_name": parts[0].strip("`"), "data_type": parts[1]})
                 types[mt.group(1) + f"`{mt.group(2)}`"] = cols
+            ma = re.match(r"ALTER TABLE (`[^`]+`\.`[^`]+`\.)(\w+) ADD COLUMNS \((.*)\)\s*$", stmt.strip(), re.S)
+            if ma:
+                for line in ma.group(3).splitlines():
+                    parts = line.strip().rstrip(",").split()
+                    if parts:
+                        types[ma.group(1) + f"`{ma.group(2)}`"].append({"col_name": parts[0], "data_type": parts[1]})
     return types
 
 

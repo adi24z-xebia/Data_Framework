@@ -1,5 +1,47 @@
 # Changes
 
+## 0.6.0 — Silver layer config: SCD1 / SCD2 and column shaping
+
+The first step in aligning mdif with Databricks' *Metadata-Driven ETL Framework* pattern. In that pattern, the
+Silver control table has its own load type.
+
+- **Silver load type per dataset** (migration V005, `meta.dataset`):
+  - `silver_load_type`: `append`, `overwrite`, `scd1` or `scd2`. When it is empty, Silver follows the Bronze
+    write mode of the run, which is the behaviour before 0.6.
+  - `silver_keys`: defaults to `primary_keys`, after any column renames.
+  - `scd2_track_columns`.
+- **SCD Type 2 in Silver** (`writer.scd2_merge`):
+  - Silver gets three columns: `_valid_from` (the row's Bronze `_ingested_at`), `_valid_to` and `_is_current`.
+  - A key gets a new version only when its change hash differs from its current version. The hash is
+    `_record_hash`, or `_scd_hash` over `scd2_track_columns`.
+  - Each run adds at most one version per key: the latest row of the batch.
+  - Keys missing from a batch keep their current version, so deletes are not detected yet.
+  - In quarantine mode, a key that now fails DQ has its current version closed instead of deleted.
+- **`meta.dataset_column` is applied** (`engine.transform`). Before 0.6 these rows were stored but never used.
+  - Before DQ: `cast_type` (with `try_cast`, so a bad value becomes NULL) and `target_column` (rename). DQ
+    rules and `silver_keys` use the new names.
+  - After DQ: `mask_rule` (`hash`, `redact`, `null` or `last4`). DQ sees the real value; Silver, quarantine and
+    `dq.failure_sample.record_json` get the masked one. DQX's own failure messages may still quote a value.
+  - `cast_type` must be a simple Spark type, and `mask_rule` must be one of the four values above.
+  - A project YAML may not map two columns of a dataset to the same name.
+- **Demo:** `store_customers` is SCD2 on email, country, city and segment, and its phone number is masked to
+  the last 4 digits.
+- **App:** Datasets → Edit has a Silver section, and the dataset list shows the Silver load type.
+- The DQ execution log's `write_mode` and `details` now record the Silver load type and the column shaping.
+
+### Upgrading from 0.5.2
+Deploy again (same catalog and prefix): V005 adds the three columns to `meta.dataset`. Existing datasets keep
+their Silver behaviour.
+
+When a dataset switches to `scd2`, its existing Silver table is adopted on the next run
+(`writer.adopt_scd2_table`):
+- The SCD2 columns are added, and the existing rows become current versions valid from their `_ingested_at`.
+- With `scd2_track_columns`, the first run after the switch opens one new version per key, because the stored
+  rows have no `_scd_hash` yet.
+
+This applies to the demo's `store_customers`. Existing `dataset_column.mask_rule` values must be one of the
+four rules.
+
 ## 0.5.2 — retail store demo (3 CSV datasets, 1,000+ rows each)
 
 - **New demo load group `store_daily`**: three CSV file datasets that run the whole medallion flow

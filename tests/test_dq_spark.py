@@ -64,29 +64,40 @@ def test_build_checks_argument_errors_become_skips():
 
 
 class FakeRepo:
-    def __init__(self, mappings):
+    def __init__(self, mappings, columns=None):
         self.mappings = mappings
+        self.columns = columns or []
 
     def list(self, kind, where=None, active_only=False):
+        if kind == "dataset_column":
+            return self.columns
         return list(DEFS.values()) if kind == "rule_definition" else self.mappings
 
 
 @pytest.fixture
 def make_runner(spark, monkeypatch):
-    def factory(df, mode, threshold=None, policy="fail_open", pks=None):
+    def factory(df, mode, threshold=None, policy="fail_open", pks=None, columns=None, **ds_kw):
         project = ProjectConfig(project_code="demo", catalog="workspace", schema_prefix="demo")
         naming = Naming(project)
         x = RecordingExecutor()
         logger = RunLogger(x, naming, log=lambda *_: None)
         writes = []
 
-        def fake_write(spark_, out_df, fq, ds, wm, opts=None, rv=None, rk=None, merge_only_changed=True):
-            writes.append({"table": fq, "mode": wm, "rows": out_df.collect(), "columns": out_df.columns})
+        def fake_write(spark_, out_df, fq, ds, wm, opts=None, rv=None, rk=None, merge_only_changed=True, keys=None):
+            writes.append({"table": fq, "mode": wm, "rows": out_df.collect(), "columns": out_df.columns,
+                           "keys": keys})
 
-        deletes = []
+        def fake_scd2(spark_, out_df, fq, ds, keys, track=None):
+            writes.append({"table": fq, "mode": "scd2", "rows": out_df.collect(), "columns": out_df.columns,
+                           "keys": keys, "track": track})
+
+        deletes, closes = [], []
         monkeypatch.setattr(runner_mod, "write_batch", fake_write)
+        monkeypatch.setattr(runner_mod, "scd2_merge", fake_scd2)
         monkeypatch.setattr(runner_mod, "delete_keys", lambda s, fq, kdf, keys: deletes.append(kdf.count()))
-        r = DQRunner(spark, naming, FakeRepo(RULES), logger,
+        monkeypatch.setattr(runner_mod, "close_current",
+                            lambda s, fq, kdf, keys: closes.append((keys, sorted(r[keys[0]] for r in kdf.collect()))))
+        r = DQRunner(spark, naming, FakeRepo(RULES, columns), logger,
                      engine_factory=lambda s: DQEngine(MagicMock(spec=WorkspaceClient), spark=s), log=lambda *_: None)
         appended = []
         r.read_bronze = lambda bronze, eid: df
@@ -105,8 +116,9 @@ def make_runner(spark, monkeypatch):
         ds = DatasetConfig(project_code="demo", dataset_id="partner_prices", source_system_code="partner",
                            connection_id="partner_files", source_object="prices", load_type="FULL",
                            dq_mode=mode, dq_error_threshold_pct=threshold, dq_failure_policy=policy,
-                           primary_keys=pks or [])
-        return r, ds, {"writes": writes, "appended": appended, "deletes": deletes, "executor": x, "synced": synced}
+                           primary_keys=pks or [], **ds_kw)
+        return r, ds, {"writes": writes, "appended": appended, "deletes": deletes, "closes": closes, "executor": x,
+                       "synced": synced}
     return factory
 
 
@@ -165,6 +177,45 @@ def test_merge_quarantine_removes_failing_keys(spark, make_runner):
     r, ds, cap = make_runner(bronze_df(spark), "quarantine", pks=["sku"])
     r.run(ds, "b", "e1", WriteMode.MERGE)
     assert cap["deletes"] == [4]
+
+
+def test_silver_scd2_closes_failing_keys_instead_of_deleting(spark, make_runner):
+    r, ds, cap = make_runner(bronze_df(spark), "quarantine", pks=["sku"], silver_load_type="scd2",
+                             scd2_track_columns=["price"])
+    r.run(ds, "b", "e1", WriteMode.MERGE)
+    silver = next(w for w in cap["writes"] if "demo_silver" in w["table"])
+    assert silver["mode"] == "scd2" and silver["keys"] == ["sku"] and silver["track"] == ["price"]
+    assert cap["deletes"] == [] and cap["closes"] == [(["sku"], ["", "SKU-100", "SKU-100", "SKU-301"])]
+
+
+def test_silver_load_type_overrides_bronze_write_mode(spark, make_runner):
+    r, ds, cap = make_runner(bronze_df(spark), "off", pks=["sku"], silver_load_type="append")
+    r.run(ds, "b", "e1", WriteMode.MERGE)
+    assert cap["writes"][0]["mode"] == WriteMode.APPEND
+    r2, ds2, cap2 = make_runner(bronze_df(spark), "off", pks=["sku"], silver_load_type="scd1",
+                                silver_keys=["sku", "currency"])
+    r2.run(ds2, "b", "e1", WriteMode.OVERWRITE)
+    assert cap2["writes"][0]["mode"] == WriteMode.MERGE and cap2["writes"][0]["keys"] == ["sku", "currency"]
+
+
+def test_dataset_columns_shape_rows_before_dq(spark, make_runner):
+    from mdif.config.models import DatasetColumn
+
+    cols = [DatasetColumn(project_code="demo", dataset_id="partner_prices", source_column="sku",
+                          target_column="product_sku"),
+            DatasetColumn(project_code="demo", dataset_id="partner_prices", source_column="price",
+                          cast_type="decimal(10,2)"),
+            DatasetColumn(project_code="demo", dataset_id="partner_prices", source_column="currency",
+                          mask_rule="redact")]
+    r, ds, cap = make_runner(bronze_df(spark), "quarantine", pks=["sku"], columns=cols)
+    out = r.run(ds, "b", "e1", WriteMode.MERGE)
+    # the sku rules now miss their column (renamed), so only the price rule and the currency rule run
+    assert {s.check_name for s in out.skipped} >= {"sku_present", "sku_unique"}
+    silver = next(w for w in cap["writes"] if "demo_silver" in w["table"])
+    assert "product_sku" in silver["columns"] and "sku" not in silver["columns"]
+    assert silver["keys"] == ["product_sku"]
+    assert {row["currency"] for row in silver["rows"]} == {"***"}
+    assert str(silver["rows"][0]["price"]) in ("43.50", "38.00", "12.00", "44.00")
 
 
 def test_off_mode_and_empty_input(spark, make_runner):

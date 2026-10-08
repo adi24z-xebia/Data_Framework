@@ -47,6 +47,13 @@ logging every step to `logs` and `dq` tables. A Streamlit app (hosted on Render)
 - 0.5.2: retail store demo (load group store_daily: store_customers / store_products / store_orders CSVs,
   1,000+ rows, made by demo/generate_store_demo.py; demo_files: <folder>); landed file slices whose load
   failed are carried into the next run (engine.landing.stream_to_landing carry_over).
+- 0.6.0 (WP1 of the Databricks metadata-driven ETL alignment): Silver layer config — V005 adds
+  dataset.silver_load_type (append | overwrite | scd1 | scd2; NULL = Bronze write mode), silver_keys,
+  scd2_track_columns; engine.transform applies dataset_column (cast + rename before DQ, mask_rule after DQ);
+  writer.scd2_merge (close changed current versions, append new ones; _valid_from/_valid_to/_is_current);
+  quarantine closes SCD2 versions of failing keys (writer.close_current). Demo: store_customers is SCD2.
+  SCD2 Delta commits not yet verified on Databricks. Roadmap: WP2 gold layer, WP3 dataset dependencies,
+  WP4 config CI/CD, WP5 vw_job_run_audit.
 - Next: Phase 5 — Event Hubs stream connector (landing raw Delta -> Bronze), REST/OData connector with ERP
   presets. Then SQL Server end-to-end once Azure SQL is available.
 - Deferred: detect_deletes, dynamic-database end-to-end test, MOHESR domain-pack check functions.
@@ -85,7 +92,7 @@ src/mdif/dq          models.py, check_builder.py, custom_checks.py (imports DQX)
 src/mdif/connectors  base.py (contract, registry, ReadRequest/ReadResult), files.py, uc_table.py,
                      jdbc/{dialects,connector}.py
 src/mdif/demo.py     demo source seeding / changes / sample file drops (SQL + CSVs in src/mdif/demo_data/)
-src/mdif/engine      planner.py, ingest.py (Ingestor), landing.py, drift.py, audit.py, writer.py,
+src/mdif/engine      planner.py, ingest.py (Ingestor), landing.py, drift.py, audit.py, writer.py, transform.py,
                      pipeline.py (ingest + DQ), orchestration.py (job tasks), runner.py (notebook batch)
 src/mdif/deploy      jobs.py (Jobs API 2.2 specs + idempotent upsert, ops job, run helpers; notebook 30 + app)
 app/                 Streamlit control plane: main.py (navigation), views/*.py (pages, thin),

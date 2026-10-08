@@ -21,7 +21,9 @@ from mdif.config.enums import (
     DQMode,
     LandingFormat,
     LoadType,
+    MaskRule,
     SchemaDriftAction,
+    SilverLoadType,
     WatermarkType,
     WriteMode,
 )
@@ -233,6 +235,10 @@ class DatasetConfig(_Model):
     cluster_by: list[str] = Field(default_factory=list)
     schema_drift_action: SchemaDriftAction = SchemaDriftAction.WARN
     expected_column_count: int | None = Field(default=None, ge=1)
+    # silver
+    silver_load_type: SilverLoadType | None = None   # empty: follow the Bronze write mode
+    silver_keys: list[str] = Field(default_factory=list)   # default: primary_keys (after dataset_column renames)
+    scd2_track_columns: list[str] = Field(default_factory=list)   # scd2 change detection; empty = all columns
     # operations
     load_sequence: int = 100
     priority: int = Field(default=3, ge=1, le=5)   # 1 = most urgent (MOHESR P1..P5)
@@ -283,6 +289,12 @@ class DatasetConfig(_Model):
             raise ValueError(
                 f"dataset '{self.dataset_id}': num_partitions needs partition_column, lower_bound and upper_bound"
             )
+        if self.silver_load_type in (SilverLoadType.SCD1, SilverLoadType.SCD2) \
+                and not (self.silver_keys or self.primary_keys):
+            raise ValueError(f"dataset '{self.dataset_id}': silver_load_type={self.silver_load_type} "
+                             f"needs silver_keys or primary_keys")
+        if self.scd2_track_columns and self.silver_load_type != SilverLoadType.SCD2:
+            raise ValueError(f"dataset '{self.dataset_id}': scd2_track_columns needs silver_load_type=scd2")
         if self.landing_format is None:   # landing tables in the landing schema, for every source type
             object.__setattr__(self, "landing_format", LandingFormat.DELTA)
         if self.target_table is None:
@@ -295,17 +307,45 @@ class DatasetConfig(_Model):
             return DQMode.OFF
         return self.dq_mode or project.default_dq_mode
 
+    def silver_write_mode(self, bronze_write_mode: WriteMode) -> WriteMode | SilverLoadType:
+        """What the Silver write does: an explicit silver_load_type, else the Bronze write mode of this run."""
+        if self.silver_load_type is None:
+            return bronze_write_mode
+        return {SilverLoadType.APPEND: WriteMode.APPEND, SilverLoadType.OVERWRITE: WriteMode.OVERWRITE,
+                SilverLoadType.SCD1: WriteMode.MERGE, SilverLoadType.SCD2: SilverLoadType.SCD2}[self.silver_load_type]
+
+    def resolved_silver_keys(self, renames: dict[str, str] | None = None) -> list[str]:
+        """silver_keys as given, else primary_keys mapped through dataset_column renames."""
+        if self.silver_keys:
+            return list(self.silver_keys)
+        return [(renames or {}).get(k, k) for k in self.primary_keys]
+
+
+_CAST_TYPE = re.compile(r"^[a-z]+( *\( *\d+( *, *\d+)? *\))?$", re.I)
+
 
 class DatasetColumn(_Model):
     project_code: str
     dataset_id: str
     source_column: str
     target_column: str | None = None
-    cast_type: str | None = None
+    cast_type: str | None = None             # Spark type, applied with try_cast: int, date, decimal(18,2), ...
     is_primary_key: bool = False
-    is_pii: bool = False
-    mask_rule: str | None = None
+    is_pii: bool = False                     # informational; set mask_rule to mask the value
+    mask_rule: MaskRule | None = None
     ordinal: int | None = None
+
+    @field_validator("target_column", "cast_type", "mask_rule", mode="before")
+    @classmethod
+    def _v_blank(cls, v: Any) -> Any:
+        return None if v == "" else v
+
+    @field_validator("cast_type")
+    @classmethod
+    def _v_cast(cls, v: str | None) -> str | None:
+        if v is not None and not _CAST_TYPE.match(v.strip()):
+            raise ValueError(f"cast_type '{v}' is not a simple Spark type such as int, date or decimal(18,2)")
+        return None if v is None else v.strip()
 
 
 class ProjectBundle(_Model):
@@ -389,9 +429,14 @@ class ProjectBundle(_Model):
                 errors.append(f"override: unknown connection_id '{o.connection_id}'")
             if o.source_system_code not in systems:
                 errors.append(f"override: unknown source_system_code '{o.source_system_code}'")
+        targets: dict[str, list[str]] = {}
         for c in self.dataset_columns:
             if c.dataset_id not in datasets:
                 errors.append(f"dataset_column: unknown dataset_id '{c.dataset_id}'")
+            targets.setdefault(c.dataset_id, []).append((c.target_column or c.source_column).lower())
+        for did, names in sorted(targets.items()):
+            for d in sorted(dupes(names)):
+                errors.append(f"dataset_column: dataset '{did}' maps two columns to '{d}'")
         for r in self.dq_rules:
             if r.dataset_id not in datasets:
                 errors.append(f"dq_rule '{r.check_name}': unknown dataset_id '{r.dataset_id}'")

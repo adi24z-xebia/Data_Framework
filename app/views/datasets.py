@@ -9,6 +9,7 @@ from mdif.config.enums import (
     DQMode,
     LoadType,
     SchemaDriftAction,
+    SilverLoadType,
     WatermarkType,
     WriteMode,
 )
@@ -52,6 +53,7 @@ if datasets:
                                                                                               d.source_object) if x),
         "load": str(d.load_type), "write": str(d.write_mode), "keys": ", ".join(d.primary_keys),
         "watermark": d.watermark_column or "", "group": d.load_group_code, "bronze table": d.target_table,
+        "silver": str(d.silver_load_type or d.write_mode),
         "quality": str(d.effective_dq_mode(store.project)), "active": d.is_active} for d in datasets]),
         hide_index=True, use_container_width=True)
 else:
@@ -243,6 +245,17 @@ with tab_edit:
             priority = c10.number_input("Priority (1 runs first)", 1, 5, int(d.priority))
             seq = c11.number_input("Load sequence", value=int(d.load_sequence), step=10)
             retries = c12.number_input("Max retries", 0, 10, int(d.max_retries))
+            st.markdown("**Silver**")
+            s1, s2, s3 = st.columns(3)
+            silver_types = ["(same as Bronze)", *[t.value for t in SilverLoadType]]
+            silver_type = s1.selectbox("Silver load type", silver_types,
+                                       index=silver_types.index(str(d.silver_load_type)) if d.silver_load_type else 0,
+                                       help="scd1 = latest version per key; scd2 = keep history with "
+                                            "_valid_from / _valid_to / _is_current.")
+            silver_keys = s2.text_input("Silver keys (comma)", ", ".join(d.silver_keys),
+                                        help="Empty = primary keys (after column renames).")
+            track = s3.text_input("SCD2 change columns (comma)", ", ".join(d.scd2_track_columns),
+                                  help="scd2 only. A new version is kept when one of these changes; empty = any column.")
             st.markdown("**Data quality**")
             q1, q2, q3 = st.columns(3)
             modes = ["(project default)", *[m.value for m in DQMode]]
@@ -265,6 +278,8 @@ with tab_edit:
                             watermark_column_secondary=wm2 or None, watermark_type=wm_type or None,
                             lookback_minutes=int(lookback), schema_drift_action=drift, priority=int(priority),
                             load_sequence=int(seq), max_retries=int(retries),
+                            silver_load_type=None if silver_type == "(same as Bronze)" else silver_type,
+                            silver_keys=_csv(silver_keys), scd2_track_columns=_csv(track),
                             dq_mode=None if dq_mode == "(project default)" else dq_mode, dq_failure_policy=policy,
                             dq_error_threshold_pct=None if thr >= 100 else float(thr), alert_on_failure=alert,
                             force_full_load=force, is_active=active, sla_minutes=int(sla) or None)

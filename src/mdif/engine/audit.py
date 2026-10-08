@@ -58,22 +58,28 @@ def business_columns(columns: list[str]) -> list[str]:
     return [c for c in columns if c not in FRAMEWORK_COLUMNS and not c.startswith("_mdif_")]
 
 
-def add_audit_columns(df: Any, *, batch_id: str, execution_id: str, load_type: str, source_system_code: str,
-                      source_object: str, source_database: str | None) -> Any:
+def hash_columns(df: Any, columns: list[str]) -> Any:
+    """SHA-256 over the given columns as text (NULL != ''); a NULL literal when the list is empty."""
     from pyspark.sql import functions as F
     from pyspark.sql import types as T
 
-    biz = business_columns(df.columns)
     simple = (T.StringType, T.NumericType, T.BooleanType, T.DateType, T.TimestampType, T.BinaryType)
     dtypes = {f.name: f.dataType for f in df.schema.fields}
     parts = []
-    for c in biz:
+    for c in columns:
         col = F.col(f"`{c}`")
         as_text = col.cast("string") if isinstance(dtypes[c], simple) else F.to_json(col)
         if isinstance(dtypes[c], T.BinaryType):
             as_text = F.hex(col)
         parts.append(F.coalesce(as_text, F.lit("\u2400")))   # visible NULL marker so NULL != ''
-    record_hash = F.sha2(F.concat_ws("\u241f", *parts), 256) if parts else F.lit(None).cast("string")
+    return F.sha2(F.concat_ws("\u241f", *parts), 256) if parts else F.lit(None).cast("string")
+
+
+def add_audit_columns(df: Any, *, batch_id: str, execution_id: str, load_type: str, source_system_code: str,
+                      source_object: str, source_database: str | None) -> Any:
+    from pyspark.sql import functions as F
+
+    record_hash = hash_columns(df, business_columns(df.columns))
 
     return (df
             .withColumn("_ingested_at", F.current_timestamp())
