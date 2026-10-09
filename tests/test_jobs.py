@@ -53,3 +53,50 @@ def test_deploy_creates_then_resets_and_skips_inactive():
     assert out2[0]["action"] == "updated" and out2[0]["job_id"] == 12
     reset = [c for c in w2.api_client.calls if c[1].endswith("/jobs/reset")][0]
     assert reset[3]["job_id"] == 12 and reset[3]["new_settings"]["name"] == "mdif_demo_batch_erp_hourly"
+
+
+def test_adhoc_job_spec():
+    from mdif.deploy.jobs import adhoc_job_name, adhoc_job_spec
+    spec = adhoc_job_spec(P, "/nb", "/w.whl", "/p.yaml")
+    assert spec["name"] == adhoc_job_name(P) == "mdif_demo_adhoc"
+    assert "schedule" not in spec and spec["max_concurrent_runs"] == 1 and spec["queue"] == {"enabled": True}
+    params = {p["name"]: p["default"] for p in spec["parameters"]}
+    assert params["load_group"] == "" and params["only_datasets"] == ""
+    assert [t["task_key"] for t in spec["tasks"]] == ["batch_start", "process_datasets", "batch_finalize"]
+    assert spec["tags"]["mdif"] == "adhoc"
+
+
+def test_adhoc_group_code_is_reserved():
+    import pytest
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        LoadGroup(project_code="demo", load_group_code="adhoc")
+
+
+class ScheduledApi(FakeApi):
+    def __init__(self, existing, pause_status="UNPAUSED"):
+        super().__init__(existing)
+        self.pause_status = pause_status
+
+    def do(self, method, path, query=None, body=None):
+        if path.endswith("/jobs/get"):
+            self.calls.append((method, path, query, body))
+            return {"job_id": query["job_id"], "settings": {"schedule": {
+                "quartz_cron_expression": "0 0 6 * * ?", "timezone_id": "UTC", "pause_status": self.pause_status}}}
+        return super().do(method, path, query, body)
+
+
+def test_inactive_group_job_gets_paused():
+    off = LoadGroup(project_code="demo", load_group_code="old", is_active=False)
+    w = FakeW()
+    w.api_client = ScheduledApi({"mdif_demo_batch_old": 5})
+    out = deploy_batch_jobs(w, P, [off], "/nb", "/w.whl", "/p.yaml")
+    assert out == [{"name": "mdif_demo_batch_old", "job_id": 5, "action": "paused", "load_group": "old",
+                    "schedule": None}]
+    upd = [c for c in w.api_client.calls if c[1].endswith("/jobs/update")][0][3]
+    assert upd == {"job_id": 5, "new_settings": {"schedule": {"quartz_cron_expression": "0 0 6 * * ?",
+                                                              "timezone_id": "UTC", "pause_status": "PAUSED"}}}
+    w.api_client = ScheduledApi({"mdif_demo_batch_old": 5}, "PAUSED")        # already paused: no update call
+    deploy_batch_jobs(w, P, [off], "/nb", "/w.whl", "/p.yaml")
+    assert not [c for c in w.api_client.calls if c[1].endswith("/jobs/update")]
+    assert not [c for c in w.api_client.calls if c[1].endswith(("/jobs/create", "/jobs/reset"))]

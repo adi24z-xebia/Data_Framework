@@ -1,3 +1,5 @@
+from datetime import timezone
+
 import pandas as pd
 import streamlit as st
 from pydantic import ValidationError
@@ -14,9 +16,13 @@ from mdif.config.enums import (
     WriteMode,
 )
 from mdif.config.models import DatasetConfig, LoadGroup, SourceSystem, to_slug
+from mdif.deploy.jobs import deploy_batch_jobs
+from mdif_app import schedule as sched
 from mdif_app import state, theme
-from mdif_app.deployer import list_volume_files, upload_files
+from mdif_app.deployer import deploy_paths, list_volume_files, upload_files
 from mdif_app.ops import run_operation
+from mdif_app.panels import load_now_panel
+from mdif_app.release import find_release
 
 theme.header("Datasets", "The tables and files to load. Discover tables from a connection, pick the ones you want, "
                          "and set how each one loads.")
@@ -59,8 +65,8 @@ if datasets:
 else:
     st.caption("No datasets yet.")
 
-tab_disc, tab_file, tab_edit, tab_groups = st.tabs(["Discover tables", "Add a file dataset", "Edit a dataset",
-                                                    "Load groups"])
+tab_disc, tab_file, tab_edit, tab_groups, tab_now = st.tabs(["Discover tables", "Add a file dataset",
+                                                             "Edit a dataset", "Load groups", "Load now"])
 
 # ---------------------------------------------------------------------------------------------- discover
 with tab_disc:
@@ -292,29 +298,185 @@ with tab_edit:
             except Exception as exc:  # noqa: BLE001
                 state.error_box(exc, "Saving the dataset")
 
+# ---------------------------------------------------------------------------------------------- load now
+with tab_now:
+    load_now_panel(conn, store, datasets, key="ds_now")
+
 # ---------------------------------------------------------------------------------------------- groups
+NEW_GROUP, UNASSIGNED = "➕ New group", "default"
 with tab_groups:
-    st.caption("A load group is one job: its datasets run together, in parallel up to the concurrency. "
-               "After changing groups, use 'Update jobs' on the Runs page.")
+    st.caption("A load group is one job: its datasets run together on its schedule, in parallel up to the "
+               "concurrency. Datasets in 'default' have no job and only run with Load now.")
+    members: dict[str, list[DatasetConfig]] = {}
+    for d in datasets:
+        members.setdefault(d.load_group_code, []).append(d)
     if groups:
-        st.dataframe(pd.DataFrame([{"group": g.load_group_code, "schedule (Quartz cron)": g.cron or "",
-                                    "timezone": g.timezone, "parallel datasets": g.max_concurrency,
-                                    "active": g.is_active} for g in groups]), hide_index=True, use_container_width=True)
-    with st.form("group"):
-        c1, c2, c3, c4 = st.columns(4)
-        gcode = c1.text_input("Group code", "")
-        cron = c2.text_input("Schedule", "", help="Quartz cron, e.g. 0 0 * * * ?  for hourly. Empty = no schedule.")
-        tz = c3.text_input("Timezone", "UTC")
-        conc = c4.number_input("Parallel datasets", 1, 50, 4)
-        add_group = st.form_submit_button("Save load group")
-    if add_group:
+        st.dataframe(pd.DataFrame([{
+            "group": g.load_group_code, "runs": sched.describe_cron(g.cron, g.timezone),
+            "cron": g.cron or "", "timezone": g.timezone, "datasets": len(members.get(g.load_group_code, [])),
+            "parallel datasets": g.max_concurrency, "stop on error": g.stop_on_error, "active": g.is_active}
+            for g in groups]), hide_index=True, use_container_width=True)
+
+    by_code = {g.load_group_code: g for g in groups}
+    pick = st.selectbox("Load group", [NEW_GROUP, *by_code], key="lg_pick")
+    g = by_code.get(pick)
+    k = f"lg_{pick if g else 'new'}"       # widget keys per group, so switching groups shows that group's values
+
+    st.markdown("**Settings**")
+    c1, c2, c3 = st.columns([2, 1, 1])
+    gcode = c1.text_input("Group code", g.load_group_code if g else "", disabled=g is not None, key=f"{k}_code",
+                          help="Lower-case letters, digits and _. 'adhoc' is reserved for Load now.")
+    conc = c2.number_input("Parallel datasets", 1, 100, int(g.max_concurrency) if g else 4, key=f"{k}_conc")
+    stop = c3.checkbox("Stop on error", g.stop_on_error if g else False, key=f"{k}_stop",
+                       help="Stop the remaining datasets of the batch when one fails.")
+    desc = st.text_input("Description", (g.description or "") if g else "", key=f"{k}_desc")
+
+    # ------------------------------------------------------------ schedule
+    st.markdown("**Schedule**")
+    cur = sched.from_quartz(g.cron if g else None)
+    freq = st.segmented_control("Runs", list(sched.FREQUENCIES), default=cur.frequency,
+                                format_func=sched.FREQUENCY_LABELS.get, key=f"{k}_freq") or "none"
+    picked = sched.Schedule(freq, cur.at, cur.every_hours, list(cur.weekdays), cur.month_day, cur.custom_cron)
+    if freq == "hourly":
+        h1, h2, _ = st.columns([1, 1, 2])
+        picked.every_hours = h1.selectbox("Every", list(sched.HOUR_STEPS),
+                                          index=list(sched.HOUR_STEPS).index(cur.every_hours),
+                                          format_func=lambda n: "hour" if n == 1 else f"{n} hours", key=f"{k}_every")
+        picked.at = cur.at.replace(minute=int(h2.number_input("At minute", 0, 59, cur.at.minute, key=f"{k}_min")))
+    elif freq in ("daily", "weekly", "monthly"):
+        if freq == "weekly":
+            picked.weekdays = st.pills("On", list(sched.WEEKDAYS), selection_mode="multi", default=cur.weekdays,
+                                       format_func=sched.WEEKDAY_LABELS.get, key=f"{k}_days") or []
+        if freq == "monthly":
+            days = [str(n) for n in range(1, 32)] + [sched.LAST_DAY]
+            picked.month_day = st.pills("Day of the month", days, selection_mode="single", default=cur.month_day,
+                                        format_func=lambda d: "Last day" if d == sched.LAST_DAY else d,
+                                        key=f"{k}_mday") or cur.month_day
+            if picked.month_day != sched.LAST_DAY and int(picked.month_day) > 28:
+                st.caption(f"Months without day {picked.month_day} are skipped; pick 'Last day' to run every month.")
+        t1, _ = st.columns([1, 3])
+        picked.at = t1.time_input("At", cur.at, step=900, key=f"{k}_at")
+    elif freq == "custom":
+        picked.custom_cron = st.text_input("Quartz cron", cur.custom_cron, key=f"{k}_cron",
+                                           help="seconds minutes hours day-of-month month day-of-week, "
+                                                "e.g. 0 0 6 ? * MON-FRI")
+    zones = sched.timezones()
+    current_tz = (g.timezone if g else None) or "UTC"
+    if current_tz not in zones:
+        zones = [current_tz, *zones]
+    tz = st.selectbox("Timezone", zones, index=zones.index(current_tz), key=f"{k}_tz",
+                      help="The schedule fires on this zone's wall clock (daylight saving included).",
+                      disabled=freq == "none")
+    cron = None
+    try:
+        cron = sched.to_quartz(picked)
+        if freq != "none":
+            st.info(sched.describe(picked, tz))
+            p1, p2 = st.columns([1, 2])
+            p1.code(cron or "", language=None)
+            upcoming = sched.next_runs(picked, tz, 5)
+            if upcoming:
+                p2.dataframe(pd.DataFrame([{"next runs": r.strftime("%a %d %b %Y %H:%M"),
+                                            "UTC": r.astimezone(timezone.utc).strftime("%a %d %b %H:%M")}
+                                           for r in upcoming]), hide_index=True, use_container_width=True)
+            elif freq == "custom":
+                p2.caption("The run preview covers the picked schedules; Databricks checks a custom cron on "
+                           "'Update job'.")
+    except ValueError as exc:
+        st.warning(str(exc))
+
+    # ------------------------------------------------------------ datasets
+    st.markdown("**Datasets in this group**")
+    this_code = g.load_group_code if g else ""
+    inside = members.get(this_code, []) if g else []
+    edited = None
+    if inside:
+        st.caption("Untick a dataset to move it to 'default' (no schedule, Load now only). Within the group, "
+                   "lower priority, then lower load sequence, runs first.")
+        edited = st.data_editor(pd.DataFrame([{
+            "in group": True, "dataset": d.dataset_id, "connection": d.connection_id, "load": str(d.load_type),
+            "priority": int(d.priority), "load sequence": int(d.load_sequence), "active": d.is_active}
+            for d in sorted(inside, key=lambda d: (d.priority, d.load_sequence, d.dataset_id))]),
+            hide_index=True, use_container_width=True, key=f"{k}_members",
+            disabled=["dataset", "connection", "load", "active"] + (["in group"] if this_code == UNASSIGNED else []),
+            column_config={
+                "in group": st.column_config.CheckboxColumn("In group"),
+                "priority": st.column_config.NumberColumn("Priority", min_value=1, max_value=5, step=1,
+                                                          help="1 runs first"),
+                "load sequence": st.column_config.NumberColumn("Load sequence", step=10)})
+    elif g:
+        st.caption("No datasets in this group yet.")
+    others = {d.dataset_id: d for d in datasets if d.load_group_code != this_code}
+    add_ids = st.multiselect("Add datasets", list(others), key=f"{k}_add",
+                             format_func=lambda i: f"{i}  (now in {others[i].load_group_code})",
+                             help="A dataset belongs to one group: adding moves it here.")
+
+    # ------------------------------------------------------------ save
+    active = st.checkbox("Active", g.is_active if g else True, key=f"{k}_active",
+                         help="An inactive group's job keeps its history; 'Update jobs' pauses its schedule.")
+    still_in = set(edited.loc[edited["in group"], "dataset"]) if edited is not None else set()
+    keeps_active = any(d.is_active for d in inside if d.dataset_id in still_in) or bool(add_ids)
+    if not active and keeps_active:
+        st.warning("Move this group's active datasets to another group before deactivating it.")
+    if st.button("Save load group", type="primary", key=f"{k}_save"):
         try:
-            store.save("load_group", [LoadGroup(project_code=code, load_group_code=to_slug(gcode), cron=cron or None,
-                                                timezone=tz or "UTC", max_concurrency=int(conc))])
+            if freq != "none" and not cron:
+                raise ValueError("the schedule is incomplete")
+            if not sched.is_valid_timezone(tz):
+                raise ValueError(f"unknown timezone '{tz}'")
+            if not active and keeps_active:
+                raise ValueError("an inactive group cannot keep active datasets")
+            if not g and gcode.strip() and to_slug(gcode) in by_code:
+                raise ValueError(f"load group '{to_slug(gcode)}' already exists: pick it in the list to edit it")
+            base = g.model_dump() if g else {"project_code": code}
+            group = LoadGroup(**{**base, "load_group_code": g.load_group_code if g else to_slug(gcode),
+                                 "description": desc or None, "cron": cron, "timezone": tz,
+                                 "max_concurrency": int(conc), "stop_on_error": stop, "is_active": active})
+            by_ds = {d.dataset_id: d for d in datasets}
+            moved: list[DatasetConfig] = []
+            if edited is not None:
+                for _, r in edited.iterrows():
+                    d = by_ds[r["dataset"]]
+                    new_group = group.load_group_code if r["in group"] else UNASSIGNED
+                    if (new_group, int(r["priority"]), int(r["load sequence"])) != (d.load_group_code, d.priority,
+                                                                                    d.load_sequence):
+                        moved.append(DatasetConfig(**{**d.model_dump(), "load_group_code": new_group,
+                                                      "priority": int(r["priority"]),
+                                                      "load_sequence": int(r["load sequence"])}))
+            moved += [DatasetConfig(**{**by_ds[i].model_dump(), "load_group_code": group.load_group_code})
+                      for i in add_ids]
+            res = store.save("load_group", [group])
+            if moved:
+                store.save("dataset", moved)
             state.clear_cache("ds_")
-            state.flash("success", f"Saved load group {to_slug(gcode)}.")
+            state.remember("lg_saved", group.load_group_code)
+            state.flash("success", f"Saved load group {group.load_group_code}"
+                        + ("" if res.updated or res.inserted or moved else " (no changes)")
+                        + (f"; updated {len(moved)} dataset(s)" if moved else "") + ".")
             st.rerun()
         except ValidationError as exc:
             st.error(f"Check the group:\n\n{exc}")
+        except ValueError as exc:
+            st.error(str(exc))
         except Exception as exc:  # noqa: BLE001
             state.error_box(exc, "Saving the load group")
+
+    saved = state.recall("lg_saved")
+    if saved and saved in by_code:
+        with st.container(border=True):
+            st.markdown(f"**Update the job of '{saved}'** so Databricks uses the new schedule and parallelism "
+                        "(the datasets of a group are read when each run starts).")
+            u1, u2 = st.columns([1, 2])
+            keep_paused = u1.checkbox("Keep schedule paused", True, key="lg_upd_paused")
+            if u2.button("Update job", key="lg_upd"):
+                try:
+                    paths = deploy_paths(store.project, find_release())
+                    out = deploy_batch_jobs(conn.w, store.project, [by_code[saved]], paths.folder, paths.wheel,
+                                            paths.project_yaml, schedule_paused=keep_paused)
+                    state.remember("lg_saved", None)
+                    state.clear_cache("rn_")
+                    state.flash("success", "Job: " + (", ".join(f"{j['name']} {j['action']}" for j in out)
+                                                      or "nothing to update (inactive group without a job)"))
+                    st.rerun()
+                except Exception as exc:  # noqa: BLE001
+                    state.error_box(exc, "Updating the job")

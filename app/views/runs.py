@@ -3,10 +3,25 @@ from datetime import datetime, timezone
 import pandas as pd
 import streamlit as st
 
-from mdif.demo import demo_folder, demo_schema, is_demo_connection, is_demo_file_dataset, simulate_source_changes
-from mdif.deploy.jobs import deploy_batch_jobs, find_job_id, job_name, list_runs, run_job_now, run_state
+from mdif.demo import (
+    demo_folder,
+    demo_schema,
+    is_demo_connection,
+    is_demo_file_dataset,
+    simulate_source_changes,
+)
+from mdif.deploy.jobs import (
+    deploy_adhoc_job,
+    deploy_batch_jobs,
+    find_job_id,
+    job_name,
+    list_runs,
+    run_job_now,
+    run_state,
+)
 from mdif_app import state, theme
 from mdif_app.deployer import deploy_paths, drop_next_demo_file
+from mdif_app.panels import load_now_panel
 from mdif_app.release import find_release
 
 theme.header("Runs", "Start a load group, follow its job runs in Databricks, and see what every dataset did.")
@@ -61,6 +76,9 @@ else:
             except Exception as exc:  # noqa: BLE001
                 state.error_box(exc, "Starting the run")
 
+with st.expander("Ad-hoc load: chosen datasets now, outside their load group"):
+    load_now_panel(conn, store, datasets, key="rn_now")
+
 # ----------------------------------------------------------------------------------------- demo helpers
 connections = state.cached(f"cn_list_{code}", store.connections)
 demo_conns = [c for c in connections if is_demo_connection(c) and c.is_active]
@@ -95,13 +113,15 @@ if demo_conns or demo_ds:
 # ----------------------------------------------------------------------------------------- jobs
 with st.expander("Update jobs", expanded=bool(missing)):
     st.caption("Creates missing jobs and updates existing ones from the current load groups (schedule, "
-               "parallelism). Notebooks and the wheel must already be deployed.")
+               "parallelism), pauses the schedule of inactive groups, and updates the on-demand (Load now) job. "
+               "Notebooks and the wheel must already be deployed.")
     paused = st.checkbox("Keep schedules paused", True)
     if st.button("Update jobs"):
         try:
             paths = deploy_paths(store.project, find_release())
             out = deploy_batch_jobs(conn.w, store.project, groups, paths.folder, paths.wheel, paths.project_yaml,
                                     schedule_paused=paused)
+            out.append(deploy_adhoc_job(conn.w, store.project, paths.folder, paths.wheel, paths.project_yaml))
             state.clear_cache("rn_")
             state.flash("success", "Jobs: " + ", ".join(f"{j['name']} {j['action']}" for j in out))
             st.rerun()

@@ -1,5 +1,33 @@
 # Changes
 
+## 0.6.1 — Load group scheduling, group editing and Load now
+
+- **Schedule picker** (Datasets → Load groups): choose No schedule, Hourly, Daily, Weekly, Monthly or a custom
+  Quartz cron. The picker has a time input, Mon–Sun day buttons, a day-of-month grid (1–31 and "Last day") and a
+  searchable IANA timezone list.
+  - It previews the summary in plain English, the generated cron, and the next 5 runs in that zone and in UTC.
+    The preview follows daylight saving.
+  - An existing cron is read back into the picker. A cron the picker can't express opens as "Custom",
+    unchanged (`app/mdif_app/schedule.py`).
+- **Edit a load group:** description, parallel datasets, stop on error and active.
+  - Add datasets from other groups. A dataset belongs to one group, so adding moves it.
+  - Untick datasets to move them to `default`, which has no job.
+  - Edit priority and load sequence inside the group.
+  - A group with active datasets cannot be deactivated.
+  - After a save, an "Update job" button pushes the schedule and parallelism to the group's Lakeflow job.
+- **Load now** (Datasets → Load now, and Runs → Ad-hoc load): run chosen datasets right away, whatever their
+  group, as incremental, full or a reload window.
+  - Runs go through the new on-demand job `mdif_<project>_adhoc` (`deploy.jobs.adhoc_job_spec`). It has the
+    same batch_start → process_dataset → batch_finalize tasks, no schedule, and one queued run at a time.
+  - Each run is a logged batch with load group `adhoc`.
+  - Deploy and "Update jobs" create the job, and Load now creates it on first use when it is missing.
+  - The app warns when a chosen dataset's own group job is running.
+- **`load_group_code` `adhoc` is reserved** (`models.ADHOC_GROUP`).
+- **"Update jobs" pauses the schedule of an inactive group's job**, keeping the job and its run history.
+  Before 0.6.1 a deactivated group's job kept firing.
+- **Dependencies:** the app requires `tzdata`, so the timezone list also works on Windows and slim images.
+  The `app` extra now requires Streamlit 1.50+.
+
 ## 0.6.0 — Silver layer config: SCD1 / SCD2 and column shaping
 
 The first step in aligning mdif with Databricks' *Metadata-Driven ETL Framework* pattern. In that pattern, the
