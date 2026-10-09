@@ -3,8 +3,23 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from mdif.config.enums import DQMode, LandingFormat, LoadType, WatermarkType, WriteMode
-from mdif.config.models import ConnectionConfig, DatasetConfig, ProjectBundle, ProjectConfig, to_slug
+from mdif.config.enums import (
+    DQMode,
+    LandingFormat,
+    LoadType,
+    MaskRule,
+    SilverLoadType,
+    WatermarkType,
+    WriteMode,
+)
+from mdif.config.models import (
+    ConnectionConfig,
+    DatasetColumn,
+    DatasetConfig,
+    ProjectBundle,
+    ProjectConfig,
+    to_slug,
+)
 from mdif.metadata.repository import load_bundle_yaml
 
 
@@ -41,6 +56,49 @@ def test_defaults_derive_write_mode_landing_and_target():
 def test_dataset_rules(kw, msg):
     with pytest.raises(ValidationError, match=msg):
         ds(**kw)
+
+
+@pytest.mark.parametrize("kw,msg", [
+    (dict(silver_load_type="scd2"), "silver_keys or primary_keys"),
+    (dict(silver_load_type="scd1"), "silver_keys or primary_keys"),
+    (dict(primary_keys=["id"], scd2_track_columns=["name"]), "silver_load_type=scd2"),
+    (dict(silver_load_type="scd3", primary_keys=["id"]), "silver_load_type"),
+])
+def test_silver_rules(kw, msg):
+    with pytest.raises(ValidationError, match=msg):
+        ds(**kw)
+
+
+def test_silver_write_mode_and_keys():
+    assert ds().silver_write_mode(WriteMode.OVERWRITE) == WriteMode.OVERWRITE      # empty: follow Bronze
+    assert ds().silver_write_mode(WriteMode.MERGE) == WriteMode.MERGE
+    assert ds(silver_load_type="append").silver_write_mode(WriteMode.MERGE) == WriteMode.APPEND
+    assert ds(silver_load_type="scd1", primary_keys=["id"]).silver_write_mode(WriteMode.OVERWRITE) == WriteMode.MERGE
+    scd2 = ds(silver_load_type="scd2", primary_keys=["id"], scd2_track_columns=["name"])
+    assert scd2.silver_write_mode(WriteMode.OVERWRITE) == SilverLoadType.SCD2
+    assert scd2.resolved_silver_keys({"id": "customer_id"}) == ["customer_id"]
+    assert ds(silver_load_type="scd2", primary_keys=["id"], silver_keys=["k"]).resolved_silver_keys({"id": "x"}) == ["k"]
+
+
+def test_dataset_column_rules():
+    col = DatasetColumn(project_code="demo", dataset_id="d1", source_column="email", mask_rule="hash", cast_type="")
+    assert col.mask_rule == MaskRule.HASH and col.cast_type is None
+    assert DatasetColumn(project_code="demo", dataset_id="d1", source_column="p",
+                         cast_type=" DECIMAL(18, 2) ").cast_type == "DECIMAL(18, 2)"
+    with pytest.raises(ValidationError, match="cast_type"):
+        DatasetColumn(project_code="demo", dataset_id="d1", source_column="p", cast_type="int); DROP TABLE x")
+    with pytest.raises(ValidationError, match="mask_rule"):
+        DatasetColumn(project_code="demo", dataset_id="d1", source_column="p", mask_rule="scramble")
+
+
+def test_bundle_rejects_two_columns_with_one_target(demo_yaml):
+    import yaml
+    data = yaml.safe_load(demo_yaml)
+    did = data["datasets"][0]["dataset_id"]
+    data["dataset_columns"] = [{"dataset_id": did, "source_column": "a", "target_column": "x"},
+                               {"dataset_id": did, "source_column": "X"}]
+    with pytest.raises(ValidationError, match="maps two columns to 'x'"):
+        ProjectBundle(**data)
 
 
 def test_connection_rules_and_default_ports():

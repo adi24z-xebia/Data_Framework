@@ -59,6 +59,22 @@ class WriteMode(StrEnum):
     REPLACE_PARTITION = "replace_partition"
 
 
+class SilverLoadType(StrEnum):
+    """How DQ-passed rows land in silver.<table>. Empty on a dataset = follow the Bronze write mode."""
+    APPEND = "append"
+    OVERWRITE = "overwrite"
+    SCD1 = "scd1"        # upsert on silver keys, latest version only
+    SCD2 = "scd2"        # keep history: _valid_from, _valid_to, _is_current
+
+
+class MaskRule(StrEnum):
+    """dataset_column.mask_rule, applied on the way to Silver (and quarantine)."""
+    HASH = "hash"        # SHA-256 of the value as text
+    REDACT = "redact"    # constant '***'
+    NULL = "null"        # NULL of the column's type
+    LAST4 = "last4"      # keep the last 4 characters, star the rest
+
+
 class WatermarkType(StrEnum):
     TIMESTAMP = "timestamp"
     DATE = "date"

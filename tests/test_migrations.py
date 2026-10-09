@@ -33,7 +33,9 @@ def test_every_statement_parses_as_databricks_sql(naming):
 def test_ddl_is_idempotent(naming):
     for stmt in all_statements(naming):
         head = stmt.lstrip().upper()[:40]
-        assert head.startswith("CREATE TABLE IF NOT EXISTS") or head.startswith("CREATE OR REPLACE VIEW"), head
+        assert head.startswith(("CREATE TABLE IF NOT EXISTS", "CREATE OR REPLACE VIEW", "ALTER TABLE")), head
+        if head.startswith("ALTER TABLE"):     # each ALTER migration runs once; one ADD COLUMNS per statement
+            assert " ADD COLUMNS (" in stmt.upper(), stmt[:200]
 
 
 def _ddl_columns(naming) -> dict[str, set[str]]:
@@ -48,6 +50,12 @@ def _ddl_columns(naming) -> dict[str, set[str]]:
             if line:
                 names.add(line.split()[0].strip("`"))
         cols[m.group(1)] = names
+    for stmt in all_statements(naming):
+        m = re.match(r"ALTER TABLE `[^`]+`\.`[^`]+`\.(\w+) ADD COLUMNS \((.*)\)\s*$", stmt.strip(), re.S)
+        if m:
+            for line in m.group(2).splitlines():
+                if line.strip():
+                    cols[m.group(1)].add(line.strip().split()[0].strip("`"))
     return cols
 
 
@@ -81,11 +89,11 @@ def test_migrate_applies_then_skips(naming):
 
     x = RecordingExecutor(responder)
     report = migrate(x, naming, log=lambda *_: None)
-    assert report.applied == [1, 2, 3, 4]
+    assert report.applied == [1, 2, 3, 4, 5]
     for m in load_migrations():
         applied[m.version] = m.checksum
     report2 = migrate(x, naming, log=lambda *_: None)
-    assert report2.applied == [] and report2.skipped == [1, 2, 3, 4]
+    assert report2.applied == [] and report2.skipped == [1, 2, 3, 4, 5]
     applied[2] = "different"
     report3 = migrate(x, naming, log=lambda *_: None)
     assert report3.checksum_mismatch == [2]

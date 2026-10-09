@@ -189,6 +189,8 @@ datasets:
                         demo_files: store_customers}
     load_sequence: 10
     dq_mode: quarantine
+    silver_load_type: scd2   # Silver keeps customer history: _valid_from / _valid_to / _is_current
+    scd2_track_columns: [email, country_code, city, segment]   # loyalty points or updated_at alone: no new version
 
   - dataset_id: store_products
     source_system_code: store
@@ -221,6 +223,12 @@ datasets:
     load_sequence: 20
     dq_mode: quarantine
     dq_error_threshold_pct: 15
+
+# Bronze -> Silver column shaping (meta.dataset_column): cast_type (try_cast), target_column (rename, before DQ,
+# so DQ rules use the new name) and mask_rule (hash | redact | null | last4, after DQ: DQ sees the real value,
+# Silver / quarantine / failure samples get the masked one).
+dataset_columns:
+  - {dataset_id: store_customers, source_column: phone, is_pii: true, mask_rule: last4}
 
 # Data quality rules (rule_code -> dq.rule_definition; see src/mdif/dq/seeds/rule_definitions.csv).
 # criticality error: row fails (quarantined, or flagged); warn: reported, row still valid.
