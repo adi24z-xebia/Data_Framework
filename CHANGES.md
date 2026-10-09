@@ -25,6 +25,9 @@
 - **`load_group_code` `adhoc` is reserved** (`models.ADHOC_GROUP`).
 - **"Update jobs" pauses the schedule of an inactive group's job**, keeping the job and its run history.
   Before 0.6.1 a deactivated group's job kept firing.
+- **The app checks its wheel is in the workspace before it creates or resets a job.** This applies to Load now,
+  Load groups → Update job and Runs → Update jobs. If the app is newer than the last deploy, it says
+  "deploy the project again" and links to Deploy, instead of creating a job that fails while installing mdif.
 - **Dependencies:** the app requires `tzdata`, so the timezone list also works on Windows and slim images.
   The `app` extra now requires Streamlit 1.50+.
 

@@ -21,7 +21,7 @@ from mdif_app import schedule as sched
 from mdif_app import state, theme
 from mdif_app.deployer import deploy_paths, list_volume_files, upload_files
 from mdif_app.ops import run_operation
-from mdif_app.panels import load_now_panel
+from mdif_app.panels import load_now_panel, release_ready
 from mdif_app.release import find_release
 
 theme.header("Datasets", "The tables and files to load. Discover tables from a connection, pick the ones you want, "
@@ -471,12 +471,13 @@ with tab_groups:
             if u2.button("Update job", key="lg_upd"):
                 try:
                     paths = deploy_paths(store.project, find_release())
-                    out = deploy_batch_jobs(conn.w, store.project, [by_code[saved]], paths.folder, paths.wheel,
-                                            paths.project_yaml, schedule_paused=keep_paused)
-                    state.remember("lg_saved", None)
-                    state.clear_cache("rn_")
-                    state.flash("success", "Job: " + (", ".join(f"{j['name']} {j['action']}" for j in out)
-                                                      or "nothing to update (inactive group without a job)"))
-                    st.rerun()
+                    if release_ready(conn.w, paths):
+                        out = deploy_batch_jobs(conn.w, store.project, [by_code[saved]], paths.folder, paths.wheel,
+                                                paths.project_yaml, schedule_paused=keep_paused)
+                        state.remember("lg_saved", None)
+                        state.clear_cache("rn_")
+                        state.flash("success", "Job: " + (", ".join(f"{j['name']} {j['action']}" for j in out)
+                                                          or "nothing to update (inactive group without a job)"))
+                        st.rerun()
                 except Exception as exc:  # noqa: BLE001
                     state.error_box(exc, "Updating the job")

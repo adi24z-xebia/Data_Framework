@@ -44,6 +44,12 @@ class FakeApi:
 
 
 class FakeW:
+    def _file_metadata(self, path):
+        from databricks.sdk.errors import NotFound
+        if path not in self.uploaded and path not in self.files_store:
+            raise NotFound(f"{path} not found")
+        return SimpleNamespace(content_length=len(self.uploaded.get(path) or self.files_store.get(path) or b""))
+
     def __init__(self, ops_result=None, files=None):
         self.jobs_by_name, self.polls, self.last_run_params = {}, 0, None
         self.busy_jobs, self.job_settings, self.updated = set(), {}, []
@@ -59,6 +65,7 @@ class FakeW:
             upload=lambda path, data, overwrite=True: ws.uploaded.__setitem__(path, data.read()),
             download=lambda path: SimpleNamespace(contents=io.BytesIO(ws.files_store[path])),
             create_directory=lambda path: None,
+            get_metadata=lambda path: ws._file_metadata(path),
             list_directory_contents=lambda path: [SimpleNamespace(name=p.rsplit("/", 1)[1], is_directory=False)
                                                   for p in ws.uploaded if p.rsplit("/", 1)[0] == path])
         self.secrets = SimpleNamespace(

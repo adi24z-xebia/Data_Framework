@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 from mdif.config.models import DatasetConfig, ProjectConfig
-from mdif_app.loads import busy_groups, load_now, load_parameters
+from mdif_app.loads import ReleaseMissing, busy_groups, load_now, load_parameters
 from tests.app.fakes import FakeW
 
 P = ProjectConfig(project_code="demo", catalog="workspace", schema_prefix="demo")
@@ -28,8 +28,16 @@ def test_parameters():
             load_parameters(*bad)
 
 
+def test_load_now_refuses_when_the_wheel_is_not_uploaded():
+    w = FakeW()
+    with pytest.raises(ReleaseMissing, match="deploy the project again"):
+        load_now(w, P, ["store_products"], "full", paths=PATHS)
+    assert not w.jobs_by_name and w.last_run_params is None        # no job created, nothing started
+
+
 def test_load_now_creates_the_adhoc_job_once():
     w = FakeW()
+    w.uploaded[PATHS.wheel] = b"WHEEL"
     res = load_now(w, P, ["store_products"], "full", paths=PATHS)
     assert res.created_job and w.jobs_by_name["mdif_demo_adhoc"] == res.job_id == w.last_run_job
     assert w.last_run_params == {"load_mode": "full", "only_datasets": "store_products", "reload_from": "",

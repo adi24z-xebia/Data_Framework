@@ -20,6 +20,7 @@ from mdif.deploy.jobs import (
     job_name,
     run_job_now,
 )
+from mdif_app.deployer import missing_release
 
 LOAD_MODES = {
     "incremental": "Incremental: only new or changed rows",
@@ -67,10 +68,17 @@ def load_parameters(dataset_ids: list[str], mode: str, reload_from: date | str |
     return {"load_mode": mode, "only_datasets": ",".join(dataset_ids), "reload_from": r_from, "reload_to": r_to}
 
 
+class ReleaseMissing(RuntimeError):
+    """The app's wheel is not in the workspace: the project needs a redeploy before jobs use it."""
+
+
 def load_now(w: Any, project: ProjectConfig, dataset_ids: list[str], mode: str, reload_from: date | str | None = None,
              reload_to: date | str | None = None, paths: Any = None) -> LoadNowResult:
-    """Start the ad-hoc job for these datasets. paths: deployer.DeployPaths, needed only to create the job."""
+    """Start the ad-hoc job for these datasets. paths: deployer.DeployPaths of this app's release; when given,
+    the run is refused if that wheel is not uploaded (the ad-hoc job is made by this app's version)."""
     params = load_parameters(dataset_ids, mode, reload_from, reload_to)
+    if paths is not None and (problem := missing_release(w, paths)):
+        raise ReleaseMissing(problem)
     job_id = find_job_id(w, adhoc_job_name(project))
     created = False
     if job_id is None:

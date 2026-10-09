@@ -21,7 +21,7 @@ from mdif.deploy.jobs import (
 )
 from mdif_app import state, theme
 from mdif_app.deployer import deploy_paths, drop_next_demo_file
-from mdif_app.panels import load_now_panel
+from mdif_app.panels import load_now_panel, release_ready
 from mdif_app.release import find_release
 
 theme.header("Runs", "Start a load group, follow its job runs in Databricks, and see what every dataset did.")
@@ -119,12 +119,13 @@ with st.expander("Update jobs", expanded=bool(missing)):
     if st.button("Update jobs"):
         try:
             paths = deploy_paths(store.project, find_release())
-            out = deploy_batch_jobs(conn.w, store.project, groups, paths.folder, paths.wheel, paths.project_yaml,
-                                    schedule_paused=paused)
-            out.append(deploy_adhoc_job(conn.w, store.project, paths.folder, paths.wheel, paths.project_yaml))
-            state.clear_cache("rn_")
-            state.flash("success", "Jobs: " + ", ".join(f"{j['name']} {j['action']}" for j in out))
-            st.rerun()
+            if release_ready(conn.w, paths):
+                out = deploy_batch_jobs(conn.w, store.project, groups, paths.folder, paths.wheel,
+                                        paths.project_yaml, schedule_paused=paused)
+                out.append(deploy_adhoc_job(conn.w, store.project, paths.folder, paths.wheel, paths.project_yaml))
+                state.clear_cache("rn_")
+                state.flash("success", "Jobs: " + ", ".join(f"{j['name']} {j['action']}" for j in out))
+                st.rerun()
         except Exception as exc:  # noqa: BLE001
             state.error_box(exc, "Updating jobs")
 

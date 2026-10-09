@@ -167,10 +167,29 @@ def test_new_load_group_rejects_reserved_code():
     assert at.error and not session["mdif_store"].saved
 
 
+def _wheel_path(session):
+    from mdif_app.deployer import deploy_paths
+    from mdif_app.release import find_release
+    return deploy_paths(session["mdif_project"], find_release()).wheel
+
+
+def test_load_now_needs_the_wheel_in_the_workspace():
+    session = signed_in()
+    w = session["mdif_connection"].w
+    w.jobs_by_name["mdif_demo_adhoc"] = 42
+    at = _datasets_page(session)
+    at.multiselect(key="ds_now_ds").set_value(["store_products"]).run()
+    at.button(key="ds_now_go").click().run()
+    assert not at.exception
+    assert any("deploy the project again" in e.value for e in at.error)
+    assert w.last_run_params is None
+
+
 def test_load_now_starts_the_adhoc_job():
     session = signed_in()
     w = session["mdif_connection"].w
     w.jobs_by_name["mdif_demo_adhoc"] = 42
+    w.uploaded[_wheel_path(session)] = b"WHEEL"
     at = _datasets_page(session)
     at.multiselect(key="ds_now_ds").set_value(["store_products"]).run()
     at.selectbox(key="ds_now_mode").set_value("full").run()

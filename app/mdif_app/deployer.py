@@ -63,6 +63,20 @@ def deploy_paths(project: ProjectConfig, release: Release) -> DeployPaths:
                        f"{n.framework_volume}/{project.project_code}.project.yaml")
 
 
+def missing_release(w: Any, paths: DeployPaths) -> str | None:
+    """Why jobs must not be created or reset from this app yet: its wheel is not in the workspace (the app was
+    upgraded but the project not redeployed). None when the wheel is there."""
+    from databricks.sdk.errors import NotFound
+
+    try:
+        w.files.get_metadata(paths.wheel)
+        return None
+    except NotFound:
+        return (f"This app is mdif {mdif.__version__}, but {paths.wheel} is not in the workspace, so a job "
+                "using it would fail to install. Open Deploy and deploy the project again; untick 'Import "
+                "connections, datasets and rules' to keep your edits.")
+
+
 def ensure_scope(w: Any, scope: str) -> bool:
     """Create a secret scope if missing. Returns True when it was created."""
     existing = {s.name for s in w.secrets.list_scopes()}

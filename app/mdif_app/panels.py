@@ -8,9 +8,23 @@ import streamlit as st
 
 from mdif.config.models import DatasetConfig
 from mdif_app import state
-from mdif_app.deployer import deploy_paths
-from mdif_app.loads import LOAD_MODES, busy_groups, load_now
+from mdif_app.deployer import DeployPaths, deploy_paths, missing_release
+from mdif_app.loads import LOAD_MODES, ReleaseMissing, busy_groups, load_now
 from mdif_app.release import find_release
+
+
+def show_release_missing(message: str) -> None:
+    st.error(message)
+    st.page_link("views/deploy.py", label="Go to Deploy", icon=":material/rocket_launch:")
+
+
+def release_ready(w: Any, paths: DeployPaths) -> bool:
+    """False (after showing why, with a link to Deploy) when this app's wheel is not in the workspace yet:
+    jobs created or reset now would point at a wheel that does not exist."""
+    problem = missing_release(w, paths)
+    if problem:
+        show_release_missing(problem)
+    return problem is None
 
 
 def load_now_panel(conn: Any, store: Any, datasets: list[DatasetConfig], key: str,
@@ -59,6 +73,8 @@ def load_now_panel(conn: Any, store: Any, datasets: list[DatasetConfig], key: st
                         + (" — created the on-demand job" if res.created_job else "")
                         + f": [open run {res.run_id}]({res.url})")
             st.rerun()
+        except ReleaseMissing as exc:
+            show_release_missing(str(exc))
         except ValueError as exc:
             st.error(str(exc))
         except Exception as exc:  # noqa: BLE001
