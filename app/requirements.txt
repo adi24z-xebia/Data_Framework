@@ -4,3 +4,4 @@ databricks-sdk>=0.40
 pandas>=2.0
 pydantic>=2.6,<3
 pyyaml>=6.0
+tzdata>=2024.1

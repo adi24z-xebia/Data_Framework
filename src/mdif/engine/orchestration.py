@@ -14,7 +14,7 @@ from typing import Any
 
 from mdif import __version__
 from mdif.config.enums import RETRYABLE_CATEGORIES, LoadMode, LoadType
-from mdif.config.models import DatasetConfig, ProjectConfig
+from mdif.config.models import ADHOC_GROUP, DatasetConfig, ProjectConfig
 from mdif.config.naming import Naming
 from mdif.connectors.base import SecretGetter
 from mdif.engine.ingest import IngestContext
@@ -87,7 +87,7 @@ def batch_start(s: Services, load_group: str | None, only: list[str] | None, loa
     if mode == LoadMode.RELOAD and not (reload_from or reload_to):
         raise ValueError("load_mode=reload needs reload_from and/or reload_to")
     datasets, streams = select_datasets(s, load_group, only, mode)
-    batch = s.logger.start_batch(load_group or "adhoc", mode, triggered_by, {
+    batch = s.logger.start_batch(load_group or ADHOC_GROUP, mode, triggered_by, {
         "only_datasets": only, "load_group": load_group, "reload_from": reload_from, "reload_to": reload_to,
         "datasets": [d.dataset_id for d in datasets], "skipped_streams": streams,
     })

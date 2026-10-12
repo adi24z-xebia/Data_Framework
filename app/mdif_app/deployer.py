@@ -8,7 +8,7 @@ Steps (each reported as it runs so the UI can show progress):
   config     import connections / datasets / load groups / DQ rules from the YAML (optional)
   demo       seed the demo ERP source tables and drop the first demo file (demo connections / datasets only)
   secrets    create the project's secret scope if missing
-  jobs       one batch job per load group + the connection-ops job
+  jobs       one batch job per load group + the on-demand (Load now) job + the connection-ops job
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from mdif.demo import (
     next_demo_file,
     seed_demo_source,
 )
-from mdif.deploy.jobs import deploy_batch_jobs, ops_job_spec, run_job_now, upsert_job
+from mdif.deploy.jobs import deploy_adhoc_job, deploy_batch_jobs, ops_job_spec, run_job_now, upsert_job
 from mdif.metadata.executor import SqlExecutor
 from mdif.metadata.repository import MetadataRepository, dump_bundle_yaml
 from mdif_app.release import Release
@@ -61,6 +61,20 @@ def deploy_paths(project: ProjectConfig, release: Release) -> DeployPaths:
     wheel_name = release.wheel.name if release.wheel else f"mdif-{mdif.__version__}-py3-none-any.whl"
     return DeployPaths(project.workspace_folder.rstrip("/"), f"{n.framework_volume}/{wheel_name}",
                        f"{n.framework_volume}/{project.project_code}.project.yaml")
+
+
+def missing_release(w: Any, paths: DeployPaths) -> str | None:
+    """Why jobs must not be created or reset from this app yet: its wheel is not in the workspace (the app was
+    upgraded but the project not redeployed). None when the wheel is there."""
+    from databricks.sdk.errors import NotFound
+
+    try:
+        w.files.get_metadata(paths.wheel)
+        return None
+    except NotFound:
+        return (f"This app is mdif {mdif.__version__}, but {paths.wheel} is not in the workspace, so a job "
+                "using it would fail to install. Open Deploy and deploy the project again; untick 'Import "
+                "connections, datasets and rules' to keep your edits.")
 
 
 def ensure_scope(w: Any, scope: str) -> bool:
@@ -144,6 +158,7 @@ def deploy(w: Any, executor: SqlExecutor, release: Release, bundle: ProjectBundl
                                  notify_emails, schedule_paused)
         jobs.append({**upsert_job(w, ops_job_spec(project, paths.folder, paths.wheel, paths.project_yaml)),
                      "load_group": "(connection ops)", "schedule": None})
+        jobs.append(deploy_adhoc_job(w, project, paths.folder, paths.wheel, paths.project_yaml, notify_emails))
         yield StepResult("jobs", "Create or update jobs", True,
                          ", ".join(f"{j['name']} ({j['action']})" for j in jobs), {"jobs": jobs})
 

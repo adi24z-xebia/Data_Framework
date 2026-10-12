@@ -180,6 +180,9 @@ class SourceSystemOverride(_Model):
     source_system_code: str
 
 
+ADHOC_GROUP = "adhoc"   # batch_run.load_group_code of on-demand loads (engine.orchestration.batch_start)
+
+
 class LoadGroup(_Model):
     project_code: str
     load_group_code: str
@@ -193,7 +196,10 @@ class LoadGroup(_Model):
     @field_validator("load_group_code")
     @classmethod
     def _v_code(cls, v: str) -> str:
-        return _slug(v, "load_group_code")
+        v = _slug(v, "load_group_code")
+        if v == ADHOC_GROUP:
+            raise ValueError(f"load_group_code '{ADHOC_GROUP}' is reserved for on-demand loads")
+        return v
 
 
 class DatasetConfig(_Model):

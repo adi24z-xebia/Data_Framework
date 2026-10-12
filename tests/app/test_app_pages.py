@@ -24,6 +24,12 @@ class FakeStore:
         self.b, self.project, self.n = bundle, bundle.project, Naming(bundle.project)
         self.code = bundle.project.project_code
         self.repo = self
+        self.saved = []
+
+    def save(self, kind, models):
+        from mdif.metadata.repository import UpsertResult
+        self.saved.append((kind, list(models)))
+        return UpsertResult(inserted=0, updated=len(models))
 
     def connections(self): return self.b.connections
     def datasets(self): return self.b.datasets
@@ -121,3 +127,74 @@ def test_overview_shows_flow_strip():
 def test_quality_preview_lists_checks():
     at = run_page("views/quality.py", signed_in())
     assert any("check(s) will run" in m.value for m in at.markdown)
+
+
+def _datasets_page(session):
+    at = run_page("views/datasets.py", session)
+    assert not at.exception, [e.message for e in at.exception]
+    return at
+
+
+def test_edit_load_group_schedule_and_members():
+    from datetime import time
+
+    session = signed_in()
+    at = _datasets_page(session)
+    at.selectbox(key="lg_pick").set_value("store_daily").run()
+    k = "lg_store_daily"
+    assert at.button_group(key=f"{k}_freq").value == "daily"            # 0 30 6 * * ? read back as daily
+    at.button_group(key=f"{k}_freq").set_value("weekly").run()
+    at.button_group(key=f"{k}_days").set_value(["MON", "WED"]).run()
+    at.time_input(key=f"{k}_at").set_value(time(6, 30)).run()
+    at.selectbox(key=f"{k}_tz").set_value("Asia/Dubai").run()
+    assert any("Every Mon, Wed at 06:30 (Asia/Dubai)" in i.value for i in at.info)
+    at.multiselect(key=f"{k}_add").set_value(["partner_prices"]).run()
+    at.button(key=f"{k}_save").click().run()
+    assert not at.exception and not at.error, [e.value for e in at.error]
+    saved = dict(session["mdif_store"].saved)
+    group = saved["load_group"][0]
+    assert (group.load_group_code, group.cron, group.timezone) == ("store_daily", "0 30 6 ? * MON,WED", "Asia/Dubai")
+    assert group.description and group.max_concurrency == 1                    # untouched settings kept
+    assert [(d.dataset_id, d.load_group_code) for d in saved["dataset"]] == [("partner_prices", "store_daily")]
+    assert any("Update the job of 'store_daily'" in m.value for m in at.markdown)
+
+
+def test_new_load_group_rejects_reserved_code():
+    session = signed_in()
+    at = _datasets_page(session)
+    at.text_input(key="lg_new_code").set_value("adhoc").run()
+    at.button(key="lg_new_save").click().run()
+    assert at.error and not session["mdif_store"].saved
+
+
+def _wheel_path(session):
+    from mdif_app.deployer import deploy_paths
+    from mdif_app.release import find_release
+    return deploy_paths(session["mdif_project"], find_release()).wheel
+
+
+def test_load_now_needs_the_wheel_in_the_workspace():
+    session = signed_in()
+    w = session["mdif_connection"].w
+    w.jobs_by_name["mdif_demo_adhoc"] = 42
+    at = _datasets_page(session)
+    at.multiselect(key="ds_now_ds").set_value(["store_products"]).run()
+    at.button(key="ds_now_go").click().run()
+    assert not at.exception
+    assert any("deploy the project again" in e.value for e in at.error)
+    assert w.last_run_params is None
+
+
+def test_load_now_starts_the_adhoc_job():
+    session = signed_in()
+    w = session["mdif_connection"].w
+    w.jobs_by_name["mdif_demo_adhoc"] = 42
+    w.uploaded[_wheel_path(session)] = b"WHEEL"
+    at = _datasets_page(session)
+    at.multiselect(key="ds_now_ds").set_value(["store_products"]).run()
+    at.selectbox(key="ds_now_mode").set_value("full").run()
+    at.button(key="ds_now_go").click().run()
+    assert not at.exception and not at.error, [e.value for e in at.error]
+    assert w.last_run_job == 42
+    assert w.last_run_params == {"load_mode": "full", "only_datasets": "store_products", "reload_from": "",
+                                 "reload_to": ""}

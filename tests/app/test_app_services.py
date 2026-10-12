@@ -74,10 +74,10 @@ def test_deploy_end_to_end_with_fakes(release, naming):
     assert "mdif_demo" in w.scopes
     assert set(w.jobs_by_name) == {"mdif_demo_batch_erp_hourly", "mdif_demo_batch_streams",
                                    "mdif_demo_batch_files_daily", "mdif_demo_batch_store_daily",
-                                   "mdif_demo_connection_ops"}
+                                   "mdif_demo_connection_ops", "mdif_demo_adhoc"}
     # second deploy: jobs are reset, not duplicated, and the demo file is not dropped again
     steps2 = list(deploy(w, x, release, bundle))
-    assert len(w.jobs_by_name) == 5
+    assert len(w.jobs_by_name) == 6
     assert "files already present" in next(s for s in steps2 if s.key == "demo").detail
     # run_demo starts the demo load groups' jobs
     steps3 = list(deploy(w, x, release, bundle, run_demo=True))

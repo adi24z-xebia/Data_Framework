@@ -54,6 +54,9 @@ logging every step to `logs` and `dq` tables. A Streamlit app (hosted on Render)
   quarantine closes SCD2 versions of failing keys (writer.close_current). Demo: store_customers is SCD2.
   SCD2 Delta commits not yet verified on Databricks. Roadmap: WP2 gold layer, WP3 dataset dependencies,
   WP4 config CI/CD, WP5 vw_job_run_audit.
+- 0.6.1: load group schedule picker (app/mdif_app/schedule.py: picks <-> Quartz, next runs, IANA zones), edit
+  load groups incl. members, Load now (on-demand job mdif_<project>_adhoc, load group 'adhoc' reserved;
+  app/mdif_app/loads.py + panels.py); Update jobs pauses inactive groups' schedules.
 - Next: Phase 5 — Event Hubs stream connector (landing raw Delta -> Bronze), REST/OData connector with ERP
   presets. Then SQL Server end-to-end once Azure SQL is available.
 - Deferred: detect_deletes, dynamic-database end-to-end test, MOHESR domain-pack check functions.
